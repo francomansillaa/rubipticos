@@ -10,7 +10,54 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_07_132125) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_07_151355) do
+  create_table "attempts", force: :cascade do |t|
+    t.integer "game_id", null: false
+    t.string "guess", null: false
+    t.boolean "correct", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["game_id"], name: "index_attempts_on_game_id"
+  end
+
+  create_table "games", force: :cascade do |t|
+    t.integer "player_id", null: false
+    t.bigint "cryptic_id", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "started_at"
+    t.datetime "finished_at"
+    t.integer "hints_used", default: 0, null: false
+    t.integer "attempts_count", default: 0, null: false
+    t.integer "points"
+    t.integer "streak_days"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cryptic_id"], name: "index_games_on_cryptic_id"
+    t.index ["player_id", "cryptic_id"], name: "index_games_on_player_id_and_cryptic_id", unique: true
+    t.index ["player_id"], name: "index_games_on_player_id"
+    t.check_constraint "attempts_count BETWEEN 0 AND 5", name: "games_attempts_count_range"
+    t.check_constraint "hints_used BETWEEN 0 AND 4", name: "games_hints_used_range"
+    t.check_constraint "points IS NULL OR points >= 0", name: "games_points_non_negative"
+    t.check_constraint "status IN ('pending', 'in_progress', 'solved', 'surrendered')", name: "games_status_values"
+    t.check_constraint "streak_days IS NULL OR streak_days >= 0", name: "games_streak_days_non_negative"
+  end
+
+  create_table "players", force: :cascade do |t|
+    t.string "token", null: false
+    t.string "name", null: false
+    t.boolean "blocked", default: false, null: false
+    t.integer "current_streak", default: 0, null: false
+    t.integer "best_streak", default: 0, null: false
+    t.date "last_played_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower(name)", name: "index_players_on_lower_name", unique: true
+    t.index ["token"], name: "index_players_on_token", unique: true
+    t.check_constraint "current_streak >= 0 AND best_streak >= 0", name: "players_streaks_non_negative"
+    t.check_constraint "length(name) BETWEEN 3 AND 20", name: "players_name_length"
+    t.check_constraint "name = trim(name)", name: "players_name_trimmed"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
@@ -28,5 +75,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_07_132125) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "attempts", "games"
+  add_foreign_key "games", "players"
   add_foreign_key "sessions", "users"
 end
