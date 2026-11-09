@@ -3,7 +3,7 @@ require "test_helper"
 class AttemptTest < ActiveSupport::TestCase
   test "creating an attempt increments the game attempts_count" do
     player = Player.create!(token: "attempt-test-token", name: "Attempt Tester")
-    game = Game.create!(player: player, cryptic_id: 1)
+    game = Game.create!(player: player, cryptic_id: cryptics(:one).id)
 
     game.attempts.create!(guess: "first guess")
     assert_equal(1, game.reload.attempts_count)

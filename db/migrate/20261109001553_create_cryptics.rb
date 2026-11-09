@@ -10,9 +10,9 @@ class CreateCryptics < ActiveRecord::Migration[8.1]
       t.json :material, null: false, default: []
       t.string :cryptic_type, null: false
       t.string :difficulty, null: false
-      t.text :hint, null: false
-      t.text :explanation, null: false
-      t.string :author, null: false
+      t.text :hint
+      t.text :explanation
+      t.string :author
       t.boolean :active, null: false, default: true
       t.boolean :daily_eligible, null: false, default: false
 
