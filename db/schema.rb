@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_09_001557) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_09_180700) do
   create_table "attempts", force: :cascade do |t|
     t.integer "game_id", null: false
     t.string "guess", null: false
@@ -38,6 +38,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_09_001557) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["source_id"], name: "index_cryptics_on_source_id", unique: true
+    t.check_constraint "cryptic_type IN ('anagrama', 'oculta', 'charada', 'contenedor', 'inversion', 'supresion', 'homofono', 'doble_definicion', 'iniciales', 'finales', 'sustitucion', 'simbolos', 'combinada')", name: "cryptics_cryptic_type_values"
+    t.check_constraint "difficulty IN ('facil', 'medio', 'avanzado')", name: "cryptics_difficulty_values"
   end
 
   create_table "games", force: :cascade do |t|

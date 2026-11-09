@@ -3,8 +3,8 @@ one:
   statement: Example statement one (5)
   enumeration: "(5)"
   answer: HELLO
-  cryptic_type: standard
-  difficulty: easy
+  cryptic_type: charada
+  difficulty: facil
   hint: Example hint one
   explanation: Example explanation one
   author: Author One
@@ -14,8 +14,8 @@ two:
   statement: Example statement two (6)
   enumeration: "(6)"
   answer: LISTEN
-  cryptic_type: standard
-  difficulty: hard
+  cryptic_type: anagrama
+  difficulty: avanzado
   hint: Example hint two
   explanation: Example explanation two
   author: Author Two
