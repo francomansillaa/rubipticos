@@ -11,6 +11,10 @@ class Cryptic < ApplicationRecord
   enum :cryptic_type, CRYPTIC_TYPES.index_by(&:itself), validate: { allow_nil: true }
   enum :difficulty, DIFFICULTIES.index_by(&:itself), validate: { allow_nil: true }
 
+  has_many :games, dependent: :restrict_with_exception
+
+  scope :active, -> { where(active: true) }
+
   validates :source_id, presence: true, uniqueness: true
   validates :statement, presence: true
   validates :enumeration, presence: true
@@ -21,6 +25,10 @@ class Cryptic < ApplicationRecord
   validate :validate_enumeration_matches_answer_length
   validate :validate_textual_list_attributes
   validate :validate_double_definition_count
+
+  def self.unplayed_by(player)
+    where.not(id: player.games.select(:cryptic_id))
+  end
 
   private
     def validate_enumeration_matches_answer_length

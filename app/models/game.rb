@@ -1,6 +1,29 @@
 class Game < ApplicationRecord
+  OPEN_STATUSES = %w[pending in_progress].freeze
+
   belongs_to :player
+  belongs_to :cryptic
   has_many :attempts, dependent: :destroy
 
   enum :status, %w[pending in_progress solved surrendered].index_by(&:itself), validate: true
+
+  scope :open, -> { where(status: OPEN_STATUSES) }
+
+  validate :single_open_game_per_player, if: -> { OPEN_STATUSES.include?(status) }
+
+  def start!
+    with_lock do
+      return false unless pending?
+
+      update!(status: :in_progress, started_at: Time.current)
+    end
+  end
+
+  private
+    def single_open_game_per_player
+      scope = Game.open.where(player_id: player_id)
+      scope = scope.where.not(id: id) if persisted?
+
+      errors.add(:base, :open_game_already_exists) if scope.exists?
+    end
 end
