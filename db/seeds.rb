@@ -1,1 +1,1 @@
-load Rails.root.join("db/seeds/cryptics.rb")
+Dir[Rails.root.join("db/seeds/*.rb")].sort.each { |file| load file }

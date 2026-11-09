@@ -89,11 +89,53 @@ cryptics = [
     material: [ "Helado" ],
     hint: "Pensá en un sinónimo y sacale la primera letra.",
     explanation: "'Helado' es sinónimo de FRÍO; 'sin cabeza' indica que hay que quitarle la primera letra: FRÍO sin la F es RÍO."
+  },
+  {
+    source_id: "seed-008",
+    statement: "Colas de álbum, casa y amor dan agua salada",
+    enumeration: "(3)",
+    answer: "MAR",
+    cryptic_type: "finales",
+    difficulty: "medio",
+    definitions: [ "agua salada" ],
+    indicators: [ "Colas de" ],
+    material: [ "álbum, casa y amor" ],
+    hint: "Tomá la última letra de cada sustantivo. La «y» solo une.",
+    explanation: "álbuM, casA, amoR: las últimas letras forman MAR.",
+    author: "Cátedra"
+  },
+  {
+    source_id: "seed-009",
+    statement: "Encima, lo que guarda una carta",
+    enumeration: "(5)",
+    answer: "SOBRE",
+    cryptic_type: "doble_definicion",
+    difficulty: "avanzado",
+    definitions: [ "Encima", "lo que guarda una carta" ],
+    indicators: [],
+    material: [],
+    hint: "Una preposición que también es papelería.",
+    explanation: "SOBRE significa «encima» y también es el envoltorio de una carta.",
+    author: "Cátedra"
+  },
+  {
+    source_id: "seed-010",
+    statement: "Can sin corazón, sin embargo",
+    enumeration: "(4)",
+    answer: "PERO",
+    cryptic_type: "supresion",
+    difficulty: "avanzado",
+    definitions: [ "sin embargo" ],
+    indicators: [ "sin corazón" ],
+    material: [ "Can" ],
+    hint: "Can es un perro. Sacale la letra del medio.",
+    explanation: "PERRO (can) sin su letra central da PERO, que significa «sin embargo».",
+    author: "Cátedra"
   }
 ]
 
 cryptics.each do |attributes|
   cryptic = Cryptic.find_or_initialize_by(source_id: attributes[:source_id])
-  cryptic.assign_attributes(attributes.merge(active: true, daily_eligible: false, author: "Seeds"))
+  cryptic.assign_attributes({ author: "Cátedra" }.merge(attributes).merge(active: true, daily_eligible: false))
   cryptic.save!
 end
