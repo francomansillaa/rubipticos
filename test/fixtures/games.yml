@@ -1,0 +1,24 @@
+ana_facil:
+  player: ana
+  cryptic: facil
+  status: solved
+  started_at: <%= 2.days.ago %>
+  finished_at: <%= 2.days.ago %>
+
+bruno_medio:
+  player: bruno
+  cryptic: medio
+  status: solved
+  started_at: <%= 1.day.ago %>
+  finished_at: <%= 1.day.ago %>
+
+carla_facil:
+  player: carla
+  cryptic: facil_dos
+  status: pending
+
+diego_facil:
+  player: diego
+  cryptic: facil_tres
+  status: in_progress
+  started_at: <%= 3.days.ago %>
