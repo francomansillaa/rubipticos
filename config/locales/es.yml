@@ -5,6 +5,31 @@ es:
     attributes:
       player:
         name: Nombre
+      cryptic:
+        source_id: Identificador de origen
+        statement: Enunciado
+        enumeration: Enumeración
+        answer: Respuesta
+        definitions: Definiciones
+        indicators: Indicadores
+        material: Material
+        cryptic_type: Tipo de críptico
+        difficulty: Dificultad
+        hint: Pista
+        explanation: Explicación
+        author: Autor
+    errors:
+      messages:
+        not_an_array: tiene que ser una lista
+        not_in_statement: tiene que aparecer en el enunciado
+      models:
+        cryptic:
+          attributes:
+            enumeration:
+              length_mismatch: no coincide con la longitud de la respuesta
+              no_digits: tiene que incluir al menos un número
+            definitions:
+              wrong_count_for_double_definition: tiene que tener exactamente 2 elementos cuando el tipo es doble definición
   home:
     index:
       title: Bienvenido a Rubípticos
