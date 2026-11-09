@@ -1,0 +1,5 @@
+one:
+  source_url: https://example.com/source-one
+
+two:
+  source_url: https://example.com/source-two

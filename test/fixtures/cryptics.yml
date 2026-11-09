@@ -1,0 +1,21 @@
+one:
+  source_id: cryptic-one
+  statement: Example statement one (5)
+  enumeration: "(5)"
+  answer: HELLO
+  cryptic_type: standard
+  difficulty: easy
+  hint: Example hint one
+  explanation: Example explanation one
+  author: Author One
+
+two:
+  source_id: cryptic-two
+  statement: Example statement two (6)
+  enumeration: "(6)"
+  answer: LISTEN
+  cryptic_type: standard
+  difficulty: hard
+  hint: Example hint two
+  explanation: Example explanation two
+  author: Author Two
