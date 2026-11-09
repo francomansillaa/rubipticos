@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_07_151355) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_09_001557) do
   create_table "attempts", force: :cascade do |t|
     t.integer "game_id", null: false
     t.string "guess", null: false
@@ -18,6 +18,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_07_151355) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["game_id"], name: "index_attempts_on_game_id"
+  end
+
+  create_table "cryptics", force: :cascade do |t|
+    t.string "source_id", null: false
+    t.text "statement", null: false
+    t.string "enumeration", null: false
+    t.string "answer", null: false
+    t.json "definitions", default: [], null: false
+    t.json "indicators", default: [], null: false
+    t.json "material", default: [], null: false
+    t.string "cryptic_type", null: false
+    t.string "difficulty", null: false
+    t.text "hint"
+    t.text "explanation"
+    t.string "author"
+    t.boolean "active", default: true, null: false
+    t.boolean "daily_eligible", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["source_id"], name: "index_cryptics_on_source_id", unique: true
   end
 
   create_table "games", force: :cascade do |t|
@@ -67,6 +87,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_07_151355) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "settings", force: :cascade do |t|
+    t.string "source_url", null: false
+    t.text "welcome_text"
+    t.datetime "leaderboard_reset_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "synchronizations", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "version"
+    t.integer "created_count", default: 0, null: false
+    t.integer "updated_count", default: 0, null: false
+    t.integer "deactivated_count", default: 0, null: false
+    t.integer "rejected_count", default: 0, null: false
+    t.json "report", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_synchronizations_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
@@ -76,6 +117,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_07_151355) do
   end
 
   add_foreign_key "attempts", "games"
+  add_foreign_key "games", "cryptics"
   add_foreign_key "games", "players"
   add_foreign_key "sessions", "users"
+  add_foreign_key "synchronizations", "users"
 end
