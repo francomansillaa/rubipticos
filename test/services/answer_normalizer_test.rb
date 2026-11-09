@@ -18,8 +18,12 @@ class AnswerNormalizerTest < ActiveSupport::TestCase
     assert_equal "ANO", AnswerNormalizer.call("ano")
   end
 
-  test "removes diaeresis while keeping ñ" do
+  test "keeps ñ in uppercase text with other accents" do
     assert_equal "ÑANDU", AnswerNormalizer.call("ÑANDÚ")
+  end
+
+  test "removes diaeresis" do
+    assert_equal "PINGUINO", AnswerNormalizer.call("pingüino")
   end
 
   test "returns empty string for nil" do
@@ -45,5 +49,10 @@ class AnswerNormalizerTest < ActiveSupport::TestCase
 
   test "keeps enye when written as n plus combining tilde" do
     assert_equal "AÑO", AnswerNormalizer.call("an\u0303o")
+  end
+
+  test "converts non string input to text" do
+    assert_equal "HOLA", AnswerNormalizer.call(:hola)
+    assert_equal "", AnswerNormalizer.call(nil)
   end
 end

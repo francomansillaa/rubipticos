@@ -8,7 +8,7 @@ class AnswerNormalizer
   end
 
   def initialize(text)
-    @text = text
+    @text = text.to_s
   end
 
   def call
