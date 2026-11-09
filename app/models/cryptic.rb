@@ -27,13 +27,12 @@ class Cryptic < ApplicationRecord
       return if enumeration.blank? || answer.blank?
 
       lengths = enumeration.scan(/\d+/).map(&:to_i)
-      return if lengths.empty?
+      if lengths.empty?
+        errors.add(:enumeration, :no_digits)
+        return
+      end
 
-      errors.add(:enumeration, :length_mismatch) unless lengths.sum == normalized_answer_length
-    end
-
-    def normalized_answer_length
-      answer.unicode_normalize(:nfd).gsub(/[[:space:]]|\p{Mn}/, "").length
+      errors.add(:enumeration, :length_mismatch) unless lengths.sum == AnswerNormalizer.call(answer).length
     end
 
     def validate_textual_list_attributes
@@ -47,9 +46,7 @@ class Cryptic < ApplicationRecord
 
         next if statement.blank?
 
-        values.each do |value|
-          errors.add(attribute, :not_in_statement) unless statement.include?(value.to_s)
-        end
+        errors.add(attribute, :not_in_statement) if values.any? { |value| !statement.include?(value.to_s) }
       end
     end
 

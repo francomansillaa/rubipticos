@@ -1,21 +1,41 @@
-one:
-  source_id: cryptic-one
-  statement: Example statement one (5)
-  enumeration: "(5)"
-  answer: HELLO
-  cryptic_type: charada
+facil:
+  source_id: cr-001
+  statement: La cama tejida esconde la infusión argentina
+  enumeration: "(4)"
+  answer: MATE
+  definitions: ["la infusión argentina"]
+  indicators: ["esconde"]
+  material: ["cama tejida"]
+  cryptic_type: oculta
   difficulty: facil
-  hint: Example hint one
-  explanation: Example explanation one
-  author: Author One
+  hint: Leé de corrido el final de una palabra y el principio de la siguiente.
+  explanation: "ca[MA TE]jida esconde MATE."
+  author: Cátedra
 
-two:
-  source_id: cryptic-two
-  statement: Example statement two (6)
-  enumeration: "(6)"
-  answer: LISTEN
-  cryptic_type: anagrama
+medio:
+  source_id: cr-014
+  statement: "Norte metido en el toro: máquina de taller"
+  enumeration: "(5)"
+  answer: TORNO
+  definitions: ["máquina de taller"]
+  indicators: ["metido en"]
+  material: ["Norte", "el toro"]
+  cryptic_type: contenedor
+  difficulty: medio
+  hint: Los puntos cardinales valen su inicial.
+  explanation: "N (norte) dentro de TORO: TOR + N + O = TORNO."
+  author: Cátedra
+
+avanzado:
+  source_id: cr-030
+  statement: "Música cubana dentro de la fruta: individuo"
+  enumeration: "(7)"
+  answer: PERSONA
+  definitions: ["individuo"]
+  indicators: ["dentro de"]
+  material: ["Música cubana", "la fruta"]
+  cryptic_type: contenedor
   difficulty: avanzado
-  hint: Example hint two
-  explanation: Example explanation two
-  author: Author Two
+  hint: La música cubana tiene tres letras. La fruta, cuatro.
+  explanation: "SON (música cubana) dentro de PERA (la fruta): PER + SON + A = PERSONA."
+  author: Cátedra

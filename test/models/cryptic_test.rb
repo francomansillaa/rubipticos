@@ -87,6 +87,18 @@ class CrypticTest < ActiveSupport::TestCase
     assert_includes cryptic.errors[:enumeration], "no coincide con la longitud de la respuesta"
   end
 
+  test "enumeration without any digits is invalid" do
+    cryptic = build_cryptic(enumeration: "()")
+    assert_not cryptic.valid?
+    assert_includes cryptic.errors[:enumeration], "tiene que incluir al menos un número"
+  end
+
+  test "enumeration made only of letters is invalid" do
+    cryptic = build_cryptic(enumeration: "(abc)")
+    assert_not cryptic.valid?
+    assert_includes cryptic.errors[:enumeration], "tiene que incluir al menos un número"
+  end
+
   test "enumeration length ignores accents in the answer" do
     cryptic = build_cryptic(
       statement: "Vehículo que viaja al revés (6)",
@@ -127,6 +139,12 @@ class CrypticTest < ActiveSupport::TestCase
     cryptic = build_cryptic(material: [ "no está en el enunciado" ])
     assert_not cryptic.valid?
     assert_includes cryptic.errors[:material], "tiene que aparecer en el enunciado"
+  end
+
+  test "a list with multiple missing elements adds a single error" do
+    cryptic = build_cryptic(material: [ "no está", "tampoco está" ])
+    assert_not cryptic.valid?
+    assert_equal 1, cryptic.errors[:material].count
   end
 
   test "double definition with a single definition is invalid" do
