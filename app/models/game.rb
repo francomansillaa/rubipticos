@@ -19,7 +19,27 @@ class Game < ApplicationRecord
     end
   end
 
+  def solve!
+    finish!(:solved)
+  end
+
+  def surrender!
+    finish!(:surrendered, points: 0)
+  end
+
+  def finished?
+    solved? || surrendered?
+  end
+
   private
+    def finish!(status, **attributes)
+      with_lock do
+        return false unless in_progress?
+
+        update!(attributes.merge(status: status, finished_at: Time.current))
+      end
+    end
+
     def single_open_game_per_player
       scope = Game.open.where(player_id: player_id)
       scope = scope.where.not(id: id) if persisted?
