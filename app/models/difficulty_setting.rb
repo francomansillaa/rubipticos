@@ -1,7 +1,7 @@
 class DifficultySetting < ApplicationRecord
-  enum :difficulty, { easy: 0, medium: 1, hard: 2 }
+  enum :difficulty, Cryptic.difficulties
 
   validates :difficulty, presence: true, uniqueness: true
   validates :multiplier, presence: true, numericality: { greater_than: 0, less_than_or_equal_to: 5 }
-  validates :reference_seconds, presence: true, numericality: { greater_than: 0 }
+  validates :reference_seconds, presence: true, numericality: { only_integer: true, greater_than: 0 }
 end

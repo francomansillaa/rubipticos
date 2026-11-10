@@ -28,12 +28,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_124157) do
   end
 
   create_table "cryptic_type_scores", force: :cascade do |t|
-    t.integer "cryptic_type", null: false
+    t.string "cryptic_type", null: false
     t.integer "points", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["cryptic_type"], name: "index_cryptic_type_scores_on_cryptic_type", unique: true
-    t.check_constraint "points >= 10 AND points <= 1000", name: "points_range_check"
+    t.check_constraint "points >= 10 AND points <= 1000", name: "cryptic_type_scores_points_range"
   end
 
   create_table "cryptics", force: :cascade do |t|
@@ -59,13 +59,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_124157) do
   end
 
   create_table "difficulty_settings", force: :cascade do |t|
-    t.integer "difficulty", null: false
+    t.string "difficulty", null: false
     t.decimal "multiplier", precision: 5, scale: 2, null: false
     t.integer "reference_seconds", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["difficulty"], name: "index_difficulty_settings_on_difficulty", unique: true
-    t.check_constraint "multiplier > 0 AND multiplier <= 5", name: "multiplier_range_check"
+    t.check_constraint "multiplier > 0 AND multiplier <= 5", name: "difficulty_settings_multiplier_range"
   end
 
   create_table "games", force: :cascade do |t|
