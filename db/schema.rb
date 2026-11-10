@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_09_180700) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_09_211212) do
   create_table "attempts", force: :cascade do |t|
     t.integer "game_id", null: false
     t.string "guess", null: false
@@ -57,6 +57,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_09_180700) do
     t.index ["cryptic_id"], name: "index_games_on_cryptic_id"
     t.index ["player_id", "cryptic_id"], name: "index_games_on_player_id_and_cryptic_id", unique: true
     t.index ["player_id"], name: "index_games_on_player_id"
+    t.index ["player_id"], name: "index_games_on_player_id_open", unique: true, where: "status IN ('pending', 'in_progress')"
     t.check_constraint "attempts_count BETWEEN 0 AND 5", name: "games_attempts_count_range"
     t.check_constraint "hints_used BETWEEN 0 AND 4", name: "games_hints_used_range"
     t.check_constraint "points IS NULL OR points >= 0", name: "games_points_non_negative"

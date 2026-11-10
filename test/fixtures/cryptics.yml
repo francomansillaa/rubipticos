@@ -39,3 +39,46 @@ avanzado:
   hint: La música cubana tiene tres letras. La fruta, cuatro.
   explanation: "SON (música cubana) dentro de PERA (la fruta): PER + SON + A = PERSONA."
   author: Cátedra
+
+facil_dos:
+  source_id: cr-002
+  statement: Pato rosado esconde un animal de las corridas
+  enumeration: "(4)"
+  answer: TORO
+  definitions: ["un animal de las corridas"]
+  indicators: ["esconde"]
+  material: ["Pato rosado"]
+  cryptic_type: oculta
+  difficulty: facil
+  hint: La respuesta está escondida dentro de las palabras del enunciado.
+  explanation: "TORO queda oculto entre el final de Pato y el comienzo de rosado."
+  author: Cátedra
+
+facil_tres:
+  source_id: cr-003
+  statement: Amor loco da una fruta del bosque
+  enumeration: "(4)"
+  answer: MORA
+  definitions: ["una fruta del bosque"]
+  indicators: ["loco"]
+  material: ["Amor"]
+  cryptic_type: anagrama
+  difficulty: facil
+  hint: Reordená las letras de la primera palabra.
+  explanation: "loco indica anagrama: AMOR reordenada es MORA."
+  author: Cátedra
+
+medio_inactivo:
+  source_id: cr-015
+  statement: Rama de vuelta para querer
+  enumeration: "(4)"
+  answer: AMAR
+  definitions: ["querer"]
+  indicators: ["de vuelta"]
+  material: ["Rama"]
+  cryptic_type: inversion
+  difficulty: medio
+  active: false
+  hint: Leé la palabra clave al revés.
+  explanation: "de vuelta indica inversión: RAMA leída al revés es AMAR."
+  author: Cátedra

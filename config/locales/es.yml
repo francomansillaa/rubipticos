@@ -30,10 +30,31 @@ es:
               no_digits: tiene que incluir al menos un número
             definitions:
               wrong_count_for_double_definition: tiene que tener exactamente 2 elementos cuando el tipo es doble definición
+        game:
+          attributes:
+            base:
+              open_game_already_exists: ya tenés una partida sin terminar
+  cryptics:
+    difficulties:
+      facil: Fácil
+      medio: Medio
+      avanzado: Avanzado
+  games:
+    create:
+      resumed_notice: Ya tenías una partida sin terminar. Te llevamos ahí.
+      errors:
+        invalid_difficulty: Elegí una dificultad válida.
+        no_cryptics_available: No quedan crípticos disponibles para esa dificultad.
+    show:
+      title: Partida en curso
+      pending_difficulty: "Dificultad: %{difficulty}"
+      play: Jugar
   home:
     index:
       title: Bienvenido a Rubípticos
       greeting: "¡Hola, %{name}!"
+      difficulty: Dificultad
+      play: Jugar
   players:
     new:
       title: Elegí tu nombre

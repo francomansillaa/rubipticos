@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   resource :session
   resources :passwords, param: :token
   resource :player, only: %i[ new create ]
+  resources :games, only: %i[ create show ] do
+    resource :start, only: :create, controller: "games/starts"
+  end
 
   get "up" => "rails/health#show", as: :rails_health_check
 

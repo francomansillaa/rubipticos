@@ -175,4 +175,18 @@ class CrypticTest < ActiveSupport::TestCase
     assert_not cryptic.valid?
     assert_includes cryptic.errors[:material], "tiene que ser una lista"
   end
+
+  test "active scope excludes inactive cryptics" do
+    assert_includes Cryptic.active, cryptics(:medio)
+    assert_not_includes Cryptic.active, cryptics(:medio_inactivo)
+  end
+
+  test "unplayed_by excludes cryptics the player already has a game for" do
+    assert_not_includes Cryptic.unplayed_by(players(:ana)), cryptics(:facil)
+    assert_includes Cryptic.unplayed_by(players(:ana)), cryptics(:facil_dos)
+  end
+
+  test "destroying a cryptic with games is restricted" do
+    assert_raises(ActiveRecord::DeleteRestrictionError) { cryptics(:facil).destroy! }
+  end
 end
