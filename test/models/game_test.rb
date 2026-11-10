@@ -104,6 +104,46 @@ class GameTest < ActiveSupport::TestCase
     assert diego.finished?
   end
 
+  test "request_hint! increments hints_used on an in_progress game" do
+    game = games(:diego_facil)
+
+    assert game.request_hint!
+    assert_equal 1, game.hints_used
+    assert_equal 1, game.reload.hints_used
+  end
+
+  test "request_hint! does not act on a pending game" do
+    game = games(:carla_facil)
+
+    assert_not game.request_hint!
+    assert_equal 0, game.reload.hints_used
+  end
+
+  test "request_hint! does not act on a solved game" do
+    game = games(:ana_facil)
+
+    assert_not game.request_hint!
+    assert_equal 0, game.reload.hints_used
+  end
+
+  test "request_hint! does not act on a surrendered game" do
+    game = games(:diego_facil)
+    game.surrender!
+
+    assert_not game.request_hint!
+    assert_equal 0, game.reload.hints_used
+  end
+
+  test "request_hint! stops at the maximum of four hints" do
+    game = games(:diego_facil)
+
+    4.times { assert game.request_hint! }
+    assert_equal 4, game.reload.hints_used
+
+    assert_not game.request_hint!
+    assert_equal 4, game.reload.hints_used
+  end
+
   test "a player cannot have two open games at once" do
     game = Game.new(player: players(:carla), cryptic: cryptics(:facil_tres), status: :pending)
 
