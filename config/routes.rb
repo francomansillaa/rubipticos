@@ -6,6 +6,7 @@ Rails.application.routes.draw do
     resource :start, only: :create, controller: "games/starts"
     resources :attempts, only: :create, controller: "games/attempts"
     resources :hints, only: :create, controller: "games/hints"
+    resource :surrender, only: :create, controller: "games/surrenders"
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

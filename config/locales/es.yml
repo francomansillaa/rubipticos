@@ -95,6 +95,11 @@ es:
         help: Ayuda
       double_definition_notice: En doble definición no hay indicador ni material por separado. Fijate en las dos definiciones resaltadas en el enunciado.
       request_button: "Pista %{number} de %{max}"
+    surrenders:
+      button: Rendirse
+      confirm: ¿Seguro que querés rendirte? Vas a ver la respuesta y no vas a poder seguir intentando.
+      create:
+        notice: Te rendiste. Acá tenés la respuesta y la explicación.
   home:
     index:
       title: Bienvenido a Rubípticos
