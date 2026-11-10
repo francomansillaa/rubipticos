@@ -1,0 +1,8 @@
+<% game_hints = GameHints.new(game) %>
+
+<%= turbo_frame_tag dom_id(game, :hints) do %>
+  <%= render "games/statement", game_hints: game_hints %>
+  <p><%= game.cryptic.enumeration %></p>
+  <%= render "games/hint_list", game_hints: game_hints %>
+  <%= render "games/hint_button", game: game, game_hints: game_hints %>
+<% end %>
