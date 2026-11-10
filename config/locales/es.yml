@@ -46,6 +46,20 @@ es:
       facil: Fácil
       medio: Medio
       avanzado: Avanzado
+    types:
+      anagrama: Anagrama
+      oculta: Oculta
+      charada: Charada
+      contenedor: Contenedor
+      inversion: Inversión
+      supresion: Supresión
+      homofono: Homófono
+      doble_definicion: Doble definición
+      iniciales: Iniciales
+      finales: Finales
+      sustitucion: Sustitución
+      simbolos: Símbolos
+      combinada: Combinada
   games:
     create:
       resumed_notice: Ya tenías una partida sin terminar. Te llevamos ahí.
@@ -73,6 +87,14 @@ es:
           other: "Respuesta incorrecta. Te quedan %{count} intentos."
         errors:
           not_in_progress: Esta partida no admite más intentos.
+    hints:
+      labels:
+        type: Tipo
+        definition: Definición
+        indicator_and_material: Indicador y material
+        help: Ayuda
+      double_definition_notice: En doble definición no hay indicador ni material por separado. Fijate en las dos definiciones resaltadas en el enunciado.
+      request_button: "Pista %{number} de %{max}"
   home:
     index:
       title: Bienvenido a Rubípticos

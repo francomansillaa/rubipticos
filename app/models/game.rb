@@ -1,5 +1,6 @@
 class Game < ApplicationRecord
   OPEN_STATUSES = %w[pending in_progress].freeze
+  MAX_HINTS = 4
 
   belongs_to :player
   belongs_to :cryptic
@@ -29,6 +30,14 @@ class Game < ApplicationRecord
 
   def finished?
     solved? || surrendered?
+  end
+
+  def request_hint!
+    with_lock do
+      return false unless in_progress? && hints_used < MAX_HINTS
+
+      update!(hints_used: hints_used + 1)
+    end
   end
 
   private
