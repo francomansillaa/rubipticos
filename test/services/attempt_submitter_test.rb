@@ -119,12 +119,12 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
       player = Player.create!(token: "attempt-submitter-#{SecureRandom.hex(4)}", name: "Jugador Intentos")
       cryptic = Cryptic.create!(
         source_id: "attempt-submitter-#{SecureRandom.hex(4)}",
-        statement: "Palabra escondida en el enunciado de prueba",
+        statement: "La palabra #{answer} aparece escondida en el enunciado de prueba",
         enumeration: "(#{AnswerNormalizer.call(answer).length})",
         answer: answer,
         definitions: [ "prueba" ],
         indicators: [ "escondida" ],
-        material: [ "Palabra" ],
+        material: [ answer ],
         cryptic_type: "oculta",
         difficulty: "facil",
         explanation: "Explicación de prueba."
