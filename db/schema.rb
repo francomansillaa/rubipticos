@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_09_180700) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_10_124157) do
   create_table "attempts", force: :cascade do |t|
     t.integer "game_id", null: false
     t.string "guess", null: false
@@ -18,6 +18,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_09_180700) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["game_id"], name: "index_attempts_on_game_id"
+  end
+
+  create_table "blocked_names", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower(name)", name: "index_blocked_names_on_lower_name", unique: true
+  end
+
+  create_table "cryptic_type_scores", force: :cascade do |t|
+    t.integer "cryptic_type", null: false
+    t.integer "points", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cryptic_type"], name: "index_cryptic_type_scores_on_cryptic_type", unique: true
+    t.check_constraint "points >= 10 AND points <= 1000", name: "points_range_check"
   end
 
   create_table "cryptics", force: :cascade do |t|
@@ -40,6 +56,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_09_180700) do
     t.index ["source_id"], name: "index_cryptics_on_source_id", unique: true
     t.check_constraint "cryptic_type IN ('anagrama', 'oculta', 'charada', 'contenedor', 'inversion', 'supresion', 'homofono', 'doble_definicion', 'iniciales', 'finales', 'sustitucion', 'simbolos', 'combinada')", name: "cryptics_cryptic_type_values"
     t.check_constraint "difficulty IN ('facil', 'medio', 'avanzado')", name: "cryptics_difficulty_values"
+  end
+
+  create_table "difficulty_settings", force: :cascade do |t|
+    t.integer "difficulty", null: false
+    t.decimal "multiplier", precision: 5, scale: 2, null: false
+    t.integer "reference_seconds", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["difficulty"], name: "index_difficulty_settings_on_difficulty", unique: true
+    t.check_constraint "multiplier > 0 AND multiplier <= 5", name: "multiplier_range_check"
   end
 
   create_table "games", force: :cascade do |t|
@@ -115,6 +141,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_09_180700) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "role", default: 1, null: false
+    t.boolean "active", default: true, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 

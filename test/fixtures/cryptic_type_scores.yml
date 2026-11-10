@@ -1,0 +1,11 @@
+anagram:
+  cryptic_type: 1
+  points: 100
+
+hidden:
+  cryptic_type: 2
+  points: 100
+
+initials:
+  cryptic_type: 3
+  points: 100

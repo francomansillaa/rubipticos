@@ -1,0 +1,14 @@
+easy:
+  difficulty: 0
+  multiplier: 1.0
+  reference_seconds: 60
+
+medium:
+  difficulty: 1
+  multiplier: 2.0
+  reference_seconds: 180
+
+hard:
+  difficulty: 2
+  multiplier: 3.0
+  reference_seconds: 300

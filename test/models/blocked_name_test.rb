@@ -1,0 +1,20 @@
+require "test_helper"
+
+class BlockedNameTest < ActiveSupport::TestCase
+  test "valid with name present" do
+    blocked = BlockedName.new(name: "Forbidden")
+    assert blocked.valid?
+  end
+
+  test "requires name presence" do
+    blocked = BlockedName.new(name: "")
+    assert_not blocked.valid?
+  end
+
+  test "validates case-insensitive uniqueness" do
+    BlockedName.create!(name: "Inappropriate")
+    duplicate = BlockedName.new(name: "INAPPROPRIATE")
+    assert_not duplicate.valid?
+    assert_includes duplicate.errors[:name], "ya está en uso"
+  end
+end
