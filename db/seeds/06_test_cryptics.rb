@@ -99,7 +99,7 @@ cryptics = [
     difficulty: "medio",
     definitions: [ "agua salada" ],
     indicators: [ "Colas de" ],
-    material: [ "álbum, casa y amor" ],
+    material: [ "álbum", "casa", "amor" ],
     hint: "Tomá la última letra de cada sustantivo. La «y» solo une.",
     explanation: "álbuM, casA, amoR: las últimas letras forman MAR.",
     author: "Cátedra"

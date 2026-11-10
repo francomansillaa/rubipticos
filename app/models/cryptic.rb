@@ -26,6 +26,11 @@ class Cryptic < ApplicationRecord
   validate :validate_textual_list_attributes
   validate :validate_double_definition_count
 
+  validates_with HiddenAnswerValidator, if: :oculta?
+  validates_with AnagramValidator, if: :anagrama?
+  validates_with InitialsValidator, if: :iniciales?
+  validates_with FinalsValidator, if: :finales?
+
   def self.unplayed_by(player)
     where.not(id: player.games.select(:cryptic_id))
   end
