@@ -50,6 +50,60 @@ class GameTest < ActiveSupport::TestCase
     assert_equal first_started_at, game.reload.started_at
   end
 
+  test "solve! moves an in_progress game to solved and sets finished_at" do
+    game = games(:diego_facil)
+
+    assert game.solve!
+    assert game.solved?
+    assert_in_delta Time.current.to_f, game.finished_at.to_f, 1.0
+  end
+
+  test "solve! does not act on a pending game" do
+    game = games(:carla_facil)
+
+    assert_not game.solve!
+    assert game.reload.pending?
+    assert_nil game.finished_at
+  end
+
+  test "solve! does not overwrite finished_at when called twice" do
+    game = games(:diego_facil)
+
+    assert game.solve!
+    first_finished_at = game.finished_at
+
+    assert_not game.solve!
+    assert_equal first_finished_at, game.reload.finished_at
+  end
+
+  test "surrender! moves an in_progress game to surrendered, sets finished_at and zeroes points" do
+    game = games(:diego_facil)
+
+    assert game.surrender!
+    assert game.surrendered?
+    assert_in_delta Time.current.to_f, game.finished_at.to_f, 1.0
+    assert_equal 0, game.points
+  end
+
+  test "surrender! does not act on a solved game" do
+    game = games(:ana_facil)
+    original_finished_at = game.finished_at
+
+    assert_not game.surrender!
+    assert game.reload.solved?
+    assert_equal original_finished_at, game.finished_at
+  end
+
+  test "finished? is true for solved and surrendered games, false otherwise" do
+    assert games(:ana_facil).finished?
+    assert_not games(:carla_facil).finished?
+    assert_not games(:diego_facil).finished?
+
+    diego = games(:diego_facil)
+    diego.surrender!
+    assert diego.finished?
+  end
+
   test "a player cannot have two open games at once" do
     game = Game.new(player: players(:carla), cryptic: cryptics(:facil_tres), status: :pending)
 

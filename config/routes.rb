@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resource :player, only: %i[ new create ]
   resources :games, only: %i[ create show ] do
     resource :start, only: :create, controller: "games/starts"
+    resources :attempts, only: :create, controller: "games/attempts"
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
