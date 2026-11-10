@@ -1,6 +1,8 @@
 require "test_helper"
 
 class CrypticTest < ActiveSupport::TestCase
+  include CrypticValidatorTestHelper
+
   def valid_cryptic_attributes
     {
       source_id: "cr-013",
@@ -16,10 +18,6 @@ class CrypticTest < ActiveSupport::TestCase
       explanation: "MI dentro de CASA (el hogar): CA + MI + SA = CAMISA.",
       author: "Cátedra"
     }
-  end
-
-  def build_cryptic(overrides = {})
-    Cryptic.new(valid_cryptic_attributes.merge(overrides))
   end
 
   test "a cryptic with valid attributes is valid" do

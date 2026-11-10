@@ -30,6 +30,11 @@ es:
               no_digits: tiene que incluir al menos un número
             definitions:
               wrong_count_for_double_definition: tiene que tener exactamente 2 elementos cuando el tipo es doble definición
+            material:
+              hidden_answer_mismatch: tiene que contener la respuesta completa y sin espacios
+              anagram_mismatch: tiene que tener exactamente las mismas letras que la respuesta
+              initials_mismatch: las iniciales de sus palabras, en orden, tienen que formar la respuesta
+              finals_mismatch: las letras finales de sus palabras, en orden, tienen que formar la respuesta
         game:
           attributes:
             base:
