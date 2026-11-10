@@ -25,6 +25,42 @@ class StatementHighlighterTest < ActiveSupport::TestCase
     )
   end
 
+  test "a short fragment is not matched inside a word followed by an accented letter" do
+    result = StatementHighlighter.call(
+      statement: "miércoles y mi casa",
+      fragments: [ fragment("mi", "indicator") ]
+    )
+
+    assert_equal(
+      "miércoles y <mark class=\"hint-highlight--indicator\">mi</mark> casa",
+      result
+    )
+  end
+
+  test "a short fragment is not matched inside a word followed by an ñ" do
+    result = StatementHighlighter.call(
+      statement: "niño y ni casa",
+      fragments: [ fragment("ni", "indicator") ]
+    )
+
+    assert_equal(
+      "niño y <mark class=\"hint-highlight--indicator\">ni</mark> casa",
+      result
+    )
+  end
+
+  test "a fragment ending in an accented letter is still matched at a word boundary" do
+    result = StatementHighlighter.call(
+      statement: "Él dijo sí.",
+      fragments: [ fragment("sí", "indicator") ]
+    )
+
+    assert_equal(
+      "Él dijo <mark class=\"hint-highlight--indicator\">sí</mark>.",
+      result
+    )
+  end
+
   test "falls back to a plain match when there is no word-bounded occurrence" do
     result = StatementHighlighter.call(
       statement: "colabora con la propuesta",

@@ -39,7 +39,7 @@ class StatementHighlighter
     end
 
     def word_bounded_range(text)
-      match = @statement.match(/(?<!\w)#{Regexp.escape(text)}(?!\w)/)
+      match = @statement.match(/(?<![[:alnum:]_])#{Regexp.escape(text)}(?![[:alnum:]_])/)
       match && (match.begin(0)...match.end(0))
     end
 
