@@ -77,4 +77,34 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     get game_path(game)
     assert_response :not_found
   end
+
+  test "an in-progress game shows the surrender button with a confirmation prompt" do
+    post player_path, params: { player: { name: "Jugadora Rendicion" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+    post game_start_path(game)
+
+    get game_path(game)
+    assert_select "form[action=?] button[type=submit][data-turbo-confirm]", game_surrender_path(game)
+  end
+
+  test "a pending game does not show the surrender button" do
+    post player_path, params: { player: { name: "Jugadora Pendiente" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+
+    get game_path(game)
+    assert_select "form[action=?]", game_surrender_path(game), count: 0
+  end
+
+  test "a finished game does not show the surrender button" do
+    post player_path, params: { player: { name: "Jugadora Terminada" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+    post game_start_path(game)
+    game.solve!
+
+    get game_path(game)
+    assert_select "form[action=?]", game_surrender_path(game), count: 0
+  end
 end
