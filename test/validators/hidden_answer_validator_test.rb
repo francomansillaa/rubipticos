@@ -1,7 +1,9 @@
 require "test_helper"
 
 class HiddenAnswerValidatorTest < ActiveSupport::TestCase
-  def valid_cryptic_attributes(overrides = {})
+  include CrypticValidatorTestHelper
+
+  def valid_cryptic_attributes
     {
       source_id: "val-oculta-01",
       statement: "Pato rosado esconde un animal de las corridas",
@@ -15,11 +17,7 @@ class HiddenAnswerValidatorTest < ActiveSupport::TestCase
       hint: "hint",
       explanation: "explanation",
       author: "Cátedra"
-    }.merge(overrides)
-  end
-
-  def build_cryptic(overrides = {})
-    Cryptic.new(valid_cryptic_attributes(overrides))
+    }
   end
 
   test "an answer hidden in the material is valid" do
@@ -77,17 +75,9 @@ class HiddenAnswerValidatorTest < ActiveSupport::TestCase
   end
 
   test "a cryptic of another type does not trigger this validation" do
-    cryptic = build_cryptic(
+    assert_other_type_skips_validation(
       source_id: "val-oculta-07",
-      statement: "Mi metido en el hogar da una prenda",
-      enumeration: "(6)",
-      answer: "CAMISA",
-      definitions: [ "una prenda" ],
-      indicators: [ "metido en" ],
-      material: [ "Mi", "el hogar" ],
-      cryptic_type: "contenedor"
+      message: "tiene que contener la respuesta completa y sin espacios"
     )
-    cryptic.valid?
-    assert_not_includes cryptic.errors[:material], "tiene que contener la respuesta completa y sin espacios"
   end
 end

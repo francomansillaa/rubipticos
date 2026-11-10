@@ -1,8 +1,10 @@
 class HiddenAnswerValidator < CrypticTypeValidator
-  def validate(record)
-    answer = normalized_answer(record)
-    return if answer.blank?
+  private
+    def matches?(record, answer)
+      normalized_material(record).include?(answer)
+    end
 
-    add_mismatch_error(record, :hidden_answer_mismatch) unless normalized_material(record).include?(answer)
-  end
+    def error_key
+      :hidden_answer_mismatch
+    end
 end

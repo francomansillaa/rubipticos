@@ -1,8 +1,10 @@
 class AnagramValidator < CrypticTypeValidator
-  def validate(record)
-    answer = normalized_answer(record)
-    return if answer.blank?
+  private
+    def matches?(record, answer)
+      normalized_material(record).chars.sort == answer.chars.sort
+    end
 
-    add_mismatch_error(record, :anagram_mismatch) unless normalized_material(record).chars.sort == answer.chars.sort
-  end
+    def error_key
+      :anagram_mismatch
+    end
 end

@@ -1,9 +1,10 @@
 class InitialsValidator < CrypticTypeValidator
-  def validate(record)
-    answer = normalized_answer(record)
-    return if answer.blank?
+  private
+    def matches?(record, answer)
+      material_words(record).map { |word| word[0] }.join == answer
+    end
 
-    letters = material_words(record).map { |word| word[0] }.join
-    add_mismatch_error(record, :initials_mismatch) unless letters == answer
-  end
+    def error_key
+      :initials_mismatch
+    end
 end

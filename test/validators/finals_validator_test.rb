@@ -1,7 +1,9 @@
 require "test_helper"
 
 class FinalsValidatorTest < ActiveSupport::TestCase
-  def valid_cryptic_attributes(overrides = {})
+  include CrypticValidatorTestHelper
+
+  def valid_cryptic_attributes
     {
       source_id: "val-finales-01",
       statement: "Colas de álbum, casa y amor dan agua salada",
@@ -15,11 +17,7 @@ class FinalsValidatorTest < ActiveSupport::TestCase
       hint: "hint",
       explanation: "explanation",
       author: "Cátedra"
-    }.merge(overrides)
-  end
-
-  def build_cryptic(overrides = {})
-    Cryptic.new(valid_cryptic_attributes(overrides))
+    }
   end
 
   test "final letters of the material words forming the answer is valid" do
@@ -77,17 +75,27 @@ class FinalsValidatorTest < ActiveSupport::TestCase
   end
 
   test "a cryptic of another type does not trigger this validation" do
-    cryptic = build_cryptic(
+    assert_other_type_skips_validation(
       source_id: "val-finales-07",
-      statement: "Mi metido en el hogar da una prenda",
-      enumeration: "(6)",
-      answer: "CAMISA",
-      definitions: [ "una prenda" ],
-      indicators: [ "metido en" ],
-      material: [ "Mi", "el hogar" ],
-      cryptic_type: "contenedor"
+      message: "las letras finales de sus palabras, en orden, tienen que formar la respuesta"
     )
-    cryptic.valid?
-    assert_not_includes cryptic.errors[:material], "las letras finales de sus palabras, en orden, tienen que formar la respuesta"
+  end
+
+  test "a single material element with commas and the y connector is valid" do
+    cryptic = build_cryptic(
+      source_id: "val-finales-08",
+      material: [ "álbum, casa y amor" ]
+    )
+    assert cryptic.valid?
+  end
+
+  test "a single material element with commas and the y connector still rejects a wrong answer" do
+    cryptic = build_cryptic(
+      source_id: "val-finales-09",
+      material: [ "álbum, casa y amor" ],
+      answer: "MAS"
+    )
+    assert_not cryptic.valid?
+    assert_includes cryptic.errors[:material], "las letras finales de sus palabras, en orden, tienen que formar la respuesta"
   end
 end

@@ -1,7 +1,9 @@
 require "test_helper"
 
 class AnagramValidatorTest < ActiveSupport::TestCase
-  def valid_cryptic_attributes(overrides = {})
+  include CrypticValidatorTestHelper
+
+  def valid_cryptic_attributes
     {
       source_id: "val-anagrama-01",
       statement: "Amor loco da una fruta del bosque",
@@ -15,11 +17,7 @@ class AnagramValidatorTest < ActiveSupport::TestCase
       hint: "hint",
       explanation: "explanation",
       author: "Cátedra"
-    }.merge(overrides)
-  end
-
-  def build_cryptic(overrides = {})
-    Cryptic.new(valid_cryptic_attributes(overrides))
+    }
   end
 
   test "a material with the same letters as the answer is valid" do
@@ -67,17 +65,9 @@ class AnagramValidatorTest < ActiveSupport::TestCase
   end
 
   test "a cryptic of another type does not trigger this validation" do
-    cryptic = build_cryptic(
+    assert_other_type_skips_validation(
       source_id: "val-anagrama-07",
-      statement: "Mi metido en el hogar da una prenda",
-      enumeration: "(6)",
-      answer: "CAMISA",
-      definitions: [ "una prenda" ],
-      indicators: [ "metido en" ],
-      material: [ "Mi", "el hogar" ],
-      cryptic_type: "contenedor"
+      message: "tiene que tener exactamente las mismas letras que la respuesta"
     )
-    cryptic.valid?
-    assert_not_includes cryptic.errors[:material], "tiene que tener exactamente las mismas letras que la respuesta"
   end
 end
