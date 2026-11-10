@@ -40,12 +40,9 @@ class PlayerTest < ActiveSupport::TestCase
 
   test "uses the configured time zone instead of UTC when checking today" do
     player = players(:ana)
+    player.update!(current_streak: 2, best_streak: 2, last_played_on: Date.new(2026, 11, 8))
 
     travel_to Time.utc(2026, 11, 10, 1, 0, 0) do
-      player.update!(current_streak: 2, best_streak: 2, last_played_on: Date.current)
-    end
-
-    travel_to Time.utc(2026, 11, 10, 4, 0, 0) do
       assert_equal 2, player.active_streak
     end
   end
