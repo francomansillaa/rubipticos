@@ -43,6 +43,7 @@ class CrypticSynchronizer
     http.use_ssl = uri.scheme == "https"
     http.open_timeout = OPEN_TIMEOUT
     http.read_timeout = READ_TIMEOUT
+    http.max_retries = 0
 
     response = http.start { |client| client.get(uri.request_uri) }
     raise FetchError, "unexpected HTTP status #{response.code}" unless response.is_a?(Net::HTTPSuccess)
