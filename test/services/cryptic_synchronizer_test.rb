@@ -67,7 +67,7 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
 
   test "running with a different version but the same content creates nothing new" do
     Cryptic.update_all(active: false)
-    entries = [ cryptic_entry_from_hash(id: "cr-900", statement: "Lo que sale del horno es un carbohidrato", enumeracion: "(3)", respuesta: "PAN", definiciones: [ "un carbohidrato" ], indicadores: [], material: [], tipo: "charada", dificultad: "facil") ]
+    entries = [ bread_entry(id: "cr-900") ]
 
     first = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: entries, version: "v1")))
     assert_equal 1, first.synchronization.created_count
@@ -83,8 +83,8 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
 
   test "an invalid cryptic is rejected with its id and reason while the rest are processed" do
     entries = [
-      cryptic_entry_from_hash(id: "cr-901", statement: "Lo que sale del horno es un carbohidrato", enumeracion: "(3)", respuesta: "PAN", definiciones: [ "un carbohidrato" ], indicadores: [], material: [], tipo: "charada", dificultad: "facil"),
-      cryptic_entry_from_hash(id: "cr-902", statement: "Entrada sin respuesta", enumeracion: "(4)", definiciones: [], indicadores: [], material: [], tipo: "charada", dificultad: "facil")
+      bread_entry(id: "cr-901"),
+      bread_entry(id: "cr-902", respuesta: nil)
     ]
 
     result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: entries, version: "v-invalid")))
@@ -100,7 +100,7 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
   end
 
   test "an entry without id is rejected" do
-    entry = cryptic_entry_from_hash(id: nil, statement: "Entrada sin id", enumeracion: "(4)", respuesta: "MATE", definiciones: [], indicadores: [], material: [], tipo: "charada", dificultad: "facil")
+    entry = bread_entry(id: "cr-980")
     entry.delete("id")
 
     result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ entry ], version: "v-missing-id")))
@@ -113,7 +113,7 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
   end
 
   test "an entry that is not a hash is rejected with the not_a_hash reason while the rest are processed" do
-    valid_entry = cryptic_entry_from_hash(id: "cr-960", statement: "Lo que sale del horno es un carbohidrato", enumeracion: "(3)", respuesta: "PAN", definiciones: [ "un carbohidrato" ], indicadores: [], material: [], tipo: "charada", dificultad: "facil")
+    valid_entry = bread_entry(id: "cr-960")
 
     result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ "esto no es un objeto", valid_entry ], version: "v-not-a-hash")))
 
@@ -130,7 +130,7 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
     absent = Cryptic.create!(baseline_attributes(source_id: "cr-910"))
     present_invalid = Cryptic.create!(baseline_attributes(source_id: "cr-911"))
 
-    entry = cryptic_entry_from_hash(id: "cr-911", statement: present_invalid.statement, enumeracion: present_invalid.enumeration, definiciones: present_invalid.definitions, indicadores: present_invalid.indicators, material: present_invalid.material, tipo: present_invalid.cryptic_type, dificultad: present_invalid.difficulty)
+    entry = bread_entry(id: "cr-911", respuesta: nil)
 
     result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ entry ], version: "v-deactivate")))
 
@@ -144,7 +144,7 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
 
   test "does not reactivate a cryptic an admin disabled by hand even if it is present and valid" do
     disabled = Cryptic.create!(baseline_attributes(source_id: "cr-920", active: false))
-    entry = cryptic_entry_from_hash(id: "cr-920", statement: disabled.statement, enumeracion: disabled.enumeration, respuesta: disabled.answer, definiciones: disabled.definitions, indicadores: disabled.indicators, material: disabled.material, tipo: disabled.cryptic_type, dificultad: disabled.difficulty, ayuda: "Pista nueva")
+    entry = bread_entry(id: "cr-920", ayuda: "Pista nueva")
 
     result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ entry ], version: "v-no-reactivate")))
 
@@ -167,7 +167,7 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
   end
 
   test "a duplicate id in the catalog is rejected and not counted as created or updated" do
-    entry = cryptic_entry_from_hash(id: "cr-950", statement: "Lo que sale del horno es un carbohidrato", enumeracion: "(3)", respuesta: "PAN", definiciones: [ "un carbohidrato" ], indicadores: [], material: [], tipo: "charada", dificultad: "facil")
+    entry = bread_entry(id: "cr-950")
 
     result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ entry, entry ], version: "v-duplicate")))
 
@@ -201,7 +201,7 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
 
   test "rolls back everything when recording the synchronization fails" do
     Cryptic.update_all(active: false)
-    entries = [ cryptic_entry_from_hash(id: "cr-930", statement: "Lo que sale del horno es un carbohidrato", enumeracion: "(3)", respuesta: "PAN", definiciones: [ "un carbohidrato" ], indicadores: [], material: [], tipo: "charada", dificultad: "facil") ]
+    entries = [ bread_entry(id: "cr-930") ]
     cryptics_before = cryptics_snapshot
 
     error = assert_raises(StandardError) do
@@ -347,21 +347,21 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
       }.merge(overrides.stringify_keys)
     end
 
-    def cryptic_entry_from_hash(id:, statement:, enumeracion:, tipo:, dificultad:, definiciones:, indicadores:, material:, respuesta: nil, ayuda: nil)
+    def bread_entry(id:, **overrides)
       {
         "id" => id,
-        "enunciado" => statement,
-        "enumeracion" => enumeracion,
-        "respuesta" => respuesta,
-        "definiciones" => definiciones,
-        "indicadores" => indicadores,
-        "material" => material,
-        "tipo" => tipo,
-        "dificultad" => dificultad,
-        "ayuda" => ayuda,
+        "enunciado" => "Lo que sale del horno es un carbohidrato",
+        "enumeracion" => "(3)",
+        "respuesta" => "PAN",
+        "definiciones" => [ "un carbohidrato" ],
+        "indicadores" => [],
+        "material" => [],
+        "tipo" => "charada",
+        "dificultad" => "facil",
+        "ayuda" => nil,
         "explicacion" => "Explicación de prueba.",
         "autor" => "Cátedra"
-      }
+      }.merge(overrides.stringify_keys)
     end
 
     def baseline_attributes(source_id:, active: true)
