@@ -1,4 +1,4 @@
-class CreateBlockedNames < ActiveRecord::Migration[8.0]
+class CreateBlockedNames < ActiveRecord::Migration[8.1]
   def change
     create_table :blocked_names do |t|
       t.string :name, null: false

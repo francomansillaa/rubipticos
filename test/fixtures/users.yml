@@ -5,6 +5,7 @@ one:
   password_digest: <%= password_digest %>
   role: 0
   active: true
+
 two:
   email_address: two@example.com
   password_digest: <%= password_digest %>
