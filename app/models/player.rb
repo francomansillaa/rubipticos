@@ -7,6 +7,12 @@ class Player < ApplicationRecord
 
   validates :name, presence: true, length: { minimum: 3, maximum: 20 }, uniqueness: { case_sensitive: false }
 
+  def active_streak(on: Date.current)
+    return 0 unless [ on, on - 1.day ].include?(last_played_on)
+
+    current_streak
+  end
+
   private
     def strip_name
       self.name = name.strip if name

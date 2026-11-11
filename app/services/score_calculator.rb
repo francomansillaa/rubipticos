@@ -1,0 +1,47 @@
+class ScoreCalculator
+  MINIMUM_POINTS = 10
+  MINIMUM_TIME_FACTOR = Rational(1, 4)
+  HINT_PENALTY_PER_HINT = Rational(1, 5)
+  STREAK_BONUS_PER_DAY = Rational(1, 20)
+  MAXIMUM_STREAK_FACTOR = Rational(3, 2)
+
+  def self.call(base_points:, reference_seconds:, elapsed_seconds:, hints_used:, streak_days:)
+    new(
+      base_points: base_points,
+      reference_seconds: reference_seconds,
+      elapsed_seconds: elapsed_seconds,
+      hints_used: hints_used,
+      streak_days: streak_days
+    ).call
+  end
+
+  def initialize(base_points:, reference_seconds:, elapsed_seconds:, hints_used:, streak_days:)
+    @base_points = base_points
+    @reference_seconds = reference_seconds
+    @elapsed_seconds = elapsed_seconds
+    @hints_used = hints_used
+    @streak_days = streak_days
+  end
+
+  def call
+    points = base_points * time_factor * hints_factor * streak_factor
+    [ points.round, MINIMUM_POINTS ].max
+  end
+
+  private
+    attr_reader :base_points, :reference_seconds, :elapsed_seconds, :hints_used, :streak_days
+
+    def time_factor
+      return 1 if elapsed_seconds <= reference_seconds
+
+      [ Rational(reference_seconds, elapsed_seconds), MINIMUM_TIME_FACTOR ].max
+    end
+
+    def hints_factor
+      1 - HINT_PENALTY_PER_HINT * hints_used
+    end
+
+    def streak_factor
+      [ 1 + STREAK_BONUS_PER_DAY * streak_days, MAXIMUM_STREAK_FACTOR ].min
+    end
+end
