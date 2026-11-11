@@ -162,4 +162,34 @@ class GameTest < ActiveSupport::TestCase
       Game.insert!({ player_id: players(:carla).id, cryptic_id: cryptics(:facil_tres).id, status: "pending" })
     end
   end
+
+  test "elapsed_seconds is nil for a pending game" do
+    game = games(:carla_facil)
+
+    assert_nil game.elapsed_seconds
+  end
+
+  test "elapsed_seconds counts from started_at to now while in progress" do
+    game = games(:diego_facil)
+
+    travel_to game.started_at + 42.seconds do
+      assert_equal 42, game.elapsed_seconds
+    end
+  end
+
+  test "elapsed_seconds grows as time passes while the game is still in progress" do
+    game = games(:diego_facil)
+
+    first = travel_to(game.started_at + 10.seconds) { game.elapsed_seconds }
+    second = travel_to(game.started_at + 70.seconds) { game.elapsed_seconds }
+
+    assert_equal 10, first
+    assert_equal 70, second
+  end
+
+  test "elapsed_seconds is fixed between started_at and finished_at once the game is finished" do
+    game = games(:ana_facil)
+
+    assert_equal (game.finished_at - game.started_at).round, game.elapsed_seconds
+  end
 end

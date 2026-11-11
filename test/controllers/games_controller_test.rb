@@ -32,6 +32,33 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".alert-info", text: "Ya tenías una partida sin terminar. Te llevamos ahí."
   end
 
+  test "choosing a difficulty while a game is in progress resumes it instead of creating another one" do
+    post player_path, params: { player: { name: "Jugadora Resume Uno" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+    post game_start_path(game)
+
+    assert_no_difference "Game.count" do
+      post games_path, params: { difficulty: "medio" }
+    end
+    assert_redirected_to game_path(game)
+  end
+
+  test "choosing a difficulty after finishing the previous game starts a brand new one" do
+    post player_path, params: { player: { name: "Jugadora Resume Dos" } }
+    post games_path, params: { difficulty: "facil" }
+    first_game = Game.last
+    post game_start_path(first_game)
+    first_game.reload.solve!
+
+    assert_difference "Game.count", 1 do
+      post games_path, params: { difficulty: "medio" }
+    end
+    second_game = Game.last
+    assert_not_equal first_game, second_game
+    assert_redirected_to game_path(second_game)
+  end
+
   test "starting a game with no cryptics left shows a clear message" do
     post player_path, params: { player: { name: "Jugadora Dos" } }
 
@@ -106,5 +133,64 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 
     get game_path(game)
     assert_select "form[action=?]", game_surrender_path(game), count: 0
+  end
+
+  test "a pending game shows no stopwatch" do
+    post player_path, params: { player: { name: "Jugadora Reloj Uno" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+
+    get game_path(game)
+    assert_not_includes response.body, 'data-controller="stopwatch"'
+  end
+
+  test "the stopwatch value sent to the view matches the seconds elapsed on the server" do
+    travel_to Time.zone.parse("2026-01-01 10:00:00") do
+      post player_path, params: { player: { name: "Jugadora Reloj Dos" } }
+      post games_path, params: { difficulty: "facil" }
+      @game = Game.last
+      post game_start_path(@game)
+    end
+
+    travel_to Time.zone.parse("2026-01-01 10:02:05") do
+      get game_path(@game)
+      assert_includes response.body, 'data-stopwatch-seconds-value="125"'
+    end
+  end
+
+  test "revisiting an in-progress game later shows a larger stopwatch value" do
+    travel_to Time.zone.parse("2026-01-01 10:00:00") do
+      post player_path, params: { player: { name: "Jugadora Reloj Tres" } }
+      post games_path, params: { difficulty: "facil" }
+      @game = Game.last
+      post game_start_path(@game)
+    end
+
+    travel_to Time.zone.parse("2026-01-01 10:00:30") do
+      get game_path(@game)
+      assert_includes response.body, 'data-stopwatch-seconds-value="30"'
+    end
+
+    travel_to Time.zone.parse("2026-01-01 10:05:00") do
+      get game_path(@game)
+      assert_includes response.body, 'data-stopwatch-seconds-value="300"'
+    end
+  end
+
+  test "a finished game shows a fixed elapsed time with no stopwatch controller" do
+    travel_to Time.zone.parse("2026-01-01 10:00:00") do
+      post player_path, params: { player: { name: "Jugadora Reloj Final" } }
+      post games_path, params: { difficulty: "facil" }
+      @game = Game.last
+      post game_start_path(@game)
+    end
+
+    travel_to Time.zone.parse("2026-01-01 10:03:20") do
+      @game.surrender!
+    end
+
+    get game_path(@game)
+    assert_not_includes response.body, 'data-controller="stopwatch"'
+    assert_includes response.body, "3:20"
   end
 end

@@ -70,6 +70,7 @@ es:
       title: Partida en curso
       pending_difficulty: "Dificultad: %{difficulty}"
       play: Jugar
+      time_label: "Tiempo:"
     attempt_form:
       guess_label: Tu respuesta
       submit: Enviar
