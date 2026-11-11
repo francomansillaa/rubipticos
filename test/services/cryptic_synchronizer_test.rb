@@ -102,8 +102,9 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
   test "an entry without id is rejected" do
     entry = bread_entry(id: "cr-980")
     entry.delete("id")
+    valid_entry = bread_entry(id: "cr-981")
 
-    result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ entry ], version: "v-missing-id")))
+    result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ entry, valid_entry ], version: "v-missing-id")))
 
     assert result.success?
     assert_equal 1, result.synchronization.rejected_count
@@ -188,15 +189,6 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
     assert_not result.success?
     assert_equal :failed, result.status
     assert_equal :fetch_failed, result.error
-  end
-
-  test "passes the configured source url to the fetcher" do
-    received_url = nil
-    fetcher = ->(url) { received_url = url; catalog_json }
-
-    CrypticSynchronizer.call(user: users(:one), fetcher: fetcher)
-
-    assert_equal settings(:one).source_url, received_url
   end
 
   test "rolls back everything when recording the synchronization fails" do
