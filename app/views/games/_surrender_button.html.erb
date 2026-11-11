@@ -1,0 +1,4 @@
+<% if game.in_progress? %>
+  <%= button_to t("games.surrenders.button"), game_surrender_path(game),
+        class: "btn btn-outline-danger", data: { turbo_confirm: t("games.surrenders.confirm") } %>
+<% end %>

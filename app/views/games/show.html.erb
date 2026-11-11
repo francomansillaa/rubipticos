@@ -10,5 +10,6 @@
   <%= render "games/hints", game: @game %>
 
   <%= render "games/attempt_form", game: @game if @game.in_progress? %>
+  <%= render "games/surrender_button", game: @game %>
   <%= render "games/result", game: @game if @game.finished? %>
 <% end %>
