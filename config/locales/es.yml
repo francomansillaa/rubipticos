@@ -5,6 +5,8 @@ es:
     attributes:
       player:
         name: Nombre
+      attempt:
+        guess: Respuesta
       cryptic:
         source_id: Identificador de origen
         statement: Enunciado
@@ -30,10 +32,80 @@ es:
               no_digits: tiene que incluir al menos un número
             definitions:
               wrong_count_for_double_definition: tiene que tener exactamente 2 elementos cuando el tipo es doble definición
+            material:
+              hidden_answer_mismatch: tiene que contener la respuesta completa y sin espacios
+              anagram_mismatch: tiene que tener exactamente las mismas letras que la respuesta
+              initials_mismatch: las iniciales de sus palabras, en orden, tienen que formar la respuesta
+              finals_mismatch: las letras finales de sus palabras, en orden, tienen que formar la respuesta
+        game:
+          attributes:
+            base:
+              open_game_already_exists: ya tenés una partida sin terminar
+  cryptics:
+    difficulties:
+      facil: Fácil
+      medio: Medio
+      avanzado: Avanzado
+    types:
+      anagrama: Anagrama
+      oculta: Oculta
+      charada: Charada
+      contenedor: Contenedor
+      inversion: Inversión
+      supresion: Supresión
+      homofono: Homófono
+      doble_definicion: Doble definición
+      iniciales: Iniciales
+      finales: Finales
+      sustitucion: Sustitución
+      simbolos: Símbolos
+      combinada: Combinada
+  games:
+    create:
+      resumed_notice: Ya tenías una partida sin terminar. Te llevamos ahí.
+      errors:
+        invalid_difficulty: Elegí una dificultad válida.
+        no_cryptics_available: No quedan crípticos disponibles para esa dificultad.
+    show:
+      title: Partida en curso
+      pending_difficulty: "Dificultad: %{difficulty}"
+      play: Jugar
+    attempt_form:
+      guess_label: Tu respuesta
+      submit: Enviar
+    result:
+      headings:
+        solved: "¡Resolviste el críptico!"
+        surrendered: Partida terminada sin resolver
+      answer_label: "Respuesta:"
+    attempts:
+      create:
+        correct: "¡Correcto! Resolviste el críptico."
+        surrendered: Se te acabaron los intentos. La partida terminó sin resolver.
+        incorrect:
+          one: "Respuesta incorrecta. Te queda %{count} intento."
+          other: "Respuesta incorrecta. Te quedan %{count} intentos."
+        errors:
+          not_in_progress: Esta partida no admite más intentos.
+    hints:
+      labels:
+        type: Tipo
+        definition: Definición
+        indicator_and_material: Indicador y material
+        help: Ayuda
+      double_definition_notice: En doble definición no hay indicador ni material por separado. Fijate en las dos definiciones resaltadas en el enunciado.
+      request_button: "Pista %{number} de %{max}"
+    surrenders:
+      button: Rendirse
+      confirm: ¿Seguro que querés rendirte? Vas a ver la respuesta y no vas a poder seguir intentando.
+      create:
+        notice: Te rendiste. Acá tenés la respuesta y la explicación.
   home:
     index:
       title: Bienvenido a Rubípticos
       greeting: "¡Hola, %{name}!"
+      difficulty: Dificultad
+      play: Jugar
   players:
     new:
       title: Elegí tu nombre

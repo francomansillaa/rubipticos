@@ -1,0 +1,15 @@
+<h1><%= t(".title") %></h1>
+
+<%= tag.div(flash[:notice], class: "alert alert-info") if flash[:notice] %>
+<%= tag.div(flash[:alert], class: "alert alert-danger") if flash[:alert] %>
+
+<% if @game.pending? %>
+  <p><%= t(".pending_difficulty", difficulty: t("cryptics.difficulties.#{@game.cryptic.difficulty}")) %></p>
+  <%= button_to t(".play"), game_start_path(@game), class: "btn btn-primary" %>
+<% else %>
+  <%= render "games/hints", game: @game %>
+
+  <%= render "games/attempt_form", game: @game if @game.in_progress? %>
+  <%= render "games/surrender_button", game: @game %>
+  <%= render "games/result", game: @game if @game.finished? %>
+<% end %>

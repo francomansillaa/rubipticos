@@ -1,6 +1,8 @@
 require "test_helper"
 
 class CrypticTest < ActiveSupport::TestCase
+  include CrypticValidatorTestHelper
+
   def valid_cryptic_attributes
     {
       source_id: "cr-013",
@@ -16,10 +18,6 @@ class CrypticTest < ActiveSupport::TestCase
       explanation: "MI dentro de CASA (el hogar): CA + MI + SA = CAMISA.",
       author: "Cátedra"
     }
-  end
-
-  def build_cryptic(overrides = {})
-    Cryptic.new(valid_cryptic_attributes.merge(overrides))
   end
 
   test "a cryptic with valid attributes is valid" do
@@ -174,5 +172,19 @@ class CrypticTest < ActiveSupport::TestCase
     cryptic = build_cryptic(material: "el hogar")
     assert_not cryptic.valid?
     assert_includes cryptic.errors[:material], "tiene que ser una lista"
+  end
+
+  test "active scope excludes inactive cryptics" do
+    assert_includes Cryptic.active, cryptics(:medio)
+    assert_not_includes Cryptic.active, cryptics(:medio_inactivo)
+  end
+
+  test "unplayed_by excludes cryptics the player already has a game for" do
+    assert_not_includes Cryptic.unplayed_by(players(:ana)), cryptics(:facil)
+    assert_includes Cryptic.unplayed_by(players(:ana)), cryptics(:facil_dos)
+  end
+
+  test "destroying a cryptic with games is restricted" do
+    assert_raises(ActiveRecord::DeleteRestrictionError) { cryptics(:facil).destroy! }
   end
 end

@@ -11,4 +11,38 @@ class AttemptTest < ActiveSupport::TestCase
     game.attempts.create!(guess: "second guess")
     assert_equal(2, game.reload.attempts_count)
   end
+
+  test "strips leading and trailing spaces from the guess before saving" do
+    game = games(:diego_facil)
+    attempt = game.attempts.create!(guess: "  mora  ")
+
+    assert_equal "mora", attempt.guess
+  end
+
+  test "an empty guess is invalid" do
+    attempt = Attempt.new(game: games(:diego_facil), guess: "")
+
+    assert_not attempt.valid?
+    assert_includes attempt.errors[:guess], "no puede estar en blanco"
+  end
+
+  test "a guess made only of spaces is invalid" do
+    attempt = Attempt.new(game: games(:diego_facil), guess: "   ")
+
+    assert_not attempt.valid?
+    assert_includes attempt.errors[:guess], "no puede estar en blanco"
+  end
+
+  test "a guess made only of punctuation is invalid" do
+    attempt = Attempt.new(game: games(:diego_facil), guess: "¿-, .!?")
+
+    assert_not attempt.valid?
+    assert_includes attempt.errors[:guess], "no puede estar en blanco"
+  end
+
+  test "a guess with letters is valid even surrounded by punctuation" do
+    attempt = Attempt.new(game: games(:diego_facil), guess: "¿mora?")
+
+    assert attempt.valid?
+  end
 end
