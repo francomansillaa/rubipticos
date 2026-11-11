@@ -6,7 +6,7 @@ class UserTest < ActiveSupport::TestCase
     assert_equal("downcased@example.com", user.email_address)
   end
 
-test "valid user with default role" do
+  test "valid user with default role" do
     user = User.new(email_address: "new@example.com", password: "password123")
     assert user.valid?
     assert_equal "score_editor", user.role

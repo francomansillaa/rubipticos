@@ -2,7 +2,10 @@ require "test_helper"
 
 class DifficultySettingTest < ActiveSupport::TestCase
   test "valid with multiplier and correct reference time" do
+<<<<<<< Updated upstream
     # Usamos .build sobre un objeto válido existente o validamos la instancia recuperada
+=======
+>>>>>>> Stashed changes
     setting = difficulty_settings(:medio)
     assert setting.valid?
   end
