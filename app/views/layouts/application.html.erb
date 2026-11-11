@@ -19,7 +19,14 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="d-flex flex-column min-vh-100">
+    <%= render "shared/navbar" %>
+    <%= render "shared/flashes" %>
+
+    <main class="container my-4 flex-grow-1">
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
   </body>
 </html>

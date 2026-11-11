@@ -110,3 +110,15 @@ es:
     new:
       title: Elegí tu nombre
       submit: Continuar
+  navigation:
+    play: "Jugar"
+    streak: "Mi racha"
+    leaderboard: "Tabla de posiciones"
+    how_to_play: "Cómo se juega"
+    admin: "Administración"
+  admin:
+    title: "Panel de Administración"
+    navigation:
+      back_to_site: "Volver al sitio"
+  footer:
+    rights: "Todos los derechos reservados."

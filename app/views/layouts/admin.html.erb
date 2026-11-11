@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= t("admin.title") %> - <%= t("app.name") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-dark bg-secondary">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1"><%= t("admin.title") %></span>
+        <%= link_to t("admin.navigation.back_to_site"), root_path, class: "btn btn-outline-light btn-sm" %>
+      </div>
+    </nav>
+
+    <%= render "shared/flashes" %>
+
+    <main class="container my-4 flex-grow-1">
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
+  </body>
+</html>
