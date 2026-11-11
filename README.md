@@ -1,24 +1,113 @@
-# README
+# Rubípticos 🧩
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Un juego de crucigramas crípticos diario y de práctica desarrollado en Rails 8.1.
 
-Things you may want to cover:
+## 📌 Descripción del Proyecto
 
-* Ruby version
+Rubípticos es una plataforma web interactiva enfocada en la resolución de crucigramas crípticos en español. La aplicación permite a los usuarios jugar partidas diarias, practicar distintos tipos de acertijos crípticos (anagramas, dobles definiciones, charadas, etc.), acumular puntos y hacer un seguimiento detallado de sus estadísticas y rendimiento según la dificultad seleccionada.
 
-* System dependencies
+## 🛠️ Requisitos del Sistema
 
-* Configuration
+* **Ruby:** `3.4.0` (gestionado preferentemente vía `rbenv`)
+* **Rails:** `8.1.x`
+* **Node.js:** `>= 18.x`
+* **Yarn:** Gestor de paquetes para assets
+* **Base de Datos:** SQLite 3 (desarrollo y test)
+* **Frontend & Estilos:** Bootstrap (framework CSS principal)
 
-* Database creation
+## 🚀 Instalación y Configuración del Entorno Local
 
-* Database initialization
+### En Linux (Ubuntu / Debian / macOS) o Windows (WSL2)
 
-* How to run the test suite
+En Windows se recomienda utilizar **WSL2 (Windows Subsystem for Linux - Ubuntu)** para mantener un entorno Unix-like compatible.
 
-* Services (job queues, cache servers, search engines, etc.)
+Sigue estos pasos para clonar e instalar el proyecto en tu máquina local:
+## En Linux
+* ### 1.Clonar el repositorio en Linux
 
-* Deployment instructions
+```bash
+git clone https://github.com/francomansillaa/rubipticos.git
+cd rubipticos 
+```
 
-* ...
+* ### 2. Instalar dependencias de Ruby y JavaScript
+```bash
+bundle install
+yarn install
+```
+*  ### 3. Preparar la Base de Datos y Semillas
+```bash
+bin/rails db:prepare
+```
+* ### Si necesitas resetear la base de datos completa con los datos por defecto (Linux):
+```bash
+bin/rails db:migrate:reset db:seed
+```
+
+## En Windows (powershell / CMD nativo)
+* ### 1. Clonar el repositorio en Windows 
+
+```powershell
+git clone https://github.com/francomansillaa/rubipticos.git
+cd rubipticos
+```
+
+* ### 2. Instalar dependencias de Ruby y JavaScript
+```powershell
+bundle install
+yarn install
+```
+*  ### 3. Preparar la Base de Datos y Semillas
+```powershell
+ruby bin/rails db:prepare
+```
+
+* ### Si necesitas resetear la base de datos completa con los datos por defecto:(windows)
+```powershell
+ruby bin/rails db:migrate:reset db:seed
+```
+
+## 🏃 Ejecución de la Aplicación
+
+Para iniciar el servidor de desarrollo junto con la compilación de CSS/JS:
+```bash
+bin/dev
+```
+
+Una vez en marcha, accede desde tu navegador web a:
+👉 http://localhost:3000
+
+## 🧪 Pruebas
+
+### Para ejecutar la suite completa de pruebas unitarias y de integración:
+* ### En linux
+```bash
+bin/rails test
+```
+* ### En windows
+```powershell
+ruby bin/rails test
+```
+
+### Ejecutar el analizador de código de estilo (RuboCop)
+* ### En Linux
+```bash
+bundle exec rubocop
+# o también: bin/rubocop
+```
+* ### En Windows
+```powershell
+ruby bin/rubocop
+```
+### Para autocorregir automáticamente errores de estilo detectados:
+```bash
+bundle exec rubocop -A
+```
+
+## 👥 Equipo de Desarrollo
+
+* Balquinta, María Belén.  Legajo: 17845/9 
+
+* Lee, Angel Gustavo. Legajo: 23575/3
+
+* Mansilla, Augusto Franco. Legajo: 24473/3
