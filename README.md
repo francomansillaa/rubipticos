@@ -1,24 +1,56 @@
-# README
+# Rubípticos
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rubípticos es una aplicación web en Ruby on Rails para jugar y resolver crípticos.
 
-Things you may want to cover:
+## Requisitos
 
-* Ruby version
+- Ruby `4.0.6`
+- Node.js `22.22.1`
+- Yarn `1.x` (Classic)
+- SQLite3
 
-* System dependencies
+## Clonar e instalar
 
-* Configuration
+### Linux
 
-* Database creation
+```bash
+git clone https://github.com/francomansillaa/rubipticos.git
+cd rubipticos
+bundle install
+yarn install
+bin/rails db:prepare
+```
 
-* Database initialization
+También podés ejecutar:
 
-* How to run the test suite
+```bash
+bin/setup
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+### Windows (PowerShell)
 
-* Deployment instructions
+> Recomendado: tener instalados Ruby (RubyInstaller), Node.js y Yarn.
 
-* ...
+```powershell
+git clone https://github.com/francomansillaa/rubipticos.git
+cd rubipticos
+bundle install
+yarn install
+bin/rails db:prepare
+```
+
+## Levantar el proyecto
+
+Para iniciar servidor Rails + watcher de CSS:
+
+```bash
+bin/dev
+```
+
+## Lint
+
+Para correr RuboCop:
+
+```bash
+bin/rubocop
+```
