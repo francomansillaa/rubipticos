@@ -21,6 +21,7 @@ class CrypticSynchronizer
 
   OPEN_TIMEOUT = 10
   READ_TIMEOUT = 10
+  CATALOG_PATH = "/v1/cryptics.json"
 
   NETWORK_ERRORS = [
     Timeout::Error,
@@ -63,7 +64,7 @@ class CrypticSynchronizer
     return failed_result(:missing_source_url) if setting&.source_url.blank?
 
     begin
-      catalog = JSON.parse(fetcher.call(setting.source_url))
+      catalog = JSON.parse(fetcher.call(catalog_url(setting.source_url)))
     rescue JSON::ParserError
       return failed_result(:invalid_catalog)
     rescue *NETWORK_ERRORS
@@ -78,9 +79,20 @@ class CrypticSynchronizer
   private
     attr_reader :user, :fetcher
 
+    def catalog_url(source_url)
+      url = source_url.strip
+      return url if URI.parse(url).path.to_s.end_with?(".json")
+
+      "#{url.sub(%r{/+\z}, "")}#{CATALOG_PATH}"
+    end
+
     def valid_catalog?(catalog)
       catalog.is_a?(Hash) && catalog["version"].present? &&
-        catalog["cripticos"].is_a?(Array) && catalog["cripticos"].any?
+        catalog["cripticos"].is_a?(Array) && catalog["cripticos"].any? { |entry| identified?(entry) }
+    end
+
+    def identified?(entry)
+      entry.is_a?(Hash) && entry["id"].present?
     end
 
     def synchronize(catalog)
@@ -107,12 +119,12 @@ class CrypticSynchronizer
 
         reasons = structural_rejection_reasons(entry)
         if reasons.present?
-          rejected << { "id" => source_id, "reasons" => reasons }
+          rejected << rejection(source_id, reasons)
           next
         end
 
         if seen_ids.include?(source_id)
-          rejected << { "id" => source_id, "reasons" => [ I18n.t("cryptic_synchronizer.rejection_reasons.duplicate_id") ] }
+          rejected << rejection(source_id, [ I18n.t("cryptic_synchronizer.rejection_reasons.duplicate_id") ])
           next
         end
 
@@ -134,7 +146,7 @@ class CrypticSynchronizer
       cryptic.assign_attributes(map_attributes(entry))
 
       unless cryptic.valid?
-        rejected << { "id" => source_id, "reasons" => cryptic.errors.full_messages }
+        rejected << rejection(source_id, cryptic.errors.full_messages)
         return
       end
 
@@ -145,6 +157,10 @@ class CrypticSynchronizer
         cryptic.save!
         updated_ids << source_id
       end
+    end
+
+    def rejection(id, reasons)
+      { "id" => id, "reasons" => reasons }
     end
 
     def structural_rejection_reasons(entry)

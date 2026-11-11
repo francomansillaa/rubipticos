@@ -283,9 +283,44 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
     end
   end
 
+  test "a catalog whose entries have no usable id is invalid and deactivates nothing" do
+    Cryptic.update_all(active: false)
+    present = Cryptic.create!(baseline_attributes(source_id: "cr-970"))
+    entries = [ bread_entry(id: "x").except("id").merge("identificador" => "cr-971"), "esto no es un objeto" ]
+
+    assert_no_db_changes do
+      result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: entries, version: "v-no-ids")))
+
+      assert_not result.success?
+      assert_equal :invalid_catalog, result.error
+    end
+    assert present.reload.active?
+  end
+
+  test "a base source url gets the catalog path appended" do
+    assert_equal "https://ecorrons.github.io/cryptics-api/v1/cryptics.json", fetched_url_for("https://ecorrons.github.io/cryptics-api/")
+  end
+
+  test "a full source url ending in .json is used as is" do
+    url = "https://ecorrons.github.io/cryptics-api/v1/cryptics_with_errors.json"
+
+    assert_equal url, fetched_url_for(url)
+  end
+
   private
     def fetcher_returning(body)
       ->(_url) { body }
+    end
+
+    def fetched_url_for(source_url)
+      settings(:one).update!(source_url: source_url)
+      received_url = nil
+      fetcher = lambda do |url|
+        received_url = url
+        catalog_json
+      end
+      CrypticSynchronizer.call(user: users(:one), fetcher: fetcher)
+      received_url
     end
 
     def with_synchronization_create_failing
