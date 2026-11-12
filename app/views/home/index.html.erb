@@ -2,7 +2,6 @@
 
 <p><%= t(".greeting", name: current_player.name) %></p>
 
-<%= tag.div(flash[:alert], class: "alert alert-danger") if flash[:alert] %>
 
 <%= form_with url: games_path, class: "d-flex flex-column flex-sm-row gap-2" do |form| %>
   <%= form.label :difficulty, t(".difficulty"), class: "visually-hidden" %>

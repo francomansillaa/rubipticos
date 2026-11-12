@@ -29,7 +29,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to game_path(game)
 
     follow_redirect!
-    assert_select ".alert-info", text: "Ya tenías una partida sin terminar. Te llevamos ahí."
+    assert_select ".alert-success", text: "Ya tenías una partida sin terminar. Te llevamos ahí."
   end
 
   test "choosing a difficulty while a game is in progress resumes it instead of creating another one" do

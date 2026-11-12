@@ -22,7 +22,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to game_path(game)
 
     follow_redirect!
-    assert_select ".alert-info", text: "Ya tenías una partida sin terminar. Te llevamos ahí."
+    assert_select ".alert-success", text: "Ya tenías una partida sin terminar. Te llevamos ahí."
   end
 
   test "a player with an in-progress game is redirected to it with a notice" do
@@ -35,7 +35,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to game_path(game)
 
     follow_redirect!
-    assert_select ".alert-info", text: "Ya tenías una partida sin terminar. Te llevamos ahí."
+    assert_select ".alert-success", text: "Ya tenías una partida sin terminar. Te llevamos ahí."
   end
 
   test "a player whose only game is finished sees the home page normally" do
