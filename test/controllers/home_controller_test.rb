@@ -1,6 +1,37 @@
 require "test_helper"
 
 class HomeControllerTest < ActionDispatch::IntegrationTest
+  include CrypticBuilderTestHelper
+
+  test "no daily cryptic card is shown when there is no cryptic eligible for today" do
+    post player_path, params: { player: { name: "Jugadora Sin Diario" } }
+
+    get root_url
+    assert_not_includes response.body, "Críptico del día"
+  end
+
+  test "the daily cryptic card shows a play button when the player has not played it" do
+    create_cryptic!(source_id: "daily-home-1", answer: "MATE", daily_eligible: true)
+    post player_path, params: { player: { name: "Jugadora Tarjeta 1" } }
+
+    get root_url
+
+    assert_includes response.body, "Críptico del día"
+    assert_select "form[action=?]", daily_game_path
+  end
+
+  test "the daily cryptic card shows a message to come back tomorrow when the player already played it" do
+    daily_cryptic = create_cryptic!(source_id: "daily-home-2", answer: "MATE", daily_eligible: true)
+    post player_path, params: { player: { name: "Jugadora Tarjeta 2" } }
+    player = Player.find_by!(name: "Jugadora Tarjeta 2")
+    player.games.create!(cryptic: daily_cryptic, status: :solved, started_at: Time.current, finished_at: Time.current)
+
+    get root_url
+
+    assert_select "form[action=?]", daily_game_path, count: 0
+    assert_includes response.body, "Ya jugaste el críptico de hoy. Volvé mañana."
+  end
+
   test "visitor without a player is redirected to choose a name" do
     get root_url
     assert_redirected_to new_player_path

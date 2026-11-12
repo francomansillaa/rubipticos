@@ -2,6 +2,19 @@
 
 <p><%= t(".greeting", name: current_player.name) %></p>
 
+<% if @daily_cryptic %>
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="card-title h5"><%= t(".daily_cryptic.title") %></h2>
+      <p class="card-text"><%= t(".daily_cryptic.description") %></p>
+      <% if @daily_already_played %>
+        <p class="card-text text-muted mb-0"><%= t(".daily_cryptic.already_played") %></p>
+      <% else %>
+        <%= button_to t(".daily_cryptic.play"), daily_game_path, class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
 
 <%= form_with url: games_path, class: "d-flex flex-column flex-sm-row gap-2" do |form| %>
   <%= form.label :difficulty, t(".difficulty"), class: "visually-hidden" %>
