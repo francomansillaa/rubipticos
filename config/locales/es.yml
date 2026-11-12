@@ -106,6 +106,27 @@ es:
       confirm: ¿Seguro que querés rendirte? Vas a ver la respuesta y no vas a poder seguir intentando.
       create:
         notice: Te rendiste. Acá tenés la respuesta y la explicación.
+  leaderboards:
+    index:
+      title: Tabla de posiciones
+      tabs:
+        weekly: Esta semana
+        all_time: Histórico
+        best_streaks: Mejores rachas
+      difficulty_filter:
+        all: Todas
+      columns:
+        position: "#"
+        name: Jugador
+        points: Puntos
+        solved_count: Resueltos
+        avg_seconds: Tiempo promedio
+        no_hint_percentage: "% de resueltos sin pistas"
+        streak: Racha
+      no_data: "-"
+      best_streak_badge: "Mejor racha: %{days}"
+      best_streak_short: "Mejor: %{days}"
+      empty: Todavía no hay nadie en la tabla de posiciones.
   home:
     index:
       title: Bienvenido a Rubípticos

@@ -1,0 +1,52 @@
+<h1><%= t(".title") %></h1>
+
+<%= turbo_frame_tag "leaderboard" do %>
+  <ul class="nav nav-tabs mb-3">
+    <% LeaderboardQuery::TABS.each do |tab| %>
+      <li class="nav-item">
+        <%= link_to t(".tabs.#{tab}"), leaderboards_path(tab: tab), class: class_names("nav-link", active: @tab == tab) %>
+      </li>
+    <% end %>
+  </ul>
+
+  <% if LeaderboardQuery::POINTS_TABS.include?(@tab) %>
+    <div class="btn-group mb-3 flex-wrap" role="group">
+      <%= link_to t(".difficulty_filter.all"), leaderboards_path(tab: @tab),
+                  class: class_names("btn btn-outline-secondary btn-sm", active: @difficulty.blank?) %>
+      <% Cryptic::DIFFICULTIES.each do |difficulty| %>
+        <%= link_to t("cryptics.difficulties.#{difficulty}"), leaderboards_path(tab: @tab, difficulty: difficulty),
+                    class: class_names("btn btn-outline-secondary btn-sm", active: @difficulty == difficulty) %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th><%= t(".columns.position") %></th>
+          <th><%= t(".columns.name") %></th>
+          <th><%= t(".columns.points") %></th>
+          <th><%= t(".columns.solved_count") %></th>
+          <th><%= t(".columns.avg_seconds") %></th>
+          <th><%= t(".columns.no_hint_percentage") %></th>
+          <th><%= t(".columns.streak") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @leaderboard.rows.empty? %>
+          <tr><td colspan="7"><%= t(".empty") %></td></tr>
+        <% else %>
+          <% @leaderboard.rows.each do |row| %>
+            <%= render "leaderboards/row", row: row %>
+          <% end %>
+        <% end %>
+      </tbody>
+      <% if @leaderboard.current_player_row %>
+        <tfoot>
+          <%= render "leaderboards/row", row: @leaderboard.current_player_row %>
+        </tfoot>
+      <% end %>
+    </table>
+  </div>
+<% end %>

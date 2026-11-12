@@ -1,0 +1,14 @@
+<tr class="<%= "table-primary" if current_player && row.player_id == current_player.id %>">
+  <td><%= row.position %></td>
+  <td><%= row.name %></td>
+  <td><%= row.points %></td>
+  <td><%= row.solved_count %></td>
+  <td><%= row.avg_seconds ? format_duration(row.avg_seconds) : t("leaderboards.index.no_data") %></td>
+  <td><%= row.no_hint_percentage ? "#{row.no_hint_percentage}%" : t("leaderboards.index.no_data") %></td>
+  <td>
+    <%= row.current_streak %>
+    <span class="badge bg-secondary" title="<%= t("leaderboards.index.best_streak_badge", days: row.best_streak) %>">
+      <%= t("leaderboards.index.best_streak_short", days: row.best_streak) %>
+    </span>
+  </td>
+</tr>
