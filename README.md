@@ -172,6 +172,14 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 
 * **Validaciones dobles e internacionalización:** todas las restricciones críticas se aplican tanto a nivel de modelo ActiveRecord como en la base de datos (`null: false`, claves foráneas, índices únicos y restricciones `CHECK`). El código fuente se escribe en inglés y todos los textos visibles de la interfaz y mensajes de error se centralizan en `config/locales/es.yml`.
 
+* **Tabla de posiciones (`LeaderboardQuery`):**
+    * Es pública: se ve desde el menú, incluso antes de elegir un nombre. Muestra el top 20 y, si el jugador actual no está, su posición al pie.
+    * Ordena por puntos y desempata por menor tiempo promedio. Los jugadores bloqueados no aparecen.
+    * "Esta semana" cuenta la semana calendario, desde el lunes, en zona horaria de Argentina. "Histórico" cuenta todas las partidas desde el último reinicio de la tabla.
+    * En las pestañas de puntos solo aparecen los jugadores que resolvieron al menos un críptico en el período (y en la dificultad elegida si se usa el filtro).
+    * "Mejores rachas" ordena por racha activa y desempata por mejor racha. Una racha vencida (más de un día sin jugar) cuenta como 0 y el jugador no aparece en esa pestaña.
+    * "Porcentaje sin pistas" es el porcentaje de crípticos resueltos sin haber pedido ninguna pista.
+    
 * **Panel de administración con roles:** los controladores bajo `app/controllers/admin/` heredan de `Admin::BaseController` y verifican permisos por rol (`admin` o `score_editor`) en cada acción.
 
 ### 📖 Reglas del Juego e Interpretación del Enunciado
