@@ -1,13 +1,8 @@
+<% content_for(:title, "#{t("admin.title")} - #{t("app.name")}") %>
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
-    <title><%= t("admin.title") %> - <%= t("app.name") %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+    <%= render "shared/head" %>
   </head>
 
   <body class="bg-light d-flex flex-column min-vh-100">

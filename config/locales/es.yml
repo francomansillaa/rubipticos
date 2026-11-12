@@ -111,16 +111,16 @@ es:
       title: Elegí tu nombre
       submit: Continuar
   accessibility:
-    toggle_nav: "Alternar navegación"
-    close: "Cerrar"
+    toggle_nav: Alternar navegación
+    close: Cerrar
   navigation:
-    play: "Jugar"
-    streak: "Mi racha"
-    leaderboard: "Tabla de posiciones"
-    how_to_play: "Cómo se juega"
+    play: Jugar
+    streak: Mi racha
+    leaderboard: Tabla de posiciones
+    how_to_play: Cómo se juega
   footer:
-    rights: "Todos los derechos reservados."
+    rights: Todos los derechos reservados.
   admin:
-    title: "Panel de Administración"
+    title: Panel de Administración
     navigation:
-      back_to_site: "Volver al sitio"
+      back_to_site: Volver al sitio
