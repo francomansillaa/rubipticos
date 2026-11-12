@@ -8,7 +8,8 @@ module CrypticBuilderTestHelper
     material: [ "Norte", "el toro" ],
     cryptic_type: "contenedor",
     difficulty: "medio",
-    explanation: "N (norte) dentro de TORO: TOR + N + O = TORNO."
+    explanation: "N (norte) dentro de TORO: TOR + N + O = TORNO.",
+    hint: nil
   )
     Cryptic.create!(
       source_id: source_id,
@@ -20,7 +21,8 @@ module CrypticBuilderTestHelper
       material: material,
       cryptic_type: cryptic_type,
       difficulty: difficulty,
-      explanation: explanation
+      explanation: explanation,
+      hint: hint
     )
   end
 end
