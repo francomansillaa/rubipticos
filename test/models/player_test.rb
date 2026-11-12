@@ -46,4 +46,33 @@ class PlayerTest < ActiveSupport::TestCase
       assert_equal 2, player.active_streak
     end
   end
+
+  test "open_game returns nil when the player has no games at all" do
+    player = Player.create!(name: "Jugadora Sin Juegos")
+
+    assert_nil player.open_game
+  end
+
+  test "open_game returns the pending game" do
+    assert_equal games(:carla_facil), players(:carla).open_game
+  end
+
+  test "open_game returns the in_progress game" do
+    assert_equal games(:diego_facil), players(:diego).open_game
+  end
+
+  test "open_game ignores solved and surrendered games" do
+    player = players(:ana)
+    player.games.create!(cryptic: cryptics(:facil_dos), status: :solved, started_at: 1.day.ago, finished_at: 1.day.ago)
+    player.games.create!(cryptic: cryptics(:medio), status: :surrendered, started_at: 1.day.ago, finished_at: 1.day.ago, points: 0)
+
+    assert_nil player.open_game
+  end
+
+  test "open_game ignores other players' open games" do
+    player = Player.create!(name: "Jugadora Sin Juegos")
+
+    assert_nil player.open_game
+    assert_not_nil players(:carla).open_game
+  end
 end

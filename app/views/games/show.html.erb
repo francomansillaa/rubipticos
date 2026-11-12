@@ -7,6 +7,7 @@
   <p><%= t(".pending_difficulty", difficulty: t("cryptics.difficulties.#{@game.cryptic.difficulty}")) %></p>
   <%= button_to t(".play"), game_start_path(@game), class: "btn btn-primary" %>
 <% else %>
+  <%= render "games/stopwatch", game: @game %>
   <%= render "games/hints", game: @game %>
 
   <%= render "games/attempt_form", game: @game if @game.in_progress? %>

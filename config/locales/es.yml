@@ -70,6 +70,7 @@ es:
       title: Partida en curso
       pending_difficulty: "Dificultad: %{difficulty}"
       play: Jugar
+      time_label: "Tiempo:"
     attempt_form:
       guess_label: Tu respuesta
       submit: Enviar
@@ -110,6 +111,11 @@ es:
     new:
       title: Elegí tu nombre
       submit: Continuar
+  cryptic_synchronizer:
+    rejection_reasons:
+      not_a_hash: no es un objeto válido
+      missing_id: no tiene un identificador de origen
+      duplicate_id: está repetido en la fuente
   accessibility:
     toggle_nav: Alternar navegación
     close: Cerrar

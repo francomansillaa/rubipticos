@@ -1,0 +1,73 @@
+{
+  "version": "2026-10-26.1",
+  "generado": "2026-10-26",
+  "fuente": "Cátedra de Ruby on Rails",
+  "cripticos": [
+    {
+      "id": "cr-005",
+      "enunciado": "Rama de vuelta para querer",
+      "enumeracion": "(4)",
+      "respuesta": "AMAR",
+      "definiciones": ["querer"],
+      "indicadores": ["de vuelta"],
+      "material": ["Rama"],
+      "tipo": "inversion",
+      "dificultad": "facil",
+      "ayuda": "Leé la primera palabra de atrás para adelante.",
+      "explicacion": "RAMA al revés es AMAR.",
+      "autor": "Cátedra"
+    },
+    {
+      "id": "cr-006",
+      "enunciado": "Tour con el astro rey da una flor",
+      "enumeracion": "(7)",
+      "respuesta": "GIRASOL",
+      "definiciones": ["una flor"],
+      "indicadores": ["con"],
+      "material": ["Tour", "el astro rey"],
+      "tipo": "charada",
+      "dificultad": "facil",
+      "ayuda": "Un tour de una banda, seguido del astro que nos ilumina.",
+      "explicacion": "GIRA (tour) + SOL (el astro rey) = GIRASOL.",
+      "autor": "Cátedra"
+    },
+    {
+      "id": "cr-104",
+      "enunciado": "Felino o herramienta para cambiar la rueda",
+      "enumeracion": "(4)",
+      "definiciones": ["Felino", "herramienta para cambiar la rueda"],
+      "indicadores": [],
+      "material": [],
+      "tipo": "doble_definicion",
+      "dificultad": "facil",
+      "ayuda": "Pensá en lo que se usa para levantar el auto.",
+      "explicacion": "GATO es un felino y también el gato hidráulico para cambiar una rueda.",
+      "autor": "Cátedra"
+    },
+    {
+      "id": "cr-105",
+      "enunciado": "Rama de vuelta para querer",
+      "enumeracion": "(4)",
+      "respuesta": "AMAR",
+      "definiciones": ["querer"],
+      "indicadores": ["de vuelta"],
+      "material": ["Rama"],
+      "tipo": "palindromo",
+      "dificultad": "experto",
+      "ayuda": "Leé la primera palabra de atrás para adelante.",
+      "explicacion": "RAMA al revés es AMAR.",
+      "autor": "Cátedra"
+    },
+    {
+      "enunciado": "Entrada sin identificador de origen",
+      "enumeracion": "(4)",
+      "respuesta": "MATE",
+      "definiciones": [],
+      "indicadores": [],
+      "material": [],
+      "tipo": "charada",
+      "dificultad": "facil",
+      "autor": "Cátedra"
+    }
+  ]
+}
