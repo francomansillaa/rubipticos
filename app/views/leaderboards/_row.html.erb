@@ -8,7 +8,7 @@
   <td>
     <%= row.current_streak %>
     <span class="badge bg-secondary" title="<%= t("leaderboards.index.best_streak_badge", days: row.best_streak) %>">
-      <%= row.best_streak %>
+      <%= t("leaderboards.index.best_streak_short", days: row.best_streak) %>
     </span>
   </td>
 </tr>

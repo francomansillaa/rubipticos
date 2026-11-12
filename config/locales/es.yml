@@ -121,10 +121,11 @@ es:
         points: Puntos
         solved_count: Resueltos
         avg_seconds: Tiempo promedio
-        no_hint_percentage: Sin pistas
+        no_hint_percentage: "% de resueltos sin pistas"
         streak: Racha
       no_data: "-"
       best_streak_badge: "Mejor racha: %{days}"
+      best_streak_short: "Mejor: %{days}"
       empty: Todavía no hay nadie en la tabla de posiciones.
   home:
     index:
