@@ -10,3 +10,8 @@
         {}, class: "form-select" %>
   <%= form.submit t(".play"), class: "btn btn-primary" %>
 <% end %>
+
+<p>
+  <%= link_to t(".change_name"), edit_player_path %>
+  <%= link_to t(".start_over"), new_player_reset_path %>
+</p>

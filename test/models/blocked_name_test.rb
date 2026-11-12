@@ -18,4 +18,12 @@ class BlockedNameTest < ActiveSupport::TestCase
     assert_not duplicate.valid?
     assert_includes duplicate.errors[:name], "ya está en uso"
   end
+
+  test "rejects renaming a blocked name to one already taken by another blocked name" do
+    BlockedName.create!(name: "Inappropriate")
+    blocked = BlockedName.create!(name: "Other")
+
+    assert_not blocked.update(name: "INAPPROPRIATE")
+    assert_includes blocked.errors[:name], "ya está en uso"
+  end
 end

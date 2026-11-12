@@ -25,6 +25,11 @@ es:
         not_an_array: tiene que ser una lista
         not_in_statement: tiene que aparecer en el enunciado
       models:
+        player:
+          attributes:
+            name:
+              no_edge_spaces: no puede empezar ni terminar con espacios
+              blocked: no se puede usar
         cryptic:
           attributes:
             enumeration:
@@ -107,10 +112,24 @@ es:
       greeting: "¡Hola, %{name}!"
       difficulty: Dificultad
       play: Jugar
+      change_name: Cambiar de nombre
+      start_over: Empezar como otro jugador
   players:
+    form:
+      use_suggestion: "Usar «%{name}»"
     new:
       title: Elegí tu nombre
       submit: Continuar
+    edit:
+      title: Cambiar de nombre
+      submit: Guardar
+      notice: Cambiaste tu nombre correctamente.
+    resets:
+      new:
+        title: Empezar como otro jugador
+        warning: Tu jugador actual no se va a poder recuperar. Su historial queda guardado y sigue contando en la tabla de posiciones, pero nadie va a poder volver a jugar con él.
+        confirm: Confirmar
+        cancel: Cancelar
   cryptic_synchronizer:
     rejection_reasons:
       not_a_hash: no es un objeto válido

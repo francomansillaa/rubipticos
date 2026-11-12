@@ -1,0 +1,20 @@
+<% if @player.errors.any? %>
+  <ul>
+    <% @player.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @player, url: player_path do |form| %>
+  <%= form.label :name %>
+  <%= form.text_field :name, autofocus: true %>
+  <%= form.submit submit_label %>
+<% end %>
+
+<% if @suggested_name %>
+  <%= button_to t("players.form.use_suggestion", name: @suggested_name),
+        player_path,
+        params: { player: { name: @suggested_name } },
+        method: @player.persisted? ? :patch : :post %>
+<% end %>

@@ -1,15 +1,19 @@
 ana:
   token: fixture-token-ana
   name: Ana Fixture
+  name_key: ana fixture
 
 bruno:
   token: fixture-token-bruno
   name: Bruno Fixture
+  name_key: bruno fixture
 
 carla:
   token: fixture-token-carla
   name: Carla Fixture
+  name_key: carla fixture
 
 diego:
   token: fixture-token-diego
   name: Diego Fixture
+  name_key: diego fixture
