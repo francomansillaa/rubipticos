@@ -94,6 +94,17 @@ class GameTest < ActiveSupport::TestCase
     assert_equal original_finished_at, game.finished_at
   end
 
+  test "surrender! does not update the player's streak" do
+    game = games(:diego_facil)
+    player = game.player
+
+    assert game.surrender!
+    assert_equal 0, game.points
+    assert_nil game.streak_days
+    assert_equal 0, player.reload.current_streak
+    assert_nil player.last_played_on
+  end
+
   test "finished? is true for solved and surrendered games, false otherwise" do
     assert games(:ana_facil).finished?
     assert_not games(:carla_facil).finished?
