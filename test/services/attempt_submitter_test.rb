@@ -1,6 +1,8 @@
 require "test_helper"
 
 class AttemptSubmitterTest < ActiveSupport::TestCase
+  include CrypticBuilderTestHelper
+
   test "a correct guess normalized with accents, case and spaces solves the game" do
     game = in_progress_game(answer: "JAMÓN")
 
@@ -78,18 +80,7 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
     travel_to fixed_now do
       player = Player.create!(token: "attempt-submitter-flow", name: "Jugador Flujo",
                                current_streak: 3, best_streak: 3, last_played_on: Date.current - 1.day)
-      cryptic = Cryptic.create!(
-        source_id: "attempt-submitter-flow",
-        statement: "Norte metido en el toro: máquina de taller",
-        enumeration: "(5)",
-        answer: "TORNO",
-        definitions: [ "máquina de taller" ],
-        indicators: [ "metido en" ],
-        material: [ "Norte", "el toro" ],
-        cryptic_type: "contenedor",
-        difficulty: "medio",
-        explanation: "N (norte) dentro de TORO: TOR + N + O = TORNO."
-      )
+      cryptic = create_cryptic!(source_id: "attempt-submitter-flow")
       game = player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
       game.request_hint!
     end
@@ -150,10 +141,9 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
   private
     def in_progress_game(answer: "MORA")
       player = Player.create!(token: "attempt-submitter-#{SecureRandom.hex(4)}", name: "Jugador Intentos")
-      cryptic = Cryptic.create!(
+      cryptic = create_cryptic!(
         source_id: "attempt-submitter-#{SecureRandom.hex(4)}",
         statement: "La palabra #{answer} aparece escondida en el enunciado de prueba",
-        enumeration: "(#{AnswerNormalizer.call(answer).length})",
         answer: answer,
         definitions: [ "prueba" ],
         indicators: [ "escondida" ],

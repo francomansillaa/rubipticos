@@ -35,10 +35,10 @@ class GameSolver
     end
 
     def cryptic_type_score
-      CrypticTypeScore.find_by!(cryptic_type: game.cryptic.cryptic_type)
+      @cryptic_type_score ||= CrypticTypeScore.find_by!(cryptic_type: game.cryptic.cryptic_type)
     end
 
     def difficulty_setting
-      DifficultySetting.find_by!(difficulty: game.cryptic.difficulty)
+      @difficulty_setting ||= DifficultySetting.find_by!(difficulty: game.cryptic.difficulty)
     end
 end
