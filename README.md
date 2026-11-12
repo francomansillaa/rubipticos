@@ -8,7 +8,7 @@ Rubípticos es una plataforma web interactiva enfocada en la resolución de cruc
 
 ## 🛠️ Requisitos del Sistema
 
-* **Ruby:** `3.4.0` (gestionado preferentemente vía `rbenv`)
+* **Ruby:** `4.0.6` (gestionado preferentemente vía `rbenv`)
 * **Rails:** `8.1.x`
 * **Node.js:** `>= 18.x`
 * **Yarn:** Gestor de paquetes para assets
@@ -27,7 +27,7 @@ Sigue estos pasos para clonar e instalar el proyecto en tu máquina local:
 
 ```bash
 git clone https://github.com/francomansillaa/rubipticos.git
-cd rubipticos 
+cd rubipticos
 ```
 
 * ### 2. Instalar dependencias de Ruby y JavaScript
@@ -45,7 +45,7 @@ bin/rails db:migrate:reset db:seed
 ```
 
 ## En Windows (powershell / CMD nativo)
-* ### 1. Clonar el repositorio en Windows 
+* ### 1. Clonar el repositorio en Windows
 
 ```powershell
 git clone https://github.com/francomansillaa/rubipticos.git
@@ -68,12 +68,20 @@ ruby bin/rails db:migrate:reset db:seed
 ```
 
 ## 🏃 Ejecución de la Aplicación
-
 Para iniciar el servidor de desarrollo junto con la compilación de CSS/JS:
+* ## En Linux
 ```bash
 bin/dev
 ```
 
+* ## En Windows (PowerShell o CMD)
+```powershell
+    ruby bin/rails server
+    ```
+
+    ```powershell
+    yarn watch:css
+    ```
 Una vez en marcha, accede desde tu navegador web a:
 👉 http://localhost:3000
 
@@ -106,7 +114,7 @@ bundle exec rubocop -A
 
 ## 👥 Equipo de Desarrollo
 
-* Balquinta, María Belén.  Legajo: 17845/9 
+* Balquinta, María Belén.  Legajo: 17845/9
 
 * Lee, Angel Gustavo. Legajo: 23575/3
 
