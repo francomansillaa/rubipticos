@@ -34,7 +34,7 @@ class PlayerNameSuggesterTest < ActiveSupport::TestCase
     assert_equal 20, suggestion.length
   end
 
-  test "skips a variant that only differs in accents or case" do
+  test "skips a variant that only differs in case, even with accented characters" do
     Player.create!(name: "Ñandú_2")
 
     assert_equal "ÑANDÚ_3", PlayerNameSuggester.call("ÑANDÚ")

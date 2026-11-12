@@ -6,8 +6,8 @@ class Player < ApplicationRecord
   has_many :games, dependent: :restrict_with_exception
 
   validates :name, presence: true, length: { minimum: 3, maximum: 20 }
-  validate :name_without_edge_spaces
-  validate :name_not_blocked
+  validate :name_without_edge_spaces, if: :will_save_change_to_name?
+  validate :name_not_blocked, if: :will_save_change_to_name?
 
   def active_streak(on: Date.current)
     return 0 unless [ on, on - 1.day ].include?(last_played_on)

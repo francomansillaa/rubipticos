@@ -118,7 +118,7 @@ class PlayerTest < ActiveSupport::TestCase
     assert_includes player.errors[:name], "no se puede usar"
   end
 
-  test "rejects a name that only differs in accents or case from an existing player" do
+  test "rejects a name that only differs in case from an existing player, even with accented characters" do
     Player.create!(name: "Ángel")
     player = Player.new(name: "ÁNGEL")
 
@@ -126,11 +126,46 @@ class PlayerTest < ActiveSupport::TestCase
     assert_includes player.errors[:name], "ya está en uso"
   end
 
-  test "rejects a name that matches a blocked name except for accents or case" do
+  test "rejects a name that matches a blocked name regardless of case, even with accented characters" do
     BlockedName.create!(name: "Ñandú")
     player = Player.new(name: "ÑANDÚ")
 
     assert_not player.valid?
     assert_includes player.errors[:name], "no se puede usar"
+  end
+
+  test "allows a name that only differs from an existing player in accents" do
+    Player.create!(name: "Angel")
+    player = Player.new(name: "Ángel")
+
+    assert player.valid?
+  end
+
+  test "an existing player whose name was blocked later can still be saved" do
+    player = players(:ana)
+    BlockedName.create!(name: player.name)
+
+    assert player.update(current_streak: 1)
+  end
+
+  test "rejects renaming a player to a name that is blocked" do
+    player = players(:ana)
+
+    assert_not player.update(name: blocked_names(:offensive_one).name)
+    assert_includes player.errors[:name], "no se puede usar"
+  end
+
+  test "rejects renaming a player to a name already taken by another player" do
+    player = players(:ana)
+
+    assert_not player.update(name: players(:bruno).name.upcase)
+    assert_includes player.errors[:name], "ya está en uso"
+  end
+
+  test "rejects renaming a player to a name with edge spaces" do
+    player = players(:ana)
+
+    assert_not player.update(name: " #{player.name}")
+    assert_includes player.errors[:name], "no puede empezar ni terminar con espacios"
   end
 end
