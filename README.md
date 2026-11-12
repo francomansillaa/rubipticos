@@ -113,6 +113,14 @@ ruby bin/rubocop
 ```bash
 bundle exec rubocop -A
 ```
+## 🔐 Credenciales de Desarrollo (Seeds)
+
+Al ejecutar `bin/rails db:prepare` o `bin/rails db:seed`, se crean los siguientes usuarios iniciales:
+
+| Rol | Email | Contraseña |
+| :--- | :--- | :--- |
+| **Administrador (`admin`)** | `admin@rubipticos.com` | `admin123456` |
+| **Editor de puntajes (`score_editor`)** | `editor@rubipticos.com` | `editor123456` |
 
 ## 👥 Equipo de Desarrollo
 
@@ -120,4 +128,4 @@ bundle exec rubocop -A
 
 * Lee, Angel Gustavo. Legajo: 23575/3
 
-* Mansilla, Augusto Franco. Legajo: 24473/3
+* Mansilla, Franco Augusto. Legajo: 24473/3
