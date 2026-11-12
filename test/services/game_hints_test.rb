@@ -1,6 +1,8 @@
 require "test_helper"
 
 class GameHintsTest < ActiveSupport::TestCase
+  include CrypticBuilderTestHelper
+
   test "no hints are revealed before any is requested" do
     game = games(:diego_facil)
 
@@ -80,10 +82,8 @@ class GameHintsTest < ActiveSupport::TestCase
   private
     def double_definition_game
       player = Player.create!(token: "game-hints-#{SecureRandom.hex(4)}", name: "Jugador Doble")
-      cryptic = Cryptic.create!(
-        source_id: "game-hints-#{SecureRandom.hex(4)}",
+      cryptic = create_cryptic!(
         statement: "Golpe fuerte o bebida de malta",
-        enumeration: "(5)",
         answer: "PUNCH",
         definitions: [ "Golpe fuerte", "bebida de malta" ],
         indicators: [],

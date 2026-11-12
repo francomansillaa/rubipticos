@@ -1,6 +1,8 @@
 require "test_helper"
 
 class Games::HintsControllerTest < ActionDispatch::IntegrationTest
+  include CrypticBuilderTestHelper
+
   test "requesting the four hints in order reveals them one by one" do
     game = anagram_game_for("Jugadora Pistas")
 
@@ -124,10 +126,8 @@ class Games::HintsControllerTest < ActionDispatch::IntegrationTest
     def anagram_game_for(player_name)
       post player_path, params: { player: { name: player_name } }
       player = Player.find_by!(name: player_name)
-      cryptic = Cryptic.create!(
-        source_id: "hints-controller-#{SecureRandom.hex(4)}",
+      cryptic = create_cryptic!(
         statement: "Amor loco da una fruta del bosque",
-        enumeration: "(4)",
         answer: "MORA",
         definitions: [ "una fruta del bosque" ],
         indicators: [ "loco" ],
@@ -143,10 +143,8 @@ class Games::HintsControllerTest < ActionDispatch::IntegrationTest
     def double_definition_game_for(player_name)
       post player_path, params: { player: { name: player_name } }
       player = Player.find_by!(name: player_name)
-      cryptic = Cryptic.create!(
-        source_id: "hints-controller-#{SecureRandom.hex(4)}",
+      cryptic = create_cryptic!(
         statement: "Golpe fuerte o bebida de malta",
-        enumeration: "(5)",
         answer: "PUNCH",
         definitions: [ "Golpe fuerte", "bebida de malta" ],
         indicators: [],
