@@ -76,12 +76,14 @@ bin/dev
 
 * ## En Windows (PowerShell o CMD)
 ```powershell
-    ruby bin/rails server
-    ```
+ruby bin/rails server
+```
 
-    ```powershell
-    yarn watch:css
-    ```
+En otra terminal:
+
+```powershell
+yarn watch:css
+```
 Una vez en marcha, accede desde tu navegador web a:
 👉 http://localhost:3000
 
