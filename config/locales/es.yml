@@ -125,7 +125,6 @@ es:
         streak: Racha
       no_data: "-"
       best_streak_badge: "Mejor racha: %{days}"
-      current_player_position: "Tu posición: %{position}"
       empty: Todavía no hay nadie en la tabla de posiciones.
   home:
     index:

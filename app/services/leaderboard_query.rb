@@ -1,24 +1,26 @@
 class LeaderboardQuery
   TABS = %w[weekly all_time best_streaks].freeze
+  DEFAULT_TAB = "weekly"
   POINTS_TABS = %w[weekly all_time].freeze
   TOP_LIMIT = 20
 
   Row = Struct.new(:position, :player_id, :name, :points, :solved_count, :avg_seconds,
                     :no_hint_percentage, :current_streak, :best_streak, keyword_init: true)
-  Result = Struct.new(:rows, :current_player_row, keyword_init: true)
+  Result = Struct.new(:rows, :current_player_row, :tab, :difficulty, keyword_init: true)
 
   def self.call(tab:, difficulty: nil, current_player: nil)
     new(tab: tab, difficulty: difficulty, current_player: current_player).call
   end
 
   def initialize(tab:, difficulty: nil, current_player: nil)
-    @tab = TABS.include?(tab) ? tab : "weekly"
+    @tab = TABS.include?(tab) ? tab : DEFAULT_TAB
     @difficulty = difficulty if POINTS_TABS.include?(@tab) && Cryptic::DIFFICULTIES.include?(difficulty)
     @current_player = current_player
   end
 
   def call
-    Result.new(rows: top_rows, current_player_row: current_player_row)
+    rows = top_rows
+    Result.new(rows: rows, current_player_row: current_player_row(rows), tab: tab, difficulty: difficulty)
   end
 
   private
@@ -29,8 +31,9 @@ class LeaderboardQuery
       execute(sql, *ranked_binds, TOP_LIMIT).map { |row| build_row(row) }
     end
 
-    def current_player_row
+    def current_player_row(rows)
       return nil unless current_player
+      return nil if rows.any? { |row| row.player_id == current_player.id }
 
       sql = "SELECT * FROM (#{ranked_sql}) WHERE player_id = ?"
       row = execute(sql, *ranked_binds, current_player.id).first
@@ -67,15 +70,28 @@ class LeaderboardQuery
                players.best_streak AS best_streak,
                RANK() OVER (ORDER BY #{order_clause}) AS position
         FROM players
-        LEFT JOIN (#{stats_sql}) AS stats ON stats.player_id = players.id
+        #{stats_join_sql}
         WHERE players.blocked = ?
+        #{streak_filter_sql}
       SQL
     end
 
     def ranked_binds
       binds = active_streak_binds
       binds += active_streak_binds if tab == "best_streaks"
-      binds + stats_binds + [ false ]
+      binds += stats_binds
+      binds << false
+      binds += active_streak_binds if tab == "best_streaks"
+      binds
+    end
+
+    def stats_join_sql
+      join_type = POINTS_TABS.include?(tab) ? "INNER JOIN" : "LEFT JOIN"
+      "#{join_type} (#{stats_sql}) AS stats ON stats.player_id = players.id"
+    end
+
+    def streak_filter_sql
+      tab == "best_streaks" ? "AND #{active_streak_sql} > 0" : ""
     end
 
     def active_streak_sql
@@ -114,9 +130,12 @@ class LeaderboardQuery
 
     def since_at
       reset_at = Setting.first&.leaderboard_reset_at
-      return reset_at || Time.at(0) unless tab == "weekly"
 
-      [ reset_at, Time.current.beginning_of_week ].compact.max
+      if tab == "weekly"
+        [ reset_at, Time.current.beginning_of_week ].compact.max
+      else
+        reset_at || Time.zone.at(0)
+      end
     end
 
     def order_clause
