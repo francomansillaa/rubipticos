@@ -116,3 +116,17 @@ es:
       not_a_hash: no es un objeto válido
       missing_id: no tiene un identificador de origen
       duplicate_id: está repetido en la fuente
+  accessibility:
+    toggle_nav: Alternar navegación
+    close: Cerrar
+  navigation:
+    play: Jugar
+    streak: Mi racha
+    leaderboard: Tabla de posiciones
+    how_to_play: Cómo se juega
+  footer:
+    rights: Todos los derechos reservados.
+  admin:
+    title: Panel de Administración
+    navigation:
+      back_to_site: Volver al sitio

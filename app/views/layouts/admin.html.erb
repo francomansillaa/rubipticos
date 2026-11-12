@@ -1,0 +1,24 @@
+<% content_for(:title, "#{t("admin.title")} - #{t("app.name")}") %>
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= render "shared/head" %>
+  </head>
+
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-dark bg-secondary">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1"><%= t("admin.title") %></span>
+        <%= link_to t("admin.navigation.back_to_site"), root_path, class: "btn btn-outline-light btn-sm" %>
+      </div>
+    </nav>
+
+    <%= render "shared/flashes" %>
+
+    <main class="container my-4 flex-grow-1">
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
+  </body>
+</html>
