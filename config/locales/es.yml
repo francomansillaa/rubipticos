@@ -198,3 +198,105 @@ es:
         body: "Tu mejor marca fue de %{best}. Resolvé un críptico hoy para volver a arrancar."
       active_notice: "¡Vas muy bien! Resolvé un críptico cada día calendario para mantener tu racha."
       play_button: Ir a jugar
+  how_to_play:
+    show:
+      title: Cómo se juega
+      subtitle: Aprendé a descifrar pistas crípticas, aprovechar las ayudas y sumar el máximo puntaje.
+      anatomy:
+        heading: "¿Cómo funciona un acertijo críptico?"
+        intro: "Cada pista críptica es un rompecabezas en dos partes que apuntan a la misma solución: una definición directa (al principio o al final del enunciado) y un juego de palabras con un indicador que señala qué operación hacer con las letras. Entre paréntesis se indica la longitud de la respuesta."
+        example_badge: Ejemplo fuera del catálogo
+        example_statement: "Sentimiento que vuelve de ROMA (4)"
+        example_breakdown: "«Sentimiento» es la definición; «que vuelve» indica inversión; «ROMA» son las letras que se dan vuelta. Solución: AMOR."
+      types:
+        heading: Tipos de críptico
+        intro: "En Rubípticos vas a encontrar 13 mecanismos distintos para construir la respuesta:"
+        example_label: "Ejemplo:"
+        answer_label: "Respuesta:"
+        items:
+          anagrama:
+            name: Anagrama
+            description: Reordena todas las letras de una o más palabras del enunciado señaladas por un indicador de mezcla o movimiento.
+            example: "Fruta mezclada en MORA (4)"
+            answer: ROMA
+          oculta:
+            name: Oculta
+            description: La respuesta aparece escrita de forma continua y exacta escondida dentro de palabras consecutivas del enunciado.
+            example: "Infusión escondida en el monte alto (2)"
+            answer: TÉ (monTE Alto)
+          charada:
+            name: Charada
+            description: Une dos o más piezas o palabras cortas en orden para formar la solución completa.
+            example: "Astro rey más nota musical forman un instrumento (5)"
+            answer: SOLFA (SOL + FA)
+          contenedor:
+            name: Contenedor
+            description: Inserta un bloque de letras dentro de otro según un indicador de inclusión (en, dentro de, rodeado por).
+            example: "Nota musical dentro de la red (5)"
+            answer: DORE (DO en RE)
+          inversion:
+            name: Inversión
+            description: Invierte el orden de las letras de una palabra o fragmento (al revés, hacia atrás, vuelve).
+            example: "Sentimiento que vuelve de ROMA (4)"
+            answer: AMOR (ROMA al revés)
+          supresion:
+            name: Supresión
+            description: Quita una o varias letras (la inicial, la final o el centro) a una palabra base.
+            example: "Tiempo pasado tras quitarle la cabeza a PERA (3)"
+            answer: ERA (PERA sin la P)
+          homofono:
+            name: Homófono
+            description: Suena igual que otra palabra al pronunciarse en voz alta, aunque se escriba distinto.
+            example: "Saludo que suena como una onda en el mar (4)"
+            answer: HOLA (suena como OLA)
+          doble_definicion:
+            name: Doble definición
+            description: No usa juegos de letras ni indicadores; ofrece dos significados diferentes de la misma palabra.
+            example: "Entidad financiera y asiento de plaza (5)"
+            answer: BANCO
+          iniciales:
+            name: Iniciales
+            description: Se forma tomando exclusivamente la primera letra de cada palabra del fragmento indicado.
+            example: "Principios de Sol, Oso y Luna (3)"
+            answer: SOL (S + O + L)
+          finales:
+            name: Finales
+            description: Se forma tomando la última letra de cada palabra del fragmento indicado en orden.
+            example: "Extremos finales de mar, sol y pan (3)"
+            answer: RLN (maR, soL, paN)
+          sustitucion:
+            name: Sustitución
+            description: Reemplaza una letra o fragmento por otro dentro de una palabra conocida.
+            example: "Cambia la inicial de CASA por M para amasar harina (4)"
+            answer: MASA
+          simbolos:
+            name: Símbolos
+            description: Usa abreviaturas estándar, números romanos, puntos cardinales o símbolos químicos (por ejemplo, Norte = N, Oeste = O).
+            example: "Norte más Oeste forman negación (2)"
+            answer: NO (N + O)
+          combinada:
+            name: Combinada
+            description: Combina dos o más mecanismos anteriores en un mismo enunciado (por ejemplo, inversión más charada).
+            example: "Nota al revés seguida de sol forma una tela (5)"
+            answer: LASOL
+      hints:
+        heading: Pistas y desarrollo de la partida
+        items:
+          attempts: "Tenés hasta 5 intentos por partida. Al enviar tu respuesta no importan las mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N."
+          steps: "Si te trabás, podés pedir hasta 4 pistas escalonadas en orden: 1) Tipo de críptico, 2) Definición resaltada, 3) Indicador y material resaltados, y 4) Ayuda textual."
+          double_def: "En los crípticos de doble definición no hay indicador ni material por separado: la tercera pista resalta ambas definiciones en el enunciado."
+          surrender: "Podés rendirte en cualquier momento para ver la respuesta y su explicación completa, aunque esa partida sumará 0 puntos."
+      scoring:
+        heading: Puntaje y dificultades
+        items:
+          formula: "Cada críptico resuelto parte de un puntaje base según su tipo y se multiplica según la dificultad elegida: Fácil (×1), Medio (×2) y Avanzado (×3)."
+          modifiers: "Tu puntaje final se ajusta por el tiempo que tardaste respecto del tiempo de referencia (60s en Fácil, 180s en Medio y 300s en Avanzado), la cantidad de pistas usadas y tu racha activa."
+          minimum: "Siempre que resuelvas el críptico vas a sumar un mínimo garantizado de 10 puntos. Si te rendís o agotás los 5 intentos, obtenés 0 puntos."
+      streaks:
+        heading: Rachas diarias
+        items:
+          increment: "Tu racha cuenta cuántos días calendario consecutivos resolviste al menos un críptico."
+          same_day: "Resolver varios crípticos el mismo día suma puntos para la tabla de posiciones, pero mantiene tu racha diaria sin duplicarla."
+          reset: "Rendirte o fallar una partida no corta tu racha en el momento; solo se reinicia si pasa un día calendario completo sin que resuelvas ningún críptico."
+      cta: "¿Listo para empezar? Volvé al inicio y elegí tu dificultad."
+      play_button: Ir a jugar
