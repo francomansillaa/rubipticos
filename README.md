@@ -113,6 +113,7 @@ ruby bin/rubocop
 ```bash
 bundle exec rubocop -A
 ```
+
 ## 🔐 Credenciales de Desarrollo (Seeds)
 
 Al ejecutar `bin/rails db:prepare` o `bin/rails db:seed`, se crean los siguientes usuarios iniciales:

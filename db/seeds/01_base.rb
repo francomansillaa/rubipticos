@@ -12,36 +12,18 @@ User.find_or_create_by!(email_address: "editor@rubipticos.com") do |user|
   user.active = true
 end
 
-Setting.find_or_create_by!(source_url: "https://ecorrons.github.io/cryptics-api") do |setting|
-  setting.welcome_text = "Bienvenido a Rubípticos"
-end
+Setting.first_or_create!(source_url: "https://ecorrons.github.io/cryptics-api", welcome_text: "Bienvenido a Rubípticos")
 
-cryptic_type_scores = {
-  anagrama: 100,
-  oculta: 100,
-  charada: 120,
-  contenedor: 120,
-  inversion: 110,
-  supresion: 110,
-  homofono: 130,
-  doble_definicion: 90,
-  iniciales: 80,
-  finales: 80,
-  sustitucion: 120,
-  simbolos: 130,
-  combinada: 150
-}
-
-cryptic_type_scores.each do |cryptic_type, points|
+%i[anagrama oculta charada contenedor inversion supresion homofono doble_definicion iniciales finales sustitucion simbolos combinada].each do |cryptic_type|
   CrypticTypeScore.find_or_create_by!(cryptic_type: cryptic_type) do |record|
-    record.points = points
+    record.points = 100
   end
 end
 
 difficulty_settings = [
-  { difficulty: :facil, multiplier: 1.0, reference_seconds: 180 },
-  { difficulty: :medio, multiplier: 1.5, reference_seconds: 300 },
-  { difficulty: :avanzado, multiplier: 2.0, reference_seconds: 480 }
+  { difficulty: :facil, multiplier: 1, reference_seconds: 60 },
+  { difficulty: :medio, multiplier: 2, reference_seconds: 180 },
+  { difficulty: :avanzado, multiplier: 3, reference_seconds: 300 }
 ]
 
 difficulty_settings.each do |attrs|
