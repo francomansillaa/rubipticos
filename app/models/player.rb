@@ -13,6 +13,10 @@ class Player < ApplicationRecord
     current_streak
   end
 
+  def open_game
+    games.open.first
+  end
+
   private
     def strip_name
       self.name = name.strip if name

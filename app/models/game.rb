@@ -32,6 +32,12 @@ class Game < ApplicationRecord
     solved? || surrendered?
   end
 
+  def elapsed_seconds
+    return nil unless started_at
+
+    ((finished_at || Time.current) - started_at).round
+  end
+
   def request_hint!
     with_lock do
       return false unless in_progress? && hints_used < MAX_HINTS

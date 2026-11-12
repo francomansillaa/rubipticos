@@ -13,7 +13,7 @@ class GameStarter
   end
 
   def call
-    open_game = player.games.open.first
+    open_game = player.open_game
     return resumed_result(open_game) if open_game
 
     return invalid_difficulty_result unless Cryptic::DIFFICULTIES.include?(difficulty)
@@ -35,7 +35,7 @@ class GameStarter
           game = player.games.create!(cryptic_id: cryptic_id, status: :pending)
           return success_result(game)
         rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid => e
-          open_game = player.games.open.first
+          open_game = player.open_game
           return resumed_result(open_game) if open_game
           raise if e.is_a?(ActiveRecord::RecordInvalid)
 
