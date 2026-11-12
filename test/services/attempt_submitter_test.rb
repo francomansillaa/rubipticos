@@ -66,7 +66,40 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
 
     assert result.correct
     assert game.reload.solved?
-    assert_nil game.points
+    assert_equal 105, game.points
+  end
+
+  test "a correct guess saves points and streak_days through the full flow" do
+    cryptic_type_scores(:contenedor).update!(points: 100)
+    difficulty_settings(:medio).update!(multiplier: 2, reference_seconds: 180)
+    fixed_now = Time.zone.parse("2026-11-10 10:00:00")
+    game = nil
+
+    travel_to fixed_now do
+      player = Player.create!(token: "attempt-submitter-flow", name: "Jugador Flujo",
+                               current_streak: 3, best_streak: 3, last_played_on: Date.current - 1.day)
+      cryptic = Cryptic.create!(
+        source_id: "attempt-submitter-flow",
+        statement: "Norte metido en el toro: máquina de taller",
+        enumeration: "(5)",
+        answer: "TORNO",
+        definitions: [ "máquina de taller" ],
+        indicators: [ "metido en" ],
+        material: [ "Norte", "el toro" ],
+        cryptic_type: "contenedor",
+        difficulty: "medio",
+        explanation: "N (norte) dentro de TORO: TOR + N + O = TORNO."
+      )
+      game = player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
+      game.request_hint!
+    end
+
+    result = travel_to(fixed_now + 240.seconds) { AttemptSubmitter.call(game: game, guess: "torno") }
+
+    assert result.correct
+    game.reload
+    assert_equal 144, game.points
+    assert_equal 4, game.streak_days
   end
 
   test "the saved attempt is marked correct when it matches and incorrect otherwise" do

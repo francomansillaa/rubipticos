@@ -21,7 +21,7 @@ class Game < ApplicationRecord
   end
 
   def solve!
-    finish!(:solved)
+    GameSolver.call(game: self)
   end
 
   def surrender!

@@ -22,7 +22,7 @@ class AttemptSubmitter
       game.reload
 
       if attempt.correct
-        game.solve!
+        GameSolver.call(game: game)
       elsif game.attempts_count >= Attempt::MAX_ATTEMPTS
         game.surrender!
       end
