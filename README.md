@@ -14,67 +14,80 @@ Rubípticos es una plataforma web interactiva enfocada en la resolución de cruc
 * **Yarn:** Gestor de paquetes para assets
 * **Base de Datos:** SQLite 3 (desarrollo y test)
 * **Frontend & Estilos:** Bootstrap (framework CSS principal)
+* **Conexión a internet:** solo para sincronizar el catálogo de crípticos desde la API de la cátedra (ver "Credenciales y datos de prueba")
 
 ## 🚀 Instalación y Configuración del Entorno Local
 
-### En Linux (Ubuntu / Debian / macOS) o Windows (WSL2)
+En Windows se recomienda utilizar **WSL2 (Windows Subsystem for Linux - Ubuntu)**, con el que se siguen los mismos pasos que en Linux. Los comandos para Windows nativo (PowerShell o CMD) están más abajo.
 
-En Windows se recomienda utilizar **WSL2 (Windows Subsystem for Linux - Ubuntu)** para mantener un entorno Unix-like compatible.
+### Linux, macOS o Windows con WSL2
 
-Sigue estos pasos para clonar e instalar el proyecto en tu máquina local:
-## En Linux
-* ### 1.Clonar el repositorio en Linux
+**1. Clonar el repositorio**
 
 ```bash
 git clone https://github.com/francomansillaa/rubipticos.git
 cd rubipticos
 ```
 
-* ### 2. Instalar dependencias de Ruby y JavaScript
+**2. Instalar dependencias de Ruby y JavaScript**
+
 ```bash
 bundle install
 yarn install
 ```
-*  ### 3. Preparar la Base de Datos y Semillas
+
+**3. Preparar la base de datos y cargar los datos iniciales**
+
 ```bash
 bin/rails db:prepare
 ```
-* ### Si necesitas resetear la base de datos completa con los datos por defecto (Linux):
+
+**Resetear la base de datos** (borra los datos locales y vuelve a cargar los datos iniciales):
+
 ```bash
-bin/rails db:migrate:reset db:seed
+bin/rails db:reset
 ```
 
-## En Windows (powershell / CMD nativo)
-* ### 1. Clonar el repositorio en Windows
+### Windows nativo (PowerShell o CMD)
+
+**1. Clonar el repositorio**
 
 ```powershell
 git clone https://github.com/francomansillaa/rubipticos.git
 cd rubipticos
 ```
 
-* ### 2. Instalar dependencias de Ruby y JavaScript
+**2. Instalar dependencias de Ruby y JavaScript**
+
 ```powershell
 bundle install
 yarn install
 ```
-*  ### 3. Preparar la Base de Datos y Semillas
+
+**3. Preparar la base de datos y cargar los datos iniciales**
+
 ```powershell
 ruby bin/rails db:prepare
 ```
 
-* ### Si necesitas resetear la base de datos completa con los datos por defecto:(windows)
+**Resetear la base de datos** (borra los datos locales y vuelve a cargar los datos iniciales):
+
 ```powershell
-ruby bin/rails db:migrate:reset db:seed
+ruby bin/rails db:reset
 ```
 
 ## 🏃 Ejecución de la Aplicación
-Para iniciar el servidor de desarrollo junto con la compilación de CSS/JS:
-* ## En Linux
+
+### Linux, macOS o Windows con WSL2
+
+Inicia el servidor de desarrollo junto con la compilación de CSS/JS:
+
 ```bash
 bin/dev
 ```
 
-* ## En Windows (PowerShell o CMD)
+### Windows nativo (PowerShell o CMD)
+
 ```powershell
 ruby bin/rails server
 ```
@@ -84,49 +97,111 @@ En otra terminal:
 ```powershell
 yarn watch:css
 ```
+
 Una vez en marcha, accede desde tu navegador web a:
 👉 http://localhost:3000
 
 ## 🧪 Pruebas
 
-### Para ejecutar la suite completa de pruebas unitarias y de integración:
-* ### En linux
+La suite usa Minitest, que viene incluido con Rails.
+
+**Ejecutar la suite completa de pruebas unitarias y de integración**
+
 ```bash
 bin/rails test
 ```
-* ### En windows
+
 ```powershell
 ruby bin/rails test
 ```
 
-### Ejecutar el analizador de código de estilo (RuboCop)
-* ### En Linux
+**Ejecutar el analizador de estilo de código (RuboCop)**
+
 ```bash
-bundle exec rubocop
-# o también: bin/rubocop
+bin/rubocop
 ```
-* ### En Windows
+
 ```powershell
 ruby bin/rubocop
 ```
-### Para autocorregir automáticamente errores de estilo detectados:
+
+**Autocorregir los errores de estilo detectados**
+
 ```bash
-bundle exec rubocop -A
+bin/rubocop -A
 ```
 
-## 🔐 Credenciales de Desarrollo (Seeds)
+## 🔐 Credenciales y Datos de Prueba
 
-Al ejecutar `bin/rails db:prepare` o `bin/rails db:seed`, se crean los siguientes usuarios iniciales:
+Al ejecutar `bin/rails db:prepare` sobre una base nueva, `bin/rails db:seed` o `bin/rails db:reset`, se crean los siguientes usuarios del backend:
 
 | Rol | Email | Contraseña |
 | :--- | :--- | :--- |
 | **Administrador (`admin`)** | `admin@rubipticos.com` | `admin123456` |
 | **Editor de puntajes (`score_editor`)** | `editor@rubipticos.com` | `editor123456` |
 
+Los datos iniciales se cargan en este orden:
+
+1. **Usuarios y configuración:** los dos usuarios anteriores y la configuración inicial: 100 puntos para cada tipo de críptico, multiplicadores 1, 2 y 3 para fácil, medio y avanzado, y tiempos de referencia de 60, 180 y 300 segundos.
+2. **Catálogo de crípticos:** se sincroniza desde la API publicada por la cátedra (la URL está en la configuración). Necesita conexión a internet. Sin conexión el seed no falla: no se cargan crípticos, se informa por consola y el catálogo se puede sincronizar después desde el panel de administración.
+3. **Jugadores y partidas de demo:** siete jugadores (Demo Ana, Demo Bruno, Demo Carla, Demo Diego, Demo Elena, Demo Fede y Demo Oculto) con 16 partidas resueltas o rendidas, para poder ver la tabla de posiciones con datos. Demo Oculto está bloqueado y no aparece en la tabla. Si no hay crípticos cargados, se omiten las partidas y se informa por consola.
+
+Los seeds se pueden ejecutar más de una vez sin duplicar datos.
+
+## 🏗️ Decisiones de Diseño
+
+* **Identidad del jugador sin registro obligatorio:** los jugadores no requieren email ni contraseña. Al ingresar por primera vez eligen un nombre visible y reciben un token único almacenado en `cookies.signed`. Nunca se guardan puntos ni estado de partida en cookies o `localStorage`; este último solo se reserva para preferencias visuales.
+
+* **Reglas de los nombres:** tienen entre 3 y 20 caracteres, no pueden tener espacios al principio ni al final y son únicos sin distinguir mayúsculas, pero las tildes sí cuentan: Angel y Ángel son nombres distintos, y Ángel y ÁNGEL son el mismo.
+
+* **Unicidad de nombres con `name_key` (`NameKeyed`):** la función `lower()` de SQLite solo transforma caracteres ASCII, por lo que trataría Ángel y ÁNGEL como nombres distintos. Para resolverlo, `Player` y `BlockedName` persisten una columna indexada `name_key`, calculada con `downcase` de Ruby (que contempla tildes y la letra Ñ) y encapsulada en el concern `NameKeyed`.
+
+* **Bloqueo de nombres ofensivos:** `BlockedName` prohíbe nombres para jugadores nuevos y para los que quieran cambiarlo, y `Player.blocked` oculta a un jugador de la tabla de posiciones.
+
+* **Seguridad y validación en el servidor:** la respuesta correcta de un críptico nunca viaja al navegador antes de que el jugador resuelva la partida o se rinda. El cronómetro de pantalla (Stimulus) es únicamente visual; el tiempo oficial transcurrido se calcula en el servidor entre `started_at` y `finished_at`.
+
+* **Controladores delgados y servicios de dominio (`app/services/`):** toda la lógica compleja se aísla en clases con una única responsabilidad:
+    * `CrypticSynchronizer`: sincronización idempotente del catálogo desde la API externa.
+    * `AnswerNormalizer`: normalización de respuestas del jugador.
+    * `GameStarter`: asigna al azar un críptico activo de la dificultad elegida que el jugador todavía no jugó.
+    * `AttemptSubmitter`: registra los intentos del jugador y resuelve la partida cuando acierta.
+    * `GameSolver`: cierra la partida resuelta y guarda sus puntos y la racha del momento.
+    * `ScoreCalculator`: cálculo del puntaje final.
+    * `StreakUpdater`: actualización de la racha diaria.
+    * `LeaderboardQuery`: consultas para las pestañas de la tabla de posiciones.
+
+* **Validaciones dobles e internacionalización:** todas las restricciones críticas se aplican tanto a nivel de modelo ActiveRecord como en la base de datos (`null: false`, claves foráneas, índices únicos y restricciones `CHECK`). El código fuente se escribe en inglés y todos los textos visibles de la interfaz y mensajes de error se centralizan en `config/locales/es.yml`.
+
+* **Panel de administración con roles:** los controladores bajo `app/controllers/admin/` heredan de `Admin::BaseController` y verifican permisos por rol (`admin` o `score_editor`) en cada acción.
+
+### 📖 Reglas del Juego e Interpretación del Enunciado
+
+* **Qué cuenta para la racha (`StreakUpdater`):**
+    * La racha mide días calendario consecutivos (en zona horaria America/Argentina/Buenos_Aires, usando `Date.current`) en los que el jugador resuelve correctamente al menos un críptico.
+    * Rendirse o agotar los 5 intentos sin acertar no incrementa la racha, pero tampoco la reinicia en el acto: la racha solo se pierde si pasa al menos un día calendario completo sin resolver ningún críptico (`last_played_on < Date.current - 1.day`).
+    * Resolver más de un críptico dentro del mismo día calendario mantiene el valor actual de `current_streak` sin sumarlo dos veces.
+
+* **Cálculo de puntaje (`ScoreCalculator`):**
+    * Solo las partidas resueltas otorgan puntos; rendirse o agotar intentos otorga 0 puntos.
+    * `puntos = base × tiempo × pistas × racha`, redondeado al entero más cercano y con un mínimo de 10 puntos por partida resuelta.
+    * **Base:** puntos del tipo de críptico (`CrypticTypeScore`) × multiplicador de la dificultad (`DifficultySetting`). Con los valores iniciales: 100 para fácil, 200 para medio y 300 para avanzado. Ambos valores se editan desde el backend y un cambio solo afecta a las partidas que se resuelvan después, porque cada partida guarda sus puntos al resolverse.
+    * **Tiempo:** si el jugador resuelve dentro del tiempo de referencia de la dificultad (`reference_seconds`: 60, 180 y 300 segundos) el factor es 1. Si tarda más, es la referencia dividida por lo que tardó, con un mínimo de 0,25.
+    * **Pistas:** cada pista pedida resta 0,20 (0 pistas: 1, 1: 0,8, 2: 0,6, 3: 0,4, 4: 0,2).
+    * **Racha:** cada día de racha suma 0,05, hasta un máximo de 1,5 a los 10 días. Se cuenta el día de hoy, así que todos los crípticos resueltos en un mismo día tienen el mismo bono.
+    * **Ejemplo:** un críptico medio, resuelto en 240 segundos con 1 pista por un jugador con 4 días de racha: 200 × 0,75 × 0,8 × 1,2 = 144 puntos.
+
+* **Normalización de respuestas (`AnswerNormalizer`):**
+    * Al comparar el intento del jugador contra la respuesta oficial, se ignoran mayúsculas, tildes/diacríticos, espacios y signos de puntuación, manteniendo la distinción entre Ñ y N.
+
+* **Pistas escalonadas y partidas abiertas:**
+    * Cada jugador puede tener una sola partida en curso (`in_progress`) a la vez; si intenta iniciar otra, retoma automáticamente la pendiente.
+    * Las pistas se revelan de forma secuencial (tipo de críptico, definición, indicador y material, y ayuda textual). En crípticos de tipo `doble_definicion`, no existen indicador ni material por separado, por lo que se resaltan ambas definiciones en el enunciado.
+
+* **Sincronización con la API de la cátedra:**
+    * Los crípticos se identifican por su `source_id`. Al sincronizar, los existentes se actualizan sin perder historial de partidas; los que dejan de venir en la fuente externa se marcan como inactivos (`active: false`) en lugar de eliminarse, y los registros inválidos se rechazan dejando traza en el reporte de `Synchronization`.
+
 ## 👥 Equipo de Desarrollo
 
-* Balquinta, María Belén.  Legajo: 17845/9
-
+* Balquinta, María Belén. Legajo: 17845/9
 * Lee, Angel Gustavo. Legajo: 23575/3
-
 * Mansilla, Franco Augusto. Legajo: 24473/3
