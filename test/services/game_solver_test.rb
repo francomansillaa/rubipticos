@@ -1,6 +1,8 @@
 require "test_helper"
 
 class GameSolverTest < ActiveSupport::TestCase
+  include CrypticBuilderTestHelper
+
   FIXED_NOW = Time.zone.parse("2026-11-10 10:00:00")
 
   test "the textbook example scores exactly 144 points" do
@@ -125,18 +127,7 @@ class GameSolverTest < ActiveSupport::TestCase
 
   private
     def build_game(player:, source_id: "game-solver-#{SecureRandom.hex(4)}", answer: "TORNO")
-      cryptic = Cryptic.create!(
-        source_id: source_id,
-        statement: "Norte metido en el toro: máquina de taller",
-        enumeration: "(#{AnswerNormalizer.call(answer).length})",
-        answer: answer,
-        definitions: [ "máquina de taller" ],
-        indicators: [ "metido en" ],
-        material: [ "Norte", "el toro" ],
-        cryptic_type: "contenedor",
-        difficulty: "medio",
-        explanation: "N (norte) dentro de TORO: TOR + N + O = TORNO."
-      )
+      cryptic = create_cryptic!(source_id: source_id, answer: answer)
       player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
     end
 end
