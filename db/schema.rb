@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_10_124157) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_12_120000) do
   create_table "attempts", force: :cascade do |t|
     t.integer "game_id", null: false
     t.string "guess", null: false
@@ -24,7 +24,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_124157) do
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index "lower(name)", name: "index_blocked_names_on_lower_name", unique: true
+    t.string "name_key", null: false
+    t.index ["name_key"], name: "index_blocked_names_on_name_key", unique: true
   end
 
   create_table "cryptic_type_scores", force: :cascade do |t|
@@ -100,7 +101,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_124157) do
     t.date "last_played_on"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index "lower(name)", name: "index_players_on_lower_name", unique: true
+    t.string "name_key", null: false
+    t.index ["name_key"], name: "index_players_on_name_key", unique: true
     t.index ["token"], name: "index_players_on_token", unique: true
     t.check_constraint "current_streak >= 0 AND best_streak >= 0", name: "players_streaks_non_negative"
     t.check_constraint "length(name) BETWEEN 3 AND 20", name: "players_name_length"

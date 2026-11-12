@@ -1,11 +1,13 @@
 class Player < ApplicationRecord
+  include NameKeyed
+
   has_secure_token
 
   has_many :games, dependent: :restrict_with_exception
 
-  before_validation :strip_name
-
-  validates :name, presence: true, length: { minimum: 3, maximum: 20 }, uniqueness: { case_sensitive: false }
+  validates :name, presence: true, length: { minimum: 3, maximum: 20 }
+  validate :name_without_edge_spaces
+  validate :name_not_blocked
 
   def active_streak(on: Date.current)
     return 0 unless [ on, on - 1.day ].include?(last_played_on)
@@ -18,7 +20,15 @@ class Player < ApplicationRecord
   end
 
   private
-    def strip_name
-      self.name = name.strip if name
+    def name_without_edge_spaces
+      return if name.blank?
+
+      errors.add(:name, :no_edge_spaces) if name != name.strip
+    end
+
+    def name_not_blocked
+      return if name.blank?
+
+      errors.add(:name, :blocked) if BlockedName.taken?(name)
     end
 end

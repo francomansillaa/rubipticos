@@ -1,5 +1,7 @@
 offensive_one:
   name: "NombreOfensivo1"
+  name_key: "nombreofensivo1"
 
 offensive_two:
   name: "NombreOfensivo2"
+  name_key: "nombreofensivo2"
