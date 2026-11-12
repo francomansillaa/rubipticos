@@ -1,15 +1,3 @@
 <h1><%= t(".title") %></h1>
 
-<% if @player.errors.any? %>
-  <ul>
-    <% @player.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
-<% end %>
-
-<%= form_with model: @player, url: player_path do |form| %>
-  <%= form.label :name %>
-  <%= form.text_field :name, autofocus: true %>
-  <%= form.submit t(".submit") %>
-<% end %>
+<%= render "form", submit_label: t(".submit") %>
