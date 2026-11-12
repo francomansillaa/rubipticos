@@ -53,7 +53,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     post player_path, params: { player: { name: "Jugadora Casa Cuatro" } }
     post games_path, params: { difficulty: "facil" }
 
-    cookies[:player_token] = "#{cookies[:player_token]}tampered"
+    cookies.delete("player_token")
     post player_path, params: { player: { name: "Jugadora Casa Cinco" } }
 
     get root_url

@@ -23,6 +23,7 @@ class Games::AnswerConfidentialityTest < ActionDispatch::IntegrationTest
     4.times { post game_hints_path(game) }
     follow_redirect!
 
+    assert_equal 4, game.reload.hints_used
     assert_answer_absent(response.body, game)
   end
 
@@ -30,7 +31,24 @@ class Games::AnswerConfidentialityTest < ActionDispatch::IntegrationTest
     def game_for(player_name, **attributes)
       post player_path, params: { player: { name: player_name } }
       player = Player.find_by!(name: player_name)
-      player.games.create!(cryptic: cryptics(:facil_tres), **attributes)
+      player.games.create!(cryptic: confidential_cryptic, **attributes)
+    end
+
+    def confidential_cryptic
+      Cryptic.create!(
+        source_id: "confidentiality-anagrama-01",
+        statement: "La palabra odepipelelarap revuelta da una figura",
+        enumeration: "(14)",
+        answer: "PARALELEPIPEDO",
+        definitions: [ "una figura" ],
+        indicators: [ "revuelta" ],
+        material: [ "odepipelelarap" ],
+        cryptic_type: "anagrama",
+        difficulty: "facil",
+        hint: "Pensá en un cuerpo geométrico de seis caras.",
+        explanation: "odepipelelarap reordenada es PARALELEPIPEDO.",
+        author: "Cátedra"
+      )
     end
 
     def assert_answer_absent(body, game)

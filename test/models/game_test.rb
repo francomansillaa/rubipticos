@@ -189,7 +189,9 @@ class GameTest < ActiveSupport::TestCase
 
   test "elapsed_seconds is fixed between started_at and finished_at once the game is finished" do
     game = games(:ana_facil)
+    game.started_at = Time.zone.parse("2026-01-01 10:00:00")
+    game.finished_at = Time.zone.parse("2026-01-01 10:03:20")
 
-    assert_equal (game.finished_at - game.started_at).round, game.elapsed_seconds
+    assert_equal 200, game.elapsed_seconds
   end
 end

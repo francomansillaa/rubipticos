@@ -141,7 +141,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     game = Game.last
 
     get game_path(game)
-    assert_not_includes response.body, 'data-controller="stopwatch"'
+    assert_select "[data-controller='stopwatch']", count: 0
   end
 
   test "the stopwatch value sent to the view matches the seconds elapsed on the server" do
@@ -154,7 +154,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 
     travel_to Time.zone.parse("2026-01-01 10:02:05") do
       get game_path(@game)
-      assert_includes response.body, 'data-stopwatch-seconds-value="125"'
+      assert_select "p[data-controller='stopwatch'][data-stopwatch-seconds-value='125']"
     end
   end
 
@@ -168,12 +168,12 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 
     travel_to Time.zone.parse("2026-01-01 10:00:30") do
       get game_path(@game)
-      assert_includes response.body, 'data-stopwatch-seconds-value="30"'
+      assert_select "p[data-controller='stopwatch'][data-stopwatch-seconds-value='30']"
     end
 
     travel_to Time.zone.parse("2026-01-01 10:05:00") do
       get game_path(@game)
-      assert_includes response.body, 'data-stopwatch-seconds-value="300"'
+      assert_select "p[data-controller='stopwatch'][data-stopwatch-seconds-value='300']"
     end
   end
 
@@ -190,7 +190,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     end
 
     get game_path(@game)
-    assert_not_includes response.body, 'data-controller="stopwatch"'
-    assert_includes response.body, "3:20"
+    assert_select "[data-controller='stopwatch']", count: 0
+    assert_select "p", text: "Tiempo: 3:20"
   end
 end
