@@ -21,6 +21,7 @@ class UserTest < ActiveSupport::TestCase
   test "requires unique email_address" do
     user = User.new(email_address: users(:one).email_address, password: "password123")
     assert_not user.valid?
+    assert_includes user.errors.attribute_names, :email_address
   end
 
   test "allows changing role to admin" do

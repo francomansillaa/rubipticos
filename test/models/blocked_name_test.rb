@@ -9,6 +9,7 @@ class BlockedNameTest < ActiveSupport::TestCase
   test "requires name presence" do
     blocked = BlockedName.new(name: "")
     assert_not blocked.valid?
+    assert_includes blocked.errors.attribute_names, :name
   end
 
   test "validates case-insensitive uniqueness" do
