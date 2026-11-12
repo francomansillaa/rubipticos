@@ -1,0 +1,14 @@
+facil:
+  difficulty: "facil"
+  multiplier: 1.0
+  reference_seconds: 60
+
+medio:
+  difficulty: "medio"
+  multiplier: 2.0
+  reference_seconds: 180
+
+avanzado:
+  difficulty: "avanzado"
+  multiplier: 3.0
+  reference_seconds: 300
