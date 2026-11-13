@@ -18,4 +18,9 @@ Rails.application.routes.draw do
   resource :streak, only: :show, controller: "streaks"
 
   root "home#index"
+
+  namespace :admin do
+    root "dashboard#show"
+    resource :scoring, only: :show
+  end
 end
