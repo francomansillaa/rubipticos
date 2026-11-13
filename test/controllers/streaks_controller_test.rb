@@ -35,5 +35,25 @@ class StreaksControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "p", text: I18n.t("streaks.show.days", count: 0)
     assert_select "h2", text: I18n.t("streaks.show.broken_with_record.heading")
+    assert_select "p", text: I18n.t("streaks.show.days", count: 5)
+  end
+  test "a streak whose last day was yesterday is still active" do
+    post player_path, params: { player: { name: "JugadorAyer" } }
+    player = Player.find_by!(name: "JugadorAyer")
+    player.update!(current_streak: 2, best_streak: 2, last_played_on: Date.current - 1.day)
+
+    get streak_url
+    assert_response :success
+    assert_select "p", text: I18n.t("streaks.show.days", count: 2)
+    assert_select "p", text: I18n.t("streaks.show.active_notice")
+  end
+
+  test "a streak whose last day was two days ago is broken" do
+    post player_path, params: { player: { name: "JugadorAntier" } }
+    player = Player.find_by!(name: "JugadorAntier")
+    player.update!(current_streak: 2, best_streak: 2, last_played_on: Date.current - 2.days)
+
+    get streak_url
+    assert_select "h2", text: I18n.t("streaks.show.broken_with_record.heading")
   end
 end
