@@ -217,7 +217,7 @@ es:
           anagrama:
             name: Anagrama
             description: Reordena todas las letras de una o más palabras del enunciado señaladas por un indicador de mezcla o movimiento.
-            example: "Fruta mezclada en MORA (4)"
+            example: "Capital de Italia: mora desordenada (4)"
             answer: ROMA
           oculta:
             name: Oculta
@@ -227,13 +227,13 @@ es:
           charada:
             name: Charada
             description: Une dos o más piezas o palabras cortas en orden para formar la solución completa.
-            example: "Astro rey más nota musical forman un instrumento (5)"
-            answer: SOLFA (SOL + FA)
+            example: "Preposición con el astro rey da una sombrilla (6)"
+            answer: PARASOL (PARA + SOL)
           contenedor:
             name: Contenedor
             description: Inserta un bloque de letras dentro de otro según un indicador de inclusión (en, dentro de, rodeado por).
-            example: "Nota musical dentro de la red (5)"
-            answer: DORE (DO en RE)
+            example: "UN dentro de LA da el satélite de la Tierra (4)"
+            answer: LUNA (L + UN + A)
           inversion:
             name: Inversión
             description: Invierte el orden de las letras de una palabra o fragmento (al revés, hacia atrás, vuelve).
@@ -252,18 +252,18 @@ es:
           doble_definicion:
             name: Doble definición
             description: No usa juegos de letras ni indicadores; ofrece dos significados diferentes de la misma palabra.
-            example: "Entidad financiera y asiento de plaza (5)"
-            answer: BANCO
+            example: "Roedor o periférico de la computadora (5)"
+            answer: RATÓN
           iniciales:
             name: Iniciales
             description: Se forma tomando exclusivamente la primera letra de cada palabra del fragmento indicado.
-            example: "Principios de Sol, Oso y Luna (3)"
+            example: "Cabezas de sapo, oso y loro dan el astro rey (3)"
             answer: SOL (S + O + L)
           finales:
             name: Finales
             description: Se forma tomando la última letra de cada palabra del fragmento indicado en orden.
-            example: "Extremos finales de mar, sol y pan (3)"
-            answer: RLN (maR, soL, paN)
+            example: "Colas de perro, mes y casa dan la hembra del oso (3)"
+            answer: OSA (perrO, meS, casA)
           sustitucion:
             name: Sustitución
             description: Reemplaza una letra o fragmento por otro dentro de una palabra conocida.
@@ -277,8 +277,8 @@ es:
           combinada:
             name: Combinada
             description: Combina dos o más mecanismos anteriores en un mismo enunciado (por ejemplo, inversión más charada).
-            example: "Nota al revés seguida de sol forma una tela (5)"
-            answer: LASOL
+            example: "ROMA y LA al revés dan lo que carece de moral (6)"
+            answer: AMORAL (ROMA + LA al revés) 
       hints:
         heading: Pistas y desarrollo de la partida
         items:
