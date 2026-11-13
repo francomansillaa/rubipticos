@@ -227,7 +227,7 @@ es:
           charada:
             name: Charada
             description: Une dos o más piezas o palabras cortas en orden para formar la solución completa.
-            example: "Preposición con el astro rey da una sombrilla (6)"
+            example: "Preposición con el astro rey da una sombrilla (7)"
             answer: PARASOL (PARA + SOL)
           contenedor:
             name: Contenedor
@@ -277,14 +277,14 @@ es:
           combinada:
             name: Combinada
             description: Combina dos o más mecanismos anteriores en un mismo enunciado (por ejemplo, inversión más charada).
-            example: "ROMA y LA al revés dan lo que carece de moral (6)"
-            answer: AMORAL (ROMA + LA al revés) 
+            example: "ROMA y LA al revés (invertir palabras), dan lo que carece de moral (6)"
+            answer: AMORAL (ROMA + LA al revés)
       hints:
         heading: Pistas y desarrollo de la partida
         items:
           attempts: "Tenés hasta 5 intentos por partida. Al enviar tu respuesta no importan las mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N."
           steps: "Si te trabás, podés pedir hasta 4 pistas escalonadas en orden: 1) Tipo de críptico, 2) Definición resaltada, 3) Indicador y material resaltados, y 4) Ayuda textual."
-          double_def: "En los crípticos de doble definición no hay indicador ni material por separado: la tercera pista resalta ambas definiciones en el enunciado."
+          double_def: "En los crípticos de doble definición no hay indicador ni material: la pista 3 solo te avisa que la clave son las dos definiciones, que ya se resaltaron con la pista 2."
           surrender: "Podés rendirte en cualquier momento para ver la respuesta y su explicación completa, aunque esa partida sumará 0 puntos."
       scoring:
         heading: Puntaje y dificultades
