@@ -170,3 +170,21 @@ es:
     title: Panel de Administración
     navigation:
       back_to_site: Volver al sitio
+  streaks:
+    show:
+      title: Mi racha
+      subtitle: "Seguimiento diario de %{name}"
+      current_label: Racha actual
+      best_label: Mejor racha
+      days:
+        one: "%{count} día"
+        other: "%{count} días"
+      last_played: "Último críptico resuelto: %{date}"
+      empty:
+        heading: Todavía no tenés una racha activa
+        body: Resolvé al menos un críptico hoy para iniciar tu racha diaria y empezar a sumar días consecutivos.
+      broken_with_record:
+        heading: Tu racha actual está en 0 días
+        body: "Tu mejor marca fue de %{best}. Resolvé un críptico hoy para volver a arrancar."
+      active_notice: "¡Vas muy bien! Resolvé un críptico cada día calendario para mantener tu racha."
+      play_button: Ir a jugar
