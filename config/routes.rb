@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
   resource :session
-  resources :passwords, param: :token
   resource :player, only: %i[ new create edit update ] do
     resource :reset, only: %i[ new create ], controller: "players/resets"
   end

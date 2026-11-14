@@ -212,7 +212,6 @@ es:
       email_label: Correo electrónico
       password_label: Contraseña
       submit: Ingresar
-      forgot_password: ¿Olvidaste tu contraseña?
     create:
       invalid_credentials: Correo electrónico o contraseña incorrectos.
       rate_limited: Demasiados intentos. Probá de nuevo en unos minutos.
