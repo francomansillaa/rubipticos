@@ -12,6 +12,8 @@ Rails.application.routes.draw do
     resource :surrender, only: :create, controller: "games/surrenders"
   end
 
+  resource :how_to_play, only: :show, controller: "how_to_play"
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   resource :streak, only: :show, controller: "streaks"
