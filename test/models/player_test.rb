@@ -76,6 +76,14 @@ class PlayerTest < ActiveSupport::TestCase
     assert_not_nil players(:carla).open_game
   end
 
+  test "played? returns true when the player has a game for the cryptic" do
+    assert players(:carla).played?(cryptics(:facil_dos))
+  end
+
+  test "played? returns false when the player has no game for the cryptic" do
+    assert_not players(:carla).played?(cryptics(:avanzado))
+  end
+
   test "rejects names shorter than 3 characters" do
     player = Player.new(name: "Ab")
 

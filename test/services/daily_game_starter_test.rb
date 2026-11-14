@@ -61,4 +61,19 @@ class DailyGameStarterTest < ActiveSupport::TestCase
     assert_equal :already_played_daily, result.error
     assert_nil result.game
   end
+
+  test "re-raises RecordInvalid when the validation error is not the duplicate open game" do
+    daily_cryptic = create_cryptic!(source_id: "daily-starter-5", answer: "MATE", daily_eligible: true)
+    player = players(:bruno)
+    games = player.games
+    games.define_singleton_method(:create!) do |**|
+      invalid_game = Game.new(player: player, cryptic: daily_cryptic, status: :pending, daily: true)
+      invalid_game.errors.add(:base, :some_other_error)
+      raise ActiveRecord::RecordInvalid, invalid_game
+    end
+
+    assert_raises(ActiveRecord::RecordInvalid) do
+      DailyGameStarter.call(player: player)
+    end
+  end
 end

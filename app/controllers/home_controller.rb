@@ -5,7 +5,7 @@ class HomeController < ApplicationController
 
   def index
     @daily_cryptic = DailyCrypticPicker.call
-    @daily_already_played = @daily_cryptic.present? && current_player.games.exists?(cryptic_id: @daily_cryptic.id)
+    @daily_already_played = @daily_cryptic.present? && current_player.played?(@daily_cryptic)
   end
 
   private
