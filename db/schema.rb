@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_12_194102) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_12_211206) do
   create_table "attempts", force: :cascade do |t|
     t.integer "game_id", null: false
     t.string "guess", null: false
@@ -81,6 +81,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_194102) do
     t.integer "streak_days"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "daily", default: false, null: false
     t.index ["cryptic_id"], name: "index_games_on_cryptic_id"
     t.index ["player_id", "cryptic_id"], name: "index_games_on_player_id_and_cryptic_id", unique: true
     t.index ["player_id", "status", "finished_at"], name: "index_games_on_player_id_and_status_and_finished_at"

@@ -49,6 +49,17 @@ class CrypticSynchronizerTest < ActiveSupport::TestCase
     assert_equal "Pista actualizada para la prueba.", cryptics(:facil_tres).reload.hint
   end
 
+  test "preserves daily_eligible when updating an existing cryptic" do
+    cryptics(:facil_tres).update!(daily_eligible: true)
+    entry = cryptic_entry(cryptics(:facil_tres), ayuda: "Pista actualizada para conservar daily_eligible.")
+
+    result = CrypticSynchronizer.call(user: users(:one), fetcher: fetcher_returning(catalog_json(entries: [ entry ], version: "test-daily-eligible")))
+
+    assert result.success?
+    assert_equal 1, result.synchronization.updated_count
+    assert cryptics(:facil_tres).reload.daily_eligible?
+  end
+
   test "running twice with the same version returns unchanged and does not create another synchronization" do
     entries = [ cryptic_entry(cryptics(:facil_dos)) ]
     body = catalog_json(entries: entries, version: "same-version")

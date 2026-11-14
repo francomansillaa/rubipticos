@@ -9,7 +9,9 @@ module CrypticBuilderTestHelper
     cryptic_type: "contenedor",
     difficulty: "medio",
     explanation: "N (norte) dentro de TORO: TOR + N + O = TORNO.",
-    hint: nil
+    hint: nil,
+    active: true,
+    daily_eligible: false
   )
     Cryptic.create!(
       source_id: source_id,
@@ -22,7 +24,9 @@ module CrypticBuilderTestHelper
       cryptic_type: cryptic_type,
       difficulty: difficulty,
       explanation: explanation,
-      hint: hint
+      hint: hint,
+      active: active,
+      daily_eligible: daily_eligible
     )
   end
 end

@@ -1,4 +1,6 @@
 class GameSolver
+  DAILY_POINTS_MULTIPLIER = 2
+
   def self.call(game:)
     new(game: game).call
   end
@@ -31,7 +33,8 @@ class GameSolver
     attr_reader :game
 
     def base_points
-      cryptic_type_score.points * difficulty_setting.multiplier.to_r
+      points = cryptic_type_score.points * difficulty_setting.multiplier.to_r
+      game.daily? ? points * DAILY_POINTS_MULTIPLIER : points
     end
 
     def cryptic_type_score

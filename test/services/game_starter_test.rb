@@ -1,6 +1,28 @@
 require "test_helper"
 
 class GameStarterTest < ActiveSupport::TestCase
+  include CrypticBuilderTestHelper
+
+  test "does not select today's daily cryptic even when it is the only one of that difficulty" do
+    Cryptic.where(difficulty: "facil").update_all(active: false)
+    create_cryptic!(source_id: "game-starter-daily", answer: "MATE", difficulty: "facil", daily_eligible: true)
+
+    result = travel_to(Date.current) { GameStarter.call(player: players(:bruno), difficulty: "facil") }
+
+    assert_not result.success?
+    assert_equal :no_cryptics_available, result.error
+  end
+
+  test "selects that same cryptic when it is not today's daily cryptic" do
+    Cryptic.where(difficulty: "facil").update_all(active: false)
+    cryptic = create_cryptic!(source_id: "game-starter-not-daily", answer: "MATE", difficulty: "facil", daily_eligible: false)
+
+    result = travel_to(Date.current) { GameStarter.call(player: players(:bruno), difficulty: "facil") }
+
+    assert result.success?
+    assert_equal cryptic, result.game.cryptic
+  end
+
   test "starts a pending game without a timer for the requested difficulty" do
     result = GameStarter.call(player: players(:bruno), difficulty: "facil")
 

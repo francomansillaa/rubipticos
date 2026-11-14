@@ -5,6 +5,7 @@ Rails.application.routes.draw do
     resource :reset, only: %i[ new create ], controller: "players/resets"
   end
   resources :leaderboards, only: :index
+  resource :daily_game, only: :create
   resources :games, only: %i[ create show ] do
     resource :start, only: :create, controller: "games/starts"
     resources :attempts, only: :create, controller: "games/attempts"
