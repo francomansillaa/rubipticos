@@ -205,7 +205,7 @@ es:
       anatomy:
         heading: "¿Cómo funciona un acertijo críptico?"
         intro: "Cada pista críptica es un rompecabezas en dos partes que apuntan a la misma solución: una definición directa (al principio o al final del enunciado) y un juego de palabras con un indicador que señala qué operación hacer con las letras. Entre paréntesis se indica la longitud de la respuesta."
-        example_badge: Ejemplo 
+        example_badge: Ejemplo
         example_statement: "Sentimiento que vuelve de ROMA (4)"
         example_breakdown: "«Sentimiento» es la definición; «que vuelve» indica inversión; «ROMA» son las letras que se dan vuelta. Solución: AMOR."
       types:
@@ -289,8 +289,8 @@ es:
       scoring:
         heading: Puntaje y dificultades
         items:
-          formula: "Cada críptico resuelto parte de un puntaje base según su tipo y se multiplica según la dificultad elegida: Fácil (×1), Medio (×2) y Avanzado (×3)."
-          modifiers: "Tu puntaje final se ajusta por el tiempo que tardaste respecto del tiempo de referencia (60s en Fácil, 180s en Medio y 300s en Avanzado), la cantidad de pistas usadas y tu racha activa."
+          formula: "Cada críptico resuelto parte de un puntaje base según su tipo y se multiplica según la dificultad elegida. Con los valores iniciales: Fácil (×1), Medio (×2) y Avanzado (×3). Estos valores pueden cambiar si el administrador los modifica."
+          modifiers: "Tu puntaje final se ajusta por el tiempo que tardaste respecto del tiempo de referencia (con los valores iniciales, 60 segundos en Fácil, 180 en Medio y 300 en Avanzado), la cantidad de pistas usadas y tu racha activa."
           minimum: "Siempre que resuelvas el críptico vas a sumar un mínimo garantizado de 10 puntos. Si te rendís o agotás los 5 intentos, obtenés 0 puntos."
       streaks:
         heading: Rachas diarias
