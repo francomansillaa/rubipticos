@@ -180,6 +180,14 @@ es:
     title: Panel de Administración
     navigation:
       back_to_site: Volver al sitio
+    authorization:
+      forbidden: No tenés permiso para acceder a esa sección.
+    dashboard:
+      title: Inicio de Administración
+      subtitle: Gestión general de Rubípticos.
+    scorings:
+      title: Puntajes y multiplicadores
+      subtitle: Configuración de valores de puntuación del juego.
   streaks:
     show:
       title: Mi racha
@@ -300,3 +308,12 @@ es:
           reset: "Rendirte o fallar una partida no corta tu racha en el momento; solo se reinicia si pasa un día calendario completo sin que resuelvas ningún críptico."
       cta: "¿Listo para empezar? Volvé al inicio y elegí tu dificultad."
       play_button: Ir a jugar
+  sessions:
+    new:
+      title: Ingresar al panel
+      email_label: Correo electrónico
+      password_label: Contraseña
+      submit: Ingresar
+    create:
+      invalid_credentials: Correo electrónico o contraseña incorrectos.
+      rate_limited: Demasiados intentos. Probá de nuevo en unos minutos.
