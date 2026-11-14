@@ -1,0 +1,95 @@
+<h1 class="fw-bold mb-4"><%= t(".title") %></h1>
+
+<section class="mb-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2 class="h4 mb-0"><%= t(".most_played.title") %></h2>
+    <div class="btn-group flex-wrap" role="group">
+      <% MostPlayedCrypticTypeQuery::ALLOWED_DAYS.each do |days| %>
+        <%= link_to t(".most_played.days_option", count: days), admin_statistics_path(days: days),
+                    class: class_names("btn btn-outline-secondary btn-sm", active: @most_played.days == days) %>
+      <% end %>
+      <%= link_to t(".most_played.all_option"), admin_statistics_path(days: MostPlayedCrypticTypeQuery::ALL_TIME),
+                  class: class_names("btn btn-outline-secondary btn-sm", active: @most_played.days == MostPlayedCrypticTypeQuery::ALL_TIME) %>
+    </div>
+  </div>
+
+  <% if @most_played.rows.empty? %>
+    <p class="text-muted"><%= t(".empty") %></p>
+  <% else %>
+    <%= pie_chart @most_played.rows.to_h { |row| [ t("cryptics.types.#{row.cryptic_type}"), row.games_count ] },
+                  **chart_options(donut: true) %>
+
+    <%= render(layout: "admin/statistics/table") do %>
+      <thead>
+        <tr>
+          <th><%= t("admin.statistics.show.most_played.columns.type") %></th>
+          <th><%= t("admin.statistics.show.most_played.columns.games_count") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @most_played.rows.each do |row| %>
+          <tr>
+            <td><%= t("cryptics.types.#{row.cryptic_type}") %></td>
+            <td><%= row.games_count %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  <% end %>
+</section>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3"><%= t(".completion.title") %></h2>
+
+  <% if @completion_percentages.empty? %>
+    <p class="text-muted"><%= t(".empty") %></p>
+  <% else %>
+    <%= bar_chart @completion_percentages.to_h { |row| [ row.name, row.percentage ] },
+                  **chart_options(legend: false, min: 0, max: 100, suffix: "%", height: chart_height(@completion_percentages.size)) %>
+
+    <%= render(layout: "admin/statistics/table") do %>
+      <thead>
+        <tr>
+          <th><%= t("admin.statistics.show.completion.columns.player") %></th>
+          <th><%= t("admin.statistics.show.completion.columns.percentage") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @completion_percentages.each do |row| %>
+          <tr>
+            <td><%= row.name %></td>
+            <td><%= t("admin.statistics.show.completion.value", percentage: row.percentage, solved: row.solved_count, finished: row.finished_count) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  <% end %>
+</section>
+
+<section>
+  <h2 class="h4 mb-3"><%= t(".average_time.title") %></h2>
+
+  <% if @average_solve_times.empty? %>
+    <p class="text-muted"><%= t(".empty") %></p>
+  <% else %>
+    <%= column_chart @average_solve_times.to_h { |row| [ t("cryptics.types.#{row.cryptic_type}"), row.avg_seconds ] },
+                      **chart_options(legend: false, suffix: " s") %>
+
+    <%= render(layout: "admin/statistics/table") do %>
+      <thead>
+        <tr>
+          <th><%= t("admin.statistics.show.average_time.columns.type") %></th>
+          <th><%= t("admin.statistics.show.average_time.columns.avg_seconds") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @average_solve_times.each do |row| %>
+          <tr>
+            <td><%= t("cryptics.types.#{row.cryptic_type}") %></td>
+            <td><%= format_duration(row.avg_seconds) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  <% end %>
+</section>
