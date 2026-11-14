@@ -84,6 +84,21 @@ es:
         solved: "¡Resolviste el críptico!"
         surrendered: Partida terminada sin resolver
       answer_label: "Respuesta:"
+    share:
+      button: Compartir resultado
+      copied: "¡Copiado para WhatsApp!"
+      header: "%{app_name} #%{source_id} (%{difficulty})"
+      solved: "Resuelto - %{points} pts"
+      surrendered: "Sin resolver - 0 pts"
+      attempts:
+        one: "1 intento"
+        other: "%{count} intentos"
+      hints:
+        zero: "sin pistas"
+        one: "1 pista"
+        other: "%{count} pistas"
+      duration: "Tiempo: %{time}"
+      cta: "Jugá vos también: %{url}"  
     attempts:
       create:
         correct: "¡Correcto! Resolviste el críptico."
