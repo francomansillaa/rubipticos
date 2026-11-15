@@ -17,7 +17,7 @@ class ShareTextBuilderTest < ActiveSupport::TestCase
     assert_includes text, "1 pista"
     assert_includes text, "Tiempo: 02:35"
     assert_includes text, "https://rubipticos.example.com"
-    assert_not_includes text, "MATE"
+    assert_not_includes text, game.cryptic.answer
     assert_not_includes text, game.cryptic.explanation
   end
 
@@ -37,7 +37,7 @@ class ShareTextBuilderTest < ActiveSupport::TestCase
     assert_includes text, "Sin resolver - 0 pts"
     assert_includes text, "sin pistas"
     assert_includes text, "Tiempo: 01:05"
-    assert_not_includes text, "TORNO"
+    assert_not_includes text, game.cryptic.answer
     assert_not_includes text, game.cryptic.explanation
   end
 end

@@ -86,6 +86,7 @@ es:
       answer_label: "Respuesta:"
     share:
       button: Compartir resultado
+      whatsapp: Enviar por WhatsApp
       copied: "¡Copiado para WhatsApp!"
       header: "%{app_name} #%{source_id} (%{difficulty})"
       solved: "Resuelto - %{points} pts"
@@ -98,7 +99,7 @@ es:
         one: "1 pista"
         other: "%{count} pistas"
       duration: "Tiempo: %{time}"
-      cta: "Jugá vos también: %{url}"  
+      cta: "Jugá vos también: %{url}"
     attempts:
       create:
         correct: "¡Correcto! Resolviste el críptico."

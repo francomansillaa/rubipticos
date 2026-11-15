@@ -133,6 +133,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 
     get game_path(game)
     assert_select "form[action=?]", game_surrender_path(game), count: 0
+    assert_select "a[href^='https://wa.me/?text=']", text: "Enviar por WhatsApp"
   end
 
   test "a pending game shows no stopwatch" do
