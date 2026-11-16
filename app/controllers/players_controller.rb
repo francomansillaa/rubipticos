@@ -33,7 +33,7 @@ class PlayersController < ApplicationController
 
   private
     def player_params
-      params.require(:player).permit(:name)
+      params.expect(player: [ :name ])
     end
 
     def redirect_identified_player
