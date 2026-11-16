@@ -1,0 +1,41 @@
+<h1 class="fw-bold mb-3"><%= t(".title") %></h1>
+<p class="text-muted"><%= t(".subtitle") %></p>
+
+<%= button_to t(".sync_now"), admin_synchronizations_path, method: :post, class: "btn btn-primary mb-4", data: { turbo_submits_with: t(".syncing") } %>
+
+<h2 class="h5"><%= t(".history") %></h2>
+
+<% if @synchronizations.empty? %>
+  <p class="text-muted"><%= t(".empty") %></p>
+<% else %>
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle bg-white">
+      <thead>
+        <tr>
+          <th><%= t(".columns.date") %></th>
+          <th><%= t(".columns.user") %></th>
+          <th><%= t(".columns.version") %></th>
+          <th><%= t(".columns.created") %></th>
+          <th><%= t(".columns.updated") %></th>
+          <th><%= t(".columns.deactivated") %></th>
+          <th><%= t(".columns.rejected") %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @synchronizations.each do |synchronization| %>
+          <tr>
+            <td><%= l(synchronization.created_at, format: "%d/%m/%Y %H:%M") %></td>
+            <td><%= synchronization.user.email_address %></td>
+            <td><%= synchronization.version %></td>
+            <td><%= synchronization.created_count %></td>
+            <td><%= synchronization.updated_count %></td>
+            <td><%= synchronization.deactivated_count %></td>
+            <td><%= synchronization.rejected_count %></td>
+            <td><%= link_to t(".detail"), admin_synchronization_path(synchronization) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

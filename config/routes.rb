@@ -24,5 +24,6 @@ Rails.application.routes.draw do
     root "dashboard#show"
     resource :scoring, only: :show
     resource :statistics, only: :show, controller: "statistics"
+    resources :synchronizations, only: %i[ index create show ]
   end
 end
