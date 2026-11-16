@@ -18,8 +18,9 @@ class MostPlayedCrypticTypeQuery < ApplicationQuery
     attr_reader :days
 
     def normalize(value)
-      return ALL_TIME if value.to_s == ALL_TIME
-      return value.to_i if ALLOWED_DAYS.include?(value.to_i)
+      days = value.to_s
+      return ALL_TIME if days == ALL_TIME
+      return days.to_i if ALLOWED_DAYS.include?(days.to_i)
 
       DEFAULT_DAYS
     end

@@ -61,6 +61,24 @@ module Admin
       assert_select "a.active", text: I18n.t("admin.statistics.show.most_played.days_option", count: 7)
     end
 
+    test "falls back to the 30 days option when days is an array" do
+      sign_in_as(@admin)
+
+      get admin_statistics_path(days: [ "7" ])
+
+      assert_response :success
+      assert_select "a.active", text: I18n.t("admin.statistics.show.most_played.days_option", count: 30)
+    end
+
+    test "falls back to the 30 days option when days is a hash" do
+      sign_in_as(@admin)
+
+      get admin_statistics_path(days: { "a" => "7" })
+
+      assert_response :success
+      assert_select "a.active", text: I18n.t("admin.statistics.show.most_played.days_option", count: 30)
+    end
+
     test "marks the all time option as active when requested" do
       sign_in_as(@admin)
 
@@ -85,17 +103,40 @@ module Admin
       end
     end
 
-    test "hides the legend on the single series charts and keeps it on the donut" do
+    test "renders the table that accompanies each chart with its headers and exact values" do
       sign_in_as(@admin)
+      Game.delete_all
       player = create_player
-      cryptic = create_cryptic!(source_id: "stats-ctrl-legend", cryptic_type: "supresion")
-      player.games.create!(cryptic: cryptic, status: "solved", started_at: 1.hour.ago, finished_at: Time.current)
+      cryptic = create_cryptic!(source_id: "stats-ctrl-tables", cryptic_type: "supresion")
+      finished_at = Time.current
+      player.games.create!(cryptic: cryptic, status: "solved", started_at: finished_at - 90.seconds, finished_at: finished_at)
 
       get admin_statistics_path
 
-      assert_match(/Chartkick\["PieChart"\].*"legend":"bottom"/, response.body)
-      assert_match(/Chartkick\["BarChart"\].*"legend":false/, response.body)
-      assert_match(/Chartkick\["ColumnChart"\].*"legend":false/, response.body)
+      assert_select "section:nth-of-type(1) table" do
+        assert_select "thead th", text: I18n.t("admin.statistics.show.most_played.columns.type")
+        assert_select "thead th", text: I18n.t("admin.statistics.show.most_played.columns.games_count")
+        assert_select "tbody tr", count: 1
+        assert_select "tbody td", text: I18n.t("cryptics.types.supresion")
+        assert_select "tbody td", text: "1"
+      end
+
+      assert_select "section:nth-of-type(2) table" do
+        assert_select "thead th", text: I18n.t("admin.statistics.show.completion.columns.player")
+        assert_select "thead th", text: I18n.t("admin.statistics.show.completion.columns.percentage")
+        assert_select "tbody tr", count: 1
+        assert_select "tbody td", text: player.name
+        assert_select "tbody td",
+                      text: I18n.t("admin.statistics.show.completion.value", percentage: 100, solved: 1, finished: 1)
+      end
+
+      assert_select "section:nth-of-type(3) table" do
+        assert_select "thead th", text: I18n.t("admin.statistics.show.average_time.columns.type")
+        assert_select "thead th", text: I18n.t("admin.statistics.show.average_time.columns.avg_seconds")
+        assert_select "tbody tr", count: 1
+        assert_select "tbody td", text: I18n.t("cryptics.types.supresion")
+        assert_select "tbody td", text: "1:30"
+      end
     end
 
     test "shows the empty state without any chart when there is no data" do
