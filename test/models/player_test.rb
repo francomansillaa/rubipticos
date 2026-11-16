@@ -76,6 +76,14 @@ class PlayerTest < ActiveSupport::TestCase
     assert_not_nil players(:carla).open_game
   end
 
+  test "played? returns true when the player has a game for the cryptic" do
+    assert players(:carla).played?(cryptics(:facil_dos))
+  end
+
+  test "played? returns false when the player has no game for the cryptic" do
+    assert_not players(:carla).played?(cryptics(:avanzado))
+  end
+
   test "rejects names shorter than 3 characters" do
     player = Player.new(name: "Ab")
 
@@ -139,6 +147,28 @@ class PlayerTest < ActiveSupport::TestCase
     player = Player.new(name: "Ángel")
 
     assert player.valid?
+  end
+
+  test "rejects a name in NFD when the same name already exists in NFC" do
+    Player.create!(name: "\u00c1ngel")
+    player = Player.new(name: "A\u0301ngel")
+
+    assert_not player.valid?
+    assert_includes player.errors[:name], "ya está en uso"
+  end
+
+  test "stores the name and the name key in NFC when the name is given in NFD" do
+    player = Player.create!(name: "A\u0301ngel")
+
+    assert_equal "\u00c1ngel", player.name
+    assert_equal "\u00e1ngel", player.name_key
+  end
+
+  test "accepts a 20 character name given in NFD" do
+    player = Player.new(name: ("A\u0301" * 20))
+
+    assert player.valid?
+    assert_equal 20, player.name.length
   end
 
   test "an existing player whose name was blocked later can still be saved" do
