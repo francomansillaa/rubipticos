@@ -68,7 +68,7 @@ class DailyGameStarterTest < ActiveSupport::TestCase
     games = player.games
     games.define_singleton_method(:create!) do |**|
       invalid_game = Game.new(player: player, cryptic: daily_cryptic, status: :pending, daily: true)
-      invalid_game.errors.add(:base, :some_other_error)
+      invalid_game.errors.add(:base, "otro error")
       raise ActiveRecord::RecordInvalid, invalid_game
     end
 
