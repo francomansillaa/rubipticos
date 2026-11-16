@@ -12,7 +12,8 @@ class ShareTextBuilderTest < ActiveSupport::TestCase
 
     text = ShareTextBuilder.call(game: game, url: "https://rubipticos.example.com")
 
-    assert_includes text, "Rubípticos #cr-001 (Fácil)"
+    expected_header = "#{I18n.t("app.name")} ##{game.cryptic.source_id} (#{I18n.t("cryptics.difficulties.#{game.cryptic.difficulty}")})"
+    assert_includes text, expected_header
     assert_includes text, "Resuelto - 85 pts"
     assert_includes text, "1 pista"
     assert_includes text, "Tiempo: 02:35"
@@ -33,7 +34,8 @@ class ShareTextBuilderTest < ActiveSupport::TestCase
 
     text = ShareTextBuilder.call(game: game)
 
-    assert_includes text, "Rubípticos #cr-014 (Medio)"
+    expected_header = "#{I18n.t("app.name")} ##{game.cryptic.source_id} (#{I18n.t("cryptics.difficulties.#{game.cryptic.difficulty}")})"
+    assert_includes text, expected_header
     assert_includes text, "Sin resolver - 0 pts"
     assert_includes text, "sin pistas"
     assert_includes text, "Tiempo: 01:05"

@@ -48,7 +48,8 @@ class ShareTextBuilder
         I18n.t("games.share.attempts", count: @game.attempts.count),
         I18n.t("games.share.hints", count: @game.hints_used.to_i)
       ]
-      parts << I18n.t("games.share.duration", time: formatted_duration) if formatted_duration
+      duration = formatted_duration
+      parts << I18n.t("games.share.duration", time: duration) if duration
       parts.join(" · ")
     end
 

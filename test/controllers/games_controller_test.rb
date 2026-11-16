@@ -133,7 +133,6 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 
     get game_path(game)
     assert_select "form[action=?]", game_surrender_path(game), count: 0
-    assert_select "a[href^='https://wa.me/?text=']", text: "Enviar por WhatsApp"
   end
 
   test "a pending game shows no stopwatch" do
@@ -194,4 +193,54 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller='stopwatch']", count: 0
     assert_select "p", text: "Tiempo: 3:20"
   end
+  test "a solved game shows the share text and the WhatsApp link with the same text" do
+    post player_path, params: { player: { name: "Compartir Uno" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+    post game_start_path(game)
+    game.reload.solve!
+
+    get game_path(game)
+    assert_response :success
+    assert_share_links_for(game)
+  end
+
+  test "a surrendered game shows the share text and the WhatsApp link with the same text" do
+    post player_path, params: { player: { name: "Compartir Dos" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+    post game_start_path(game)
+    post game_surrender_path(game)
+
+    get game_path(game)
+    assert_response :success
+    assert_share_links_for(game)
+  end
+
+  test "an in-progress game shows no share buttons" do
+    post player_path, params: { player: { name: "Compartir Tres" } }
+    post games_path, params: { difficulty: "facil" }
+    game = Game.last
+    post game_start_path(game)
+
+    get game_path(game)
+    assert_response :success
+    assert_select "a[href*='wa.me']", count: 0
+    assert_select "[data-controller='clipboard']", count: 0
+  end
+
+  private
+
+    def assert_share_links_for(game)
+      share_text = ShareTextBuilder.call(game: game.reload, url: root_url)
+      assert_select "[data-controller=?]", "clipboard", count: 1 do |elements|
+        assert_equal share_text, elements.first["data-clipboard-text-value"]
+      end
+      assert_not_includes share_text, game.cryptic.answer
+      assert_not_includes share_text, game.cryptic.explanation
+      assert_select "a[href^=?]", "https://wa.me/?text=", count: 1 do |links|
+        href = links.first["href"]
+        assert_equal share_text, URI.decode_www_form_component(href.delete_prefix("https://wa.me/?text="))
+      end
+    end
 end
