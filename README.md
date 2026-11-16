@@ -123,6 +123,14 @@ Al ejecutar `bin/rails db:prepare` o `bin/rails db:seed`, se crean los siguiente
 | **Administrador (`admin`)** | `admin@rubipticos.com` | `admin123456` |
 | **Editor de puntajes (`score_editor`)** | `editor@rubipticos.com` | `editor123456` |
 
+## ❓ Decisiones pendientes de consulta
+
+Estas decisiones de diseño todavía no están definidas y se consultan a la cátedra. Hasta tener esa respuesta, rige el comportamiento actual del código.
+
+* **Crípticos elegibles del día en el sorteo común:** falta definir si los crípticos marcados como elegibles para el juego diario participan también del sorteo común de crípticos (el de las partidas de práctica) o si quedan reservados exclusivamente para la partida diaria.
+
+* **Piso de 10 puntos al duplicar el puntaje del críptico del día:** falta definir cómo se aplica el piso de 10 puntos cuando se duplica el puntaje del críptico del día, es decir si el piso se aplica antes de duplicar, después de duplicar, o si actúa como mínimo sobre el resultado final.
+
 ## 👥 Equipo de Desarrollo
 
 * Balquinta, María Belén.  Legajo: 17845/9
