@@ -190,6 +190,16 @@ es:
     dashboard:
       title: Inicio de Administración
       subtitle: Gestión general de Rubípticos.
+      show:
+        title: Inicio de Administración
+        subtitle: Gestión general de Rubípticos.
+        general_settings:
+          title: Configuración general
+          source_url: URL de la fuente del catálogo
+          source_url_help: Dirección base o URL directa del JSON utilizado para sincronizar los crípticos.
+          welcome_text: Texto de bienvenida
+          welcome_text_help: Mensaje opcional que se muestra en la pantalla principal a los jugadores.
+          submit: Guardar configuración
       general_settings:
         title: Configuración general
         source_url: URL de la fuente del catálogo
@@ -220,13 +230,6 @@ es:
       update:
         updated: Puntajes y multiplicadores actualizados correctamente.
         invalid: No se pudieron actualizar los valores. Verificá que los puntos estén entre 10 y 1000 y los multiplicadores sean válidos.
-      show:
-        title: Inicio de Administración
-        subtitle: Gestión general de Rubípticos.
-    scorings:
-      show:
-        title: Puntajes y multiplicadores
-        subtitle: Configuración de valores de puntuación del juego.
   streaks:
     show:
       title: Mi racha
