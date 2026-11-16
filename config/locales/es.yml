@@ -180,6 +180,7 @@ es:
     title: Panel de Administración
     navigation:
       back_to_site: Volver al sitio
+      cryptics: Crípticos
       statistics: Estadísticas
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
@@ -187,6 +188,44 @@ es:
       show:
         title: Inicio de Administración
         subtitle: Gestión general de Rubípticos.
+    cryptics:
+      no_data: "-"
+      index:
+        title: Crípticos
+        subtitle: Catálogo de crípticos con sus estadísticas de juego.
+        empty: No hay crípticos que coincidan con los filtros.
+        filters:
+          difficulty: Dificultad
+          type: Tipo
+          status: Estado
+          origin: Origen
+          all: Todos
+          submit: Filtrar
+          clear: Limpiar
+        status:
+          active: Activo
+          inactive: Inactivo
+        daily_yes: "Sí"
+        daily_no: "No"
+        columns:
+          source_id: Identificador
+          statement: Enunciado
+          type: Tipo
+          difficulty: Dificultad
+          origin: Origen
+          status: Estado
+          daily: Del día
+          played: Veces jugado
+          solved: Resuelto
+          average_time: Tiempo promedio
+          actions: Acciones
+        activate: Activar
+        deactivate: Desactivar
+        mark_daily: Marcar para el día
+        unmark_daily: Quitar del día
+      update:
+        updated: "El críptico %{source_id} se actualizó."
+        failure: "No se pudo actualizar el críptico %{source_id}."
     scorings:
       show:
         title: Puntajes y multiplicadores
