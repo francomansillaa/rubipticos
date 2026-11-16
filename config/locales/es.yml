@@ -176,6 +176,11 @@ es:
     how_to_play: Cómo se juega
   footer:
     rights: Todos los derechos reservados.
+  chatbot:
+    title: Asistente de reglas
+    open: Abrir el asistente de reglas
+    close: Cerrar el asistente
+    back_to_menu: Volver al menú
   admin:
     title: Panel de Administración
     navigation:
