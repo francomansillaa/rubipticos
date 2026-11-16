@@ -220,6 +220,13 @@ es:
       update:
         updated: Puntajes y multiplicadores actualizados correctamente.
         invalid: No se pudieron actualizar los valores. Verificá que los puntos estén entre 10 y 1000 y los multiplicadores sean válidos.
+      show:
+        title: Inicio de Administración
+        subtitle: Gestión general de Rubípticos.
+    scorings:
+      show:
+        title: Puntajes y multiplicadores
+        subtitle: Configuración de valores de puntuación del juego.
   streaks:
     show:
       title: Mi racha
@@ -339,6 +346,7 @@ es:
           same_day: "Resolver varios crípticos el mismo día suma puntos para la tabla de posiciones, pero mantiene tu racha diaria sin duplicarla."
           reset: "Rendirte o fallar una partida no corta tu racha en el momento; solo se reinicia si pasa un día calendario completo sin que resuelvas ningún críptico."
       cta: "¿Listo para empezar? Volvé al inicio y elegí tu dificultad."
+
       play_button: Ir a jugar
   sessions:
     new:
