@@ -180,6 +180,7 @@ es:
     title: Panel de Administración
     navigation:
       back_to_site: Volver al sitio
+      statistics: Estadísticas
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
     dashboard:
@@ -190,6 +191,28 @@ es:
       show:
         title: Puntajes y multiplicadores
         subtitle: Configuración de valores de puntuación del juego.
+    statistics:
+      show:
+        title: Estadísticas del juego
+        empty: Todavía no hay datos suficientes para mostrar esta estadística.
+        most_played:
+          title: Tipo más jugado
+          days_option: "%{count} días"
+          all_option: Todo el histórico
+          columns:
+            type: Tipo
+            games_count: Partidas
+        completion:
+          title: Porcentaje resuelto por jugador
+          value: "%{percentage}% (%{solved}/%{finished})"
+          columns:
+            player: Jugador
+            percentage: Porcentaje
+        average_time:
+          title: Tiempo promedio de resolución por tipo
+          columns:
+            type: Tipo
+            avg_seconds: Tiempo promedio
   streaks:
     show:
       title: Mi racha
