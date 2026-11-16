@@ -183,11 +183,13 @@ es:
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
     dashboard:
-      title: Inicio de Administración
-      subtitle: Gestión general de Rubípticos.
+      show:
+        title: Inicio de Administración
+        subtitle: Gestión general de Rubípticos.
     scorings:
-      title: Puntajes y multiplicadores
-      subtitle: Configuración de valores de puntuación del juego.
+      show:
+        title: Puntajes y multiplicadores
+        subtitle: Configuración de valores de puntuación del juego.
   streaks:
     show:
       title: Mi racha
