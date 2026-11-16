@@ -1,0 +1,86 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="fw-bold"><%= t(".title") %></h1>
+    <p class="lead text-muted"><%= t(".subtitle") %></p>
+  </div>
+
+  <section class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h2 class="h4 card-title fw-bold mb-3"><%= t(".anatomy.heading") %></h2>
+      <p class="card-text"><%= t(".anatomy.intro") %></p>
+      <div class="alert alert-light border mb-0">
+        <span class="badge bg-primary mb-2"><%= t(".anatomy.example_badge") %></span>
+        <p class="fw-semibold mb-1"><%= t(".anatomy.example_statement") %></p>
+        <p class="text-muted small mb-0"><%= t(".anatomy.example_breakdown") %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <h2 class="h4 fw-bold mb-2"><%= t(".types.heading") %></h2>
+    <p class="text-muted mb-3"><%= t(".types.intro") %></p>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+      <% Cryptic::CRYPTIC_TYPES.each do |cryptic_type| %>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="h6 card-title fw-bold text-primary"><%= t(".types.items.#{cryptic_type}.name") %></h3>
+              <p class="card-text small"><%= t(".types.items.#{cryptic_type}.description") %></p>
+            </div>
+            <div class="card-footer bg-light small">
+              <div><strong><%= t(".types.example_label") %></strong> <%= t(".types.items.#{cryptic_type}.example") %></div>
+              <div class="text-success fw-semibold"><strong><%= t(".types.answer_label") %></strong> <%= t(".types.items.#{cryptic_type}.answer") %></div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title fw-bold mb-3"><%= t(".hints.heading") %></h2>
+          <ul class="mb-0 ps-3">
+            <li class="mb-2"><%= t(".hints.items.attempts") %></li>
+            <li class="mb-2"><%= t(".hints.items.steps") %></li>
+            <li class="mb-2"><%= t(".hints.items.double_def") %></li>
+            <li><%= t(".hints.items.surrender") %></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title fw-bold mb-3"><%= t(".scoring.heading") %></h2>
+          <ul class="mb-0 ps-3">
+            <li class="mb-2"><%= t(".scoring.items.formula") %></li>
+            <li class="mb-2"><%= t(".scoring.items.modifiers") %></li>
+            <li><%= t(".scoring.items.minimum") %></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title fw-bold mb-3"><%= t(".streaks.heading") %></h2>
+          <ul class="mb-0 ps-3">
+            <li class="mb-2"><%= t(".streaks.items.increment") %></li>
+            <li class="mb-2"><%= t(".streaks.items.same_day") %></li>
+            <li><%= t(".streaks.items.reset") %></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center py-3">
+    <p class="mb-3 fw-semibold"><%= t(".cta") %></p>
+    <%= link_to t(".play_button"), root_path, class: "btn btn-primary btn-lg" %>
+  </div>
+</div>

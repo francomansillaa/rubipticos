@@ -2,6 +2,8 @@ module NameKeyed
   extend ActiveSupport::Concern
 
   included do
+    normalizes :name, with: ->(name) { name.unicode_normalize(:nfc) }
+
     before_validation :assign_name_key
     validate :name_key_uniqueness, if: :will_save_change_to_name?
   end
@@ -14,7 +16,7 @@ module NameKeyed
     end
 
     def name_key_for(name)
-      name.downcase
+      name.unicode_normalize(:nfc).downcase
     end
   end
 

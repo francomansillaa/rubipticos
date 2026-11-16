@@ -149,6 +149,28 @@ class PlayerTest < ActiveSupport::TestCase
     assert player.valid?
   end
 
+  test "rejects a name in NFD when the same name already exists in NFC" do
+    Player.create!(name: "\u00c1ngel")
+    player = Player.new(name: "A\u0301ngel")
+
+    assert_not player.valid?
+    assert_includes player.errors[:name], "ya está en uso"
+  end
+
+  test "stores the name and the name key in NFC when the name is given in NFD" do
+    player = Player.create!(name: "A\u0301ngel")
+
+    assert_equal "\u00c1ngel", player.name
+    assert_equal "\u00e1ngel", player.name_key
+  end
+
+  test "accepts a 20 character name given in NFD" do
+    player = Player.new(name: ("A\u0301" * 20))
+
+    assert player.valid?
+    assert_equal 20, player.name.length
+  end
+
   test "an existing player whose name was blocked later can still be saved" do
     player = players(:ana)
     BlockedName.create!(name: player.name)

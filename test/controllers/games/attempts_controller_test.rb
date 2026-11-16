@@ -102,6 +102,18 @@ class Games::AttemptsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "an attempt param that is not a hash is rejected with bad request and creates no attempt" do
+    game = start_new_game("Jugadora Parametro")
+
+    assert_no_difference "Attempt.count" do
+      post game_attempts_path(game), params: { attempt: "texto" }
+    end
+
+    assert_response :bad_request
+    assert_equal 0, game.reload.attempts_count
+    assert game.in_progress?
+  end
+
   private
     def start_new_game(player_name)
       post player_path, params: { player: { name: player_name } }

@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
   resource :session
-  resources :passwords, param: :token
   resource :player, only: %i[ new create edit update ] do
     resource :reset, only: %i[ new create ], controller: "players/resets"
   end
@@ -13,9 +12,16 @@ Rails.application.routes.draw do
     resource :surrender, only: :create, controller: "games/surrenders"
   end
 
+  resource :how_to_play, only: :show, controller: "how_to_play"
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   resource :streak, only: :show, controller: "streaks"
 
   root "home#index"
+
+  namespace :admin do
+    root "dashboard#show"
+    resource :scoring, only: :show
+  end
 end
