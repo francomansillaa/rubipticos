@@ -2,6 +2,10 @@
 
 <p><%= t(".greeting", name: current_player.name) %></p>
 
+<% if @welcome_text.present? %>
+  <p class="lead"><%= @welcome_text %></p>
+<% end %>
+
 <% if @daily_cryptic %>
   <div class="card mb-3">
     <div class="card-body">
@@ -24,7 +28,7 @@
   <%= form.submit t(".play"), class: "btn btn-primary" %>
 <% end %>
 
-<p>
-  <%= link_to t(".change_name"), edit_player_path %>
-  <%= link_to t(".start_over"), new_player_reset_path %>
-</p>
+<div class="d-flex flex-wrap gap-2 mt-3">
+  <%= link_to t(".change_name"), edit_player_path, class: "btn btn-outline-secondary btn-sm" %>
+  <%= link_to t(".start_over"), new_player_reset_path, class: "btn btn-outline-secondary btn-sm" %>
+</div>

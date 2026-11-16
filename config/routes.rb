@@ -22,6 +22,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#show"
-    resource :scoring, only: :show
+    resource :scoring, only: %i[ show update ]
+    resource :setting, only: :update
   end
 end
