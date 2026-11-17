@@ -1,5 +1,7 @@
 class Setting < ApplicationRecord
-  validates :source_url, format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]) }, allow_blank: true
+  SOURCE_URL_FORMAT = /\A#{URI::DEFAULT_PARSER.make_regexp(%w[http https])}\z/
+
+  validates :source_url, format: { with: SOURCE_URL_FORMAT }, allow_blank: true
 
   def self.current
     first_or_initialize

@@ -1,14 +1,18 @@
 require "test_helper"
 
 class SettingTest < ActiveSupport::TestCase
-  test "validates http/https format of source_url when present" do
-    setting = Setting.new(source_url: "")
-    assert setting.valid?
+  test "accepts a blank source_url" do
+    assert Setting.new(source_url: "").valid?
+  end
 
-    setting.source_url = "ftp://example.com"
-    assert_not setting.valid?
+  test "accepts http and https urls" do
+    assert Setting.new(source_url: "https://example.com/v1/cryptics.json").valid?
+    assert Setting.new(source_url: "http://example.com").valid?
+  end
 
-    setting.source_url = "https://example.com/v1/cryptics.json"
-    assert setting.valid?
+  test "rejects other schemes and text around the url" do
+    [ "ftp://example.com", "texto https://example.com", "https://example.com texto" ].each do |value|
+      assert_not Setting.new(source_url: value).valid?, value
+    end
   end
 end

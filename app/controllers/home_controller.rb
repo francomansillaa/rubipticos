@@ -4,7 +4,7 @@ class HomeController < ApplicationController
   before_action :redirect_to_open_game
 
   def index
-    @welcome_text = Setting.first&.welcome_text
+    @welcome_text = Setting.current.welcome_text
     @daily_cryptic = DailyCrypticPicker.call
     @daily_already_played = @daily_cryptic.present? && current_player.played?(@daily_cryptic)
   end
