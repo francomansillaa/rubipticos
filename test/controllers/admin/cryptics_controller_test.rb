@@ -127,5 +127,100 @@ module Admin
 
       assert_response :bad_request
     end
+
+    test "action buttons leave the turbo frame so the whole page reloads" do
+      create_cryptic!(source_id: "ac-top-frame")
+      sign_in_as(@admin)
+
+      get admin_cryptics_path
+
+      assert_select "turbo-frame#cryptics form[data-turbo-frame='_top']", minimum: 1
+    end
+
+    test "shows 20 rows by default with the showing text" do
+      25.times { |n| create_cryptic!(source_id: "ac-page-#{n}") }
+      sign_in_as(@admin)
+
+      get admin_cryptics_path
+
+      assert_select "tbody tr", count: 20
+      assert_includes response.body, I18n.t("admin.cryptics.index.pagination.showing", first: 1, last: 20, total: Cryptic.count)
+    end
+
+    test "per_page shows the requested amount of rows" do
+      25.times { |n| create_cryptic!(source_id: "ac-perpage-#{n}") }
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(per_page: "10")
+      assert_select "tbody tr", count: 10
+
+      get admin_cryptics_path(per_page: "50")
+      assert_select "tbody tr", count: Cryptic.count
+
+      get admin_cryptics_path(per_page: "all")
+      assert_select "tbody tr", count: Cryptic.count
+    end
+
+    test "an invalid per_page falls back to 20 without error" do
+      25.times { |n| create_cryptic!(source_id: "ac-invalid-perpage-#{n}") }
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(per_page: "7")
+
+      assert_response :success
+      assert_select "tbody tr", count: 20
+    end
+
+    test "invalid or malformed page and per_page params do not raise" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(page: "abc")
+      assert_response :success
+
+      get admin_cryptics_path(page: "999")
+      assert_response :success
+
+      get admin_cryptics_path(page: [ "1" ])
+      assert_response :success
+
+      get admin_cryptics_path(per_page: { a: "10" })
+      assert_response :success
+    end
+
+    test "pagination links keep the current filters and per_page" do
+      25.times { |n| create_cryptic!(source_id: "ac-links-#{n}", difficulty: "avanzado") }
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(difficulty: "avanzado", per_page: "10")
+
+      assert_select "a.page-link[href*='difficulty=avanzado'][href*='per_page=10']", minimum: 1
+    end
+
+    test "with all there is no pagination" do
+      25.times { |n| create_cryptic!(source_id: "ac-all-#{n}") }
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(per_page: "all")
+
+      assert_select "nav[aria-label]", false
+    end
+
+    test "the filters form has no submit button and lives inside the cryptics frame" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path
+
+      assert_select "turbo-frame#cryptics form[data-controller='auto-submit']" do
+        assert_select "input[type=submit]", false
+      end
+    end
+
+    test "changing a filter does not carry the current page" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path
+
+      assert_select "form[data-controller='auto-submit'] input[name=page]", false
+    end
   end
 end

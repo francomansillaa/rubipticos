@@ -4,7 +4,10 @@ module Admin
 
     def index
       @filters = params.permit(*FILTERS).to_h.symbolize_keys
-      @cryptics = CrypticsQuery.call(**@filters)
+      scope = CrypticsQuery.call(**@filters)
+      pagination_params = params.permit(:page, :per_page)
+      @pagination = Pagination.new(total: scope.count, page: pagination_params[:page], per_page: pagination_params[:per_page])
+      @cryptics = @pagination.apply(scope)
       @stats = CrypticStatsQuery.call(cryptic_ids: @cryptics.map(&:id))
       @authors = CrypticsQuery.authors
     end

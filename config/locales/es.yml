@@ -202,6 +202,7 @@ es:
           all: Todos
           submit: Filtrar
           clear: Limpiar
+          per_page: Por página
         status:
           active: Activo
           inactive: Inactivo
@@ -219,6 +220,13 @@ es:
           solved: Resuelto
           average_time: Tiempo promedio
           actions: Acciones
+        columns_label: Columnas
+        pagination:
+          aria_label: Paginado
+          previous: Anterior
+          next: Siguiente
+          page_indicator: "Página %{page} de %{total}"
+          showing: "Mostrando %{first} a %{last} de %{total}"
         activate: Activar
         deactivate: Desactivar
         mark_daily: Marcar para el día
