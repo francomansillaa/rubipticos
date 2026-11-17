@@ -197,8 +197,46 @@ es:
     navigation:
       back_to_site: Volver al sitio
       statistics: Estadísticas
+      synchronizations: Sincronización
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
+    synchronizations:
+      index:
+        title: Sincronización
+        subtitle: Trae el catálogo de crípticos desde la fuente configurada y lo guarda en la base de datos.
+        sync_now: Sincronizar ahora
+        syncing: Sincronizando...
+        history: Últimas sincronizaciones
+        empty: Todavía no se hizo ninguna sincronización.
+        detail: Ver informe
+        columns:
+          date: Fecha
+          user: Administrador
+          version: Versión
+          created: Creados
+          updated: Actualizados
+          deactivated: Desactivados
+          rejected: Rechazados
+      show:
+        title: Informe de sincronización
+        summary: "Realizada el %{date} por %{user}. Versión del catálogo: %{version}."
+        created: Creados
+        updated: Actualizados
+        deactivated: Desactivados
+        rejected: Rechazados
+        no_rejected: No se rechazó ningún críptico.
+        no_id: Sin identificador
+        back: Volver a sincronización
+        columns:
+          id: Identificador
+          reasons: Motivos
+      create:
+        synchronized: Sincronización terminada. Este es el informe.
+        unchanged: Sin cambios. El catálogo ya está en la última versión.
+        failed:
+          missing_source_url: Falta configurar la URL de la fuente de crípticos.
+          fetch_failed: No se pudo conectar con la fuente. No se modificó nada.
+          invalid_catalog: La fuente devolvió un catálogo inválido. No se modificó nada.
     dashboard:
       show:
         title: Inicio de Administración
@@ -358,3 +396,6 @@ es:
     create:
       invalid_credentials: Correo electrónico o contraseña incorrectos.
       rate_limited: Demasiados intentos. Probá de nuevo en unos minutos.
+  time:
+    formats:
+      admin: "%d/%m/%Y %H:%M"

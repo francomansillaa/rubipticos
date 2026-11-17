@@ -13,6 +13,7 @@
         <div class="d-flex gap-2">
           <% if Current.user&.admin? %>
             <%= link_to t("admin.navigation.statistics"), admin_statistics_path, class: "btn btn-outline-light btn-sm" %>
+            <%= link_to t("admin.navigation.synchronizations"), admin_synchronizations_path, class: "btn btn-outline-light btn-sm" %>
           <% end %>
           <%= link_to t("admin.navigation.back_to_site"), root_path, class: "btn btn-outline-light btn-sm" %>
         </div>
