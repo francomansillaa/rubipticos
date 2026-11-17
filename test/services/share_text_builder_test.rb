@@ -17,7 +17,7 @@ class ShareTextBuilderTest < ActiveSupport::TestCase
     assert_includes text, "Resuelto - 85 pts"
     assert_includes text, "1 pista"
     assert_includes text, "Tiempo: 02:35"
-    assert_includes text, "https://rubipticos.example.com"
+    assert_includes text, I18n.t("games.share.cta", url: "https://rubipticos.example.com")
     assert_not_includes text, game.cryptic.answer
     assert_not_includes text, game.cryptic.explanation
   end
@@ -41,5 +41,44 @@ class ShareTextBuilderTest < ActiveSupport::TestCase
     assert_includes text, "Tiempo: 01:05"
     assert_not_includes text, game.cryptic.answer
     assert_not_includes text, game.cryptic.explanation
+  end
+
+  test "includes cta line with url when url is provided" do
+    game = games(:ana_facil)
+
+    text = ShareTextBuilder.call(game: game, url: "https://rubipticos.example.com/jugar")
+
+    assert_includes text, I18n.t("games.share.cta", url: "https://rubipticos.example.com/jugar")
+    assert_equal 4, text.lines.size
+  end
+
+  test "omits url line when url is not provided" do
+    game = games(:ana_facil)
+
+    text = ShareTextBuilder.call(game: game)
+
+    assert_not_includes text, "http"
+    assert_equal 3, text.lines.size
+  end
+
+  test "formats singular attempt count" do
+    game = games(:ana_facil)
+    game.attempts.delete_all
+    game.attempts.create!(guess: "PRUEBA")
+
+    text = ShareTextBuilder.call(game: game)
+
+    assert_includes text, I18n.t("games.share.attempts", count: 1)
+  end
+
+  test "formats plural attempts count" do
+    game = games(:ana_facil)
+    game.attempts.delete_all
+    game.attempts.create!(guess: "UNO")
+    game.attempts.create!(guess: "DOS")
+
+    text = ShareTextBuilder.call(game: game)
+
+    assert_includes text, I18n.t("games.share.attempts", count: 2)
   end
 end

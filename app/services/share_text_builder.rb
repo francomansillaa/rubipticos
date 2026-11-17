@@ -29,10 +29,7 @@ class ShareTextBuilder
     end
 
     def difficulty_label
-      I18n.t(
-        "cryptics.difficulties.#{@game.cryptic.difficulty}",
-        default: @game.cryptic.difficulty.to_s.humanize
-      )
+      I18n.t("cryptics.difficulties.#{@game.cryptic.difficulty}")
     end
 
     def outcome_line

@@ -193,6 +193,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller='stopwatch']", count: 0
     assert_select "p", text: "Tiempo: 3:20"
   end
+
   test "a solved game shows the share text and the WhatsApp link with the same text" do
     post player_path, params: { player: { name: "Compartir Uno" } }
     post games_path, params: { difficulty: "facil" }
