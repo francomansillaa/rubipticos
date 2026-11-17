@@ -380,3 +380,6 @@ es:
     create:
       invalid_credentials: Correo electrónico o contraseña incorrectos.
       rate_limited: Demasiados intentos. Probá de nuevo en unos minutos.
+  time:
+    formats:
+      admin: "%d/%m/%Y %H:%M"

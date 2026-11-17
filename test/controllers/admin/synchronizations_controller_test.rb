@@ -126,6 +126,22 @@ module Admin
       end
     end
 
+    test "the show page responds not found for an unknown synchronization" do
+      sign_in_as(@admin)
+
+      get admin_synchronization_path(id: 0)
+
+      assert_response :not_found
+    end
+
+    test "a score editor cannot see a synchronization report" do
+      sign_in_as(@score_editor)
+
+      get admin_synchronization_path(id: 0)
+
+      assert_redirected_to admin_scoring_path
+    end
+
     private
       def stub_synchronizer(result)
         calls = []
