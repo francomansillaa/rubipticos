@@ -9,6 +9,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "cssbundling-rails"
 gem "jbuilder"
+gem "chartkick"
 
 gem "bcrypt", "~> 3.1.7"
 

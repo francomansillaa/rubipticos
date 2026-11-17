@@ -19,6 +19,10 @@ class Player < ApplicationRecord
     games.open.first
   end
 
+  def played?(cryptic)
+    games.exists?(cryptic_id: cryptic.id)
+  end
+
   private
     def name_without_edge_spaces
       return if name.blank?

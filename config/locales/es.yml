@@ -185,6 +185,7 @@ es:
       dashboard: Inicio
       scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
+      statistics: Estadísticas
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
     dashboard:
@@ -230,6 +231,28 @@ es:
       update:
         updated: Puntajes y multiplicadores actualizados correctamente.
         invalid: No se pudieron actualizar los valores. Verificá que los puntos estén entre 10 y 1000 y los multiplicadores sean válidos.
+    statistics:
+      show:
+        title: Estadísticas del juego
+        empty: Todavía no hay datos suficientes para mostrar esta estadística.
+        most_played:
+          title: Tipo más jugado
+          days_option: "%{count} días"
+          all_option: Todo el histórico
+          columns:
+            type: Tipo
+            games_count: Partidas
+        completion:
+          title: Porcentaje resuelto por jugador
+          value: "%{percentage}% (%{solved}/%{finished})"
+          columns:
+            player: Jugador
+            percentage: Porcentaje
+        average_time:
+          title: Tiempo promedio de resolución por tipo
+          columns:
+            type: Tipo
+            avg_seconds: Tiempo promedio
   streaks:
     show:
       title: Mi racha
@@ -349,7 +372,6 @@ es:
           same_day: "Resolver varios crípticos el mismo día suma puntos para la tabla de posiciones, pero mantiene tu racha diaria sin duplicarla."
           reset: "Rendirte o fallar una partida no corta tu racha en el momento; solo se reinicia si pasa un día calendario completo sin que resuelvas ningún críptico."
       cta: "¿Listo para empezar? Volvé al inicio y elegí tu dificultad."
-
       play_button: Ir a jugar
   sessions:
     new:

@@ -15,7 +15,7 @@ class Games::AttemptsController < ApplicationController
 
   private
     def attempt_params
-      params.fetch(:attempt, {}).permit(:guess)
+      params.expect(attempt: [ :guess ])
     end
 
     def error_message(result)

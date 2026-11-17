@@ -75,4 +75,24 @@ class PlayersControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
     assert_select "button", text: "Usar «Jugadora Carrera_2»"
   end
+
+  test "a player param that is not a hash is rejected with bad request and creates no player" do
+    assert_no_difference "Player.count" do
+      post player_path, params: { player: "texto" }
+    end
+
+    assert_response :bad_request
+  end
+
+  test "a player param that is not a hash on update is rejected with bad request and keeps the name" do
+    post player_path, params: { player: { name: "Jugadora Intacta" } }
+    player = Player.find_by!(name: "Jugadora Intacta")
+
+    assert_no_difference "Player.count" do
+      patch player_path, params: { player: "texto" }
+    end
+
+    assert_response :bad_request
+    assert_equal "Jugadora Intacta", player.reload.name
+  end
 end
