@@ -1,0 +1,51 @@
+<%= form_with model: [ :admin, user ], class: "card shadow-sm" do |form| %>
+  <div class="card-body">
+    <% if user.errors.any? %>
+      <div class="alert alert-danger" role="alert">
+        <ul class="mb-0">
+          <% user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= form.label :email_address, class: "form-label" %>
+      <%= form.email_field :email_address, class: "form-control", required: true, autofocus: true, autocomplete: "email" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :role, class: "form-label" %>
+      <%= form.select :role,
+                      User.roles.keys.map { |role| [ t("users.roles.#{role}"), role ] },
+                      {},
+                      class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :password, class: "form-label" %>
+      <%= form.password_field :password, class: "form-control", required: user.new_record?, autocomplete: "new-password" %>
+      <% if user.persisted? %>
+        <div class="form-text"><%= t("admin.users.form.password_hint") %></div>
+      <% end %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :password_confirmation, class: "form-label" %>
+      <%= form.password_field :password_confirmation, class: "form-control", required: user.new_record?, autocomplete: "new-password" %>
+    </div>
+
+    <% if user.persisted? %>
+      <div class="form-check mb-3">
+        <%= form.check_box :active, class: "form-check-input" %>
+        <%= form.label :active, class: "form-check-label" %>
+      </div>
+    <% end %>
+
+    <div class="d-flex gap-2">
+      <%= form.submit class: "btn btn-primary" %>
+      <%= link_to t("admin.users.form.cancel"), admin_users_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+<% end %>

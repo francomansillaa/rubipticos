@@ -12,6 +12,7 @@
         <span class="navbar-brand mb-0 h1"><%= t("admin.title") %></span>
         <div class="d-flex gap-2">
           <% if Current.user&.admin? %>
+            <%= link_to t("admin.navigation.users"), admin_users_path, class: "btn btn-outline-light btn-sm" %>
             <%= link_to t("admin.navigation.statistics"), admin_statistics_path, class: "btn btn-outline-light btn-sm" %>
           <% end %>
           <%= link_to t("admin.navigation.back_to_site"), root_path, class: "btn btn-outline-light btn-sm" %>
