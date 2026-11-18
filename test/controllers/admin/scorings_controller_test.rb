@@ -79,5 +79,75 @@ module Admin
       assert_redirected_to new_session_path
       assert_equal 100, score.reload.points
     end
+
+    test "saves boundary values for points (10 and 1000) and multiplier (5)" do
+      sign_in_as(users(:one))
+      anagrama = cryptic_type_scores(:anagrama)
+      oculta = cryptic_type_scores(:oculta)
+      facil = difficulty_settings(:facil)
+
+      patch admin_scoring_path, params: {
+        cryptic_type_scores: {
+          "#{anagrama.id}" => { points: 10 },
+          "#{oculta.id}" => { points: 1000 }
+        },
+        difficulty_settings: {
+          "#{facil.id}" => { multiplier: 5, reference_seconds: 60 }
+        }
+      }
+
+      assert_redirected_to admin_scoring_path
+      assert_equal 10, anagrama.reload.points
+      assert_equal 1000, oculta.reload.points
+      assert_equal 5, facil.reload.multiplier
+    end
+
+    test "rejects points below 10 (9)" do
+      sign_in_as(users(:one))
+      score = cryptic_type_scores(:anagrama)
+
+      patch admin_scoring_path, params: {
+        cryptic_type_scores: { "#{score.id}" => { points: 9 } }
+      }
+
+      assert_response :unprocessable_entity
+      assert_equal 100, score.reload.points
+    end
+
+    test "rejects points above 1000 (1001)" do
+      sign_in_as(users(:one))
+      score = cryptic_type_scores(:anagrama)
+
+      patch admin_scoring_path, params: {
+        cryptic_type_scores: { "#{score.id}" => { points: 1001 } }
+      }
+
+      assert_response :unprocessable_entity
+      assert_equal 100, score.reload.points
+    end
+
+    test "rejects multiplier equal to 0" do
+      sign_in_as(users(:one))
+      difficulty = difficulty_settings(:facil)
+
+      patch admin_scoring_path, params: {
+        difficulty_settings: { "#{difficulty.id}" => { multiplier: 0, reference_seconds: 60 } }
+      }
+
+      assert_response :unprocessable_entity
+      assert_equal 1, difficulty.reload.multiplier
+    end
+
+    test "rejects multiplier above 5 (5.01)" do
+      sign_in_as(users(:one))
+      difficulty = difficulty_settings(:facil)
+
+      patch admin_scoring_path, params: {
+        difficulty_settings: { "#{difficulty.id}" => { multiplier: 5.01, reference_seconds: 60 } }
+      }
+
+      assert_response :unprocessable_entity
+      assert_equal 1, difficulty.reload.multiplier
+    end
   end
 end

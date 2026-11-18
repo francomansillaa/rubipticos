@@ -18,7 +18,7 @@
               <tr>
                 <td>
                   <label for="cryptic_type_scores_<%= score.id %>_points" class="form-label mb-0">
-                    <%= t("how_to_play.show.types.items.#{score.cryptic_type}.name", default: score.cryptic_type.humanize) %>
+                    <%= t("cryptics.types.#{score.cryptic_type}") %>
                   </label>
                   <% if score.errors.any? %>
                     <div class="text-danger small"><%= score.errors.full_messages.join(", ") %></div>

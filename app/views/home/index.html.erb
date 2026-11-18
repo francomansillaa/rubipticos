@@ -28,7 +28,7 @@
   <%= form.submit t(".play"), class: "btn btn-primary" %>
 <% end %>
 
-<div class="d-flex flex-wrap gap-2 mt-3">
-  <%= link_to t(".change_name"), edit_player_path, class: "btn btn-outline-secondary btn-sm" %>
-  <%= link_to t(".start_over"), new_player_reset_path, class: "btn btn-outline-secondary btn-sm" %>
-</div>
+<p>
+  <%= link_to t(".change_name"), edit_player_path %>
+  <%= link_to t(".start_over"), new_player_reset_path %>
+</p>

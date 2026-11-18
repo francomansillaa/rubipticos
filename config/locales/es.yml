@@ -189,8 +189,6 @@ es:
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
     dashboard:
-      title: Inicio de Administración
-      subtitle: Gestión general de Rubípticos.
       show:
         title: Inicio de Administración
         subtitle: Gestión general de Rubípticos.
@@ -201,20 +199,11 @@ es:
           welcome_text: Texto de bienvenida
           welcome_text_help: Mensaje opcional que se muestra en la pantalla principal a los jugadores.
           submit: Guardar configuración
-      general_settings:
-        title: Configuración general
-        source_url: URL de la fuente del catálogo
-        source_url_help: Dirección base o URL directa del JSON utilizado para sincronizar los crípticos.
-        welcome_text: Texto de bienvenida
-        welcome_text_help: Mensaje opcional que se muestra en la pantalla principal a los jugadores.
-        submit: Guardar configuración
     settings:
       update:
         updated: Configuración general actualizada correctamente.
         invalid: No se pudo guardar la configuración. Revisá los datos ingresados.
     scorings:
-      title: Puntajes y multiplicadores
-      subtitle: Configuración de valores de puntuación del juego.
       show:
         title: Puntajes y multiplicadores
         subtitle: Configuración de valores de puntuación del juego.
