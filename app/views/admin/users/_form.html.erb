@@ -25,7 +25,7 @@
 
     <div class="mb-3">
       <%= form.label :password, class: "form-label" %>
-      <%= form.password_field :password, class: "form-control", required: user.new_record?, autocomplete: "new-password" %>
+      <%= form.password_field :password, class: "form-control", required: user.new_record?, minlength: 8, autocomplete: "new-password" %>
       <% if user.persisted? %>
         <div class="form-text"><%= t("admin.users.form.password_hint") %></div>
       <% end %>
@@ -33,15 +33,8 @@
 
     <div class="mb-3">
       <%= form.label :password_confirmation, class: "form-label" %>
-      <%= form.password_field :password_confirmation, class: "form-control", required: user.new_record?, autocomplete: "new-password" %>
+      <%= form.password_field :password_confirmation, class: "form-control", required: user.new_record?, minlength: 8, autocomplete: "new-password" %>
     </div>
-
-    <% if user.persisted? %>
-      <div class="form-check mb-3">
-        <%= form.check_box :active, class: "form-check-input" %>
-        <%= form.label :active, class: "form-check-label" %>
-      </div>
-    <% end %>
 
     <div class="d-flex gap-2">
       <%= form.submit class: "btn btn-primary" %>

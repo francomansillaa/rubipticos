@@ -53,11 +53,11 @@ module Admin
       end
 
       def create_user_params
-        params.require(:user).permit(:email_address, :password, :password_confirmation, :role)
+        params.expect(user: [ :email_address, :password, :password_confirmation, :role ])
       end
 
       def update_user_params
-        permitted = params.require(:user).permit(:email_address, :password, :password_confirmation, :role, :active)
+        permitted = params.expect(user: [ :email_address, :password, :password_confirmation, :role ])
         if permitted[:password].blank? && permitted[:password_confirmation].blank?
           permitted.except(:password, :password_confirmation)
         else

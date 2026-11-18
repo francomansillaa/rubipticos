@@ -9,6 +9,7 @@ class User < ApplicationRecord
   scope :active, -> { where(active: true) }
 
   validates :email_address, presence: true, uniqueness: true
+  validates :password, length: { minimum: 8 }, allow_nil: true
   validates :role, presence: true
   validate :cannot_remove_last_active_admin, on: :update
 

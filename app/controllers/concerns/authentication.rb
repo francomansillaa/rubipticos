@@ -28,8 +28,8 @@ module Authentication
     def find_session_by_cookie
       return unless cookies.signed[:session_id]
 
-      session = Session.includes(:user).find_by(id: cookies.signed[:session_id])
-      session if session&.user&.active?
+      found_session = Session.includes(:user).find_by(id: cookies.signed[:session_id])
+      found_session if found_session&.user&.active?
     end
 
     def request_authentication

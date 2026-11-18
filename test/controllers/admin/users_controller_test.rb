@@ -31,6 +31,9 @@ module Admin
       assert_redirected_to admin_scoring_path
 
       patch admin_user_path(@editor), params: { user: { role: "admin" } }
+      assert_redirected_to admin_scoring_path
+      assert @editor.reload.score_editor?
+
       patch deactivate_admin_user_path(@editor)
       assert @editor.reload.active?
       assert_redirected_to admin_scoring_path
@@ -66,6 +69,63 @@ module Admin
       created = User.find_by!(email_address: "nuevo_editor@example.com")
       assert created.score_editor?
       assert created.active?
+    end
+
+    test "admin gets unprocessable entity when creating an invalid user" do
+      sign_in_as(@admin)
+
+      assert_no_difference "User.count" do
+        post admin_users_path, params: {
+          user: {
+            email_address: "",
+            password: "password123",
+            password_confirmation: "password123",
+            role: "score_editor"
+          }
+        }
+      end
+      assert_response :unprocessable_entity
+
+      assert_no_difference "User.count" do
+        post admin_users_path, params: {
+          user: {
+            email_address: @editor.email_address,
+            password: "password123",
+            password_confirmation: "password123",
+            role: "score_editor"
+          }
+        }
+      end
+      assert_response :unprocessable_entity
+
+      assert_no_difference "User.count" do
+        post admin_users_path, params: {
+          user: {
+            email_address: "corta@example.com",
+            password: "123",
+            password_confirmation: "123",
+            role: "score_editor"
+          }
+        }
+      end
+      assert_response :unprocessable_entity
+    end
+
+    test "responds with bad request when params are malformed" do
+      sign_in_as(@admin)
+
+      post admin_users_path, params: { user: [ "x" ] }
+      assert_response :bad_request
+
+      patch admin_user_path(@editor), params: { user: [ "x" ] }
+      assert_response :bad_request
+    end
+
+    test "responds with not found when editing a nonexistent user" do
+      sign_in_as(@admin)
+
+      get edit_admin_user_path(id: -1)
+      assert_response :not_found
     end
 
     test "admin can edit user email and role without changing password" do
