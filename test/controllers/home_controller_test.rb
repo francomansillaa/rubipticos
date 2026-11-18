@@ -80,6 +80,14 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "the home page includes the chatbot panel" do
+    post player_path, params: { player: { name: "Jugadora Chatbot" } }
+
+    get root_url
+
+    assert_select "[data-controller='chatbot']"
+  end
+
   test "another player's open game does not redirect a different player" do
     post player_path, params: { player: { name: "Jugadora Casa Cuatro" } }
     post games_path, params: { difficulty: "facil" }
@@ -89,5 +97,25 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     get root_url
     assert_response :success
+  end
+
+  test "shows welcome text when configured" do
+    Setting.current.update!(welcome_text: "¡Bienvenidos al desafío diario de palabras!")
+    post player_path, params: { player: { name: "Jugadora Bienvenida" } }
+
+    get root_url
+
+    assert_response :success
+    assert_select "p.lead", text: "¡Bienvenidos al desafío diario de palabras!"
+  end
+
+  test "does not render welcome text block when blank" do
+    Setting.current.update!(welcome_text: "")
+    post player_path, params: { player: { name: "Ana" } }
+
+    get root_url
+
+    assert_response :success
+    assert_select "p.lead", count: 0
   end
 end

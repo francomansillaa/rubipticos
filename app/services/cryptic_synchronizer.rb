@@ -101,7 +101,7 @@ class CrypticSynchronizer
       entries = catalog["cripticos"]
 
       ActiveRecord::Base.transaction do
-        last_version = Synchronization.order(created_at: :desc, id: :desc).pick(:version)
+        last_version = Synchronization.latest_first.pick(:version)
         next unchanged_result if last_version == version
 
         process(entries, version)

@@ -26,6 +26,9 @@ es:
         password: Contraseña
         password_confirmation: Confirmación de contraseña
         active: Activo
+      setting:
+        source_url: URL de la fuente del catálogo
+        welcome_text: Texto de bienvenida
     errors:
       messages:
         not_an_array: tiene que ser una lista
@@ -98,6 +101,22 @@ es:
         solved: "¡Resolviste el críptico!"
         surrendered: Partida terminada sin resolver
       answer_label: "Respuesta:"
+    share:
+      button: Copiar texto del resultado
+      copied: "¡Texto copiado!"
+      whatsapp: Enviar por WhatsApp
+      header: "%{app_name} #%{source_id} (%{difficulty})"
+      solved: "Resuelto - %{points} pts"
+      surrendered: "Sin resolver - 0 pts"
+      attempts:
+        one: "1 intento"
+        other: "%{count} intentos"
+      hints:
+        zero: "sin pistas"
+        one: "1 pista"
+        other: "%{count} pistas"
+      duration: "Tiempo: %{time}"
+      cta: "Jugá vos también: %{url}"
     attempts:
       create:
         correct: "¡Correcto! Resolviste el críptico."
@@ -190,22 +209,90 @@ es:
     how_to_play: Cómo se juega
   footer:
     rights: Todos los derechos reservados.
+  chatbot:
+    title: Asistente de reglas
+    open: Abrir el asistente de reglas
+    close: Cerrar el asistente
+    back_to_menu: Volver al menú
   admin:
     title: Panel de Administración
     navigation:
+      dashboard: Inicio
+      scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
       statistics: Estadísticas
       users: Usuarios
+      synchronizations: Sincronización
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
+    synchronizations:
+      index:
+        title: Sincronización
+        subtitle: Trae el catálogo de crípticos desde la fuente configurada y lo guarda en la base de datos.
+        sync_now: Sincronizar ahora
+        syncing: Sincronizando...
+        history: Últimas sincronizaciones
+        empty: Todavía no se hizo ninguna sincronización.
+        detail: Ver informe
+        columns:
+          date: Fecha
+          user: Administrador
+          version: Versión
+          created: Creados
+          updated: Actualizados
+          deactivated: Desactivados
+          rejected: Rechazados
+      show:
+        title: Informe de sincronización
+        summary: "Realizada el %{date} por %{user}. Versión del catálogo: %{version}."
+        created: Creados
+        updated: Actualizados
+        deactivated: Desactivados
+        rejected: Rechazados
+        no_rejected: No se rechazó ningún críptico.
+        no_id: Sin identificador
+        back: Volver a sincronización
+        columns:
+          id: Identificador
+          reasons: Motivos
+      create:
+        synchronized: Sincronización terminada. Este es el informe.
+        unchanged: Sin cambios. El catálogo ya está en la última versión.
+        failed:
+          missing_source_url: Falta configurar la URL de la fuente de crípticos.
+          fetch_failed: No se pudo conectar con la fuente. No se modificó nada.
+          invalid_catalog: La fuente devolvió un catálogo inválido. No se modificó nada.
     dashboard:
       show:
         title: Inicio de Administración
         subtitle: Gestión general de Rubípticos.
+        general_settings:
+          title: Configuración general
+          source_url: URL de la fuente del catálogo
+          source_url_help: Dirección base o URL directa del JSON utilizado para sincronizar los crípticos.
+          welcome_text: Texto de bienvenida
+          welcome_text_help: Mensaje opcional que se muestra en la pantalla principal a los jugadores.
+          submit: Guardar configuración
+    settings:
+      update:
+        updated: Configuración general actualizada correctamente.
+        invalid: No se pudo guardar la configuración. Revisá los datos ingresados.
     scorings:
       show:
         title: Puntajes y multiplicadores
         subtitle: Configuración de valores de puntuación del juego.
+        cryptic_types:
+          title: Puntaje base por tipo de críptico (10 a 1000)
+          type_column: Tipo de críptico
+          points_column: Puntos base
+        difficulties:
+          title: Multiplicadores por dificultad
+          difficulty_column: Dificultad
+          multiplier_column: Multiplicador
+        submit: Guardar puntajes y multiplicadores
+      update:
+        updated: Puntajes y multiplicadores actualizados correctamente.
+        invalid: No se pudieron actualizar los valores. Verificá que los puntos estén entre 10 y 1000 y los multiplicadores sean válidos.
     statistics:
       show:
         title: Estadísticas del juego
@@ -396,3 +483,6 @@ es:
       user:
         create: Crear usuario
         update: Guardar cambios
+  time:
+    formats:
+      admin: "%d/%m/%Y %H:%M"

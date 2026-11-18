@@ -1,5 +1,7 @@
 module Admin
   class UsersController < BaseController
+    USER_ATTRIBUTES = %i[ email_address password password_confirmation role ].freeze
+
     before_action :set_user, only: %i[ edit update deactivate activate ]
 
     def index
@@ -53,11 +55,11 @@ module Admin
       end
 
       def create_user_params
-        params.expect(user: [ :email_address, :password, :password_confirmation, :role ])
+        params.expect(user: USER_ATTRIBUTES)
       end
 
       def update_user_params
-        permitted = params.expect(user: [ :email_address, :password, :password_confirmation, :role ])
+        permitted = params.expect(user: USER_ATTRIBUTES)
         if permitted[:password].blank? && permitted[:password_confirmation].blank?
           permitted.except(:password, :password_confirmation)
         else
