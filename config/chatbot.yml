@@ -1,0 +1,25 @@
+start: welcome
+nodes:
+  welcome:
+    message: "¡Hola! Soy el asistente de reglas de Rubípticos. Elegí un tema para aprender más:"
+    options:
+      - label: "¿Qué es un críptico?"
+        next: what_is_cryptic
+      - label: "¿Cómo se calculan los puntos?"
+        next: scoring
+      - label: "¿Cómo funcionan las pistas?"
+        next: hints
+      - label: "¿Cómo funciona la racha?"
+        next: streaks
+  what_is_cryptic:
+    message: "Un críptico es una frase que esconde la respuesta de dos maneras a la vez: una parte es una definición común de la respuesta, y la otra es un juego de palabras que te permite armarla letra por letra."
+    options: []
+  scoring:
+    message: "Ganás más puntos cuanto más rápido resolvés, cuantas menos pistas usás y si no cortás tu racha. El tipo de críptico y su dificultad determinan los puntos base, y si te rendís no sumás puntos."
+    options: []
+  hints:
+    message: "Tenés 4 pistas disponibles, en este orden: el tipo de críptico, su definición, el indicador y material del juego de palabras, y una ayuda extra. Cada pista que usás reduce los puntos que podés ganar."
+    options: []
+  streaks:
+    message: "Tu racha cuenta los días consecutivos en los que resolvés al menos un críptico. Se reinicia si pasa un día completo sin resolver ninguno, pero resolver varios el mismo día no la hace crecer más rápido."
+    options: []

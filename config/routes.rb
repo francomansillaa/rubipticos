@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   end
 
   resource :how_to_play, only: :show, controller: "how_to_play"
+  resource :chatbot, only: %i[ show update ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 
