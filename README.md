@@ -173,12 +173,13 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 * **Validaciones dobles e internacionalización:** todas las restricciones críticas se aplican tanto a nivel de modelo ActiveRecord como en la base de datos (`null: false`, claves foráneas, índices únicos y restricciones `CHECK`). El código fuente se escribe en inglés y todos los textos visibles de la interfaz y mensajes de error se centralizan en `config/locales/es.yml`.
 
 * **Tabla de posiciones (`LeaderboardQuery`):**
-    * Es pública: se ve desde el menú, incluso antes de elegir un nombre. Muestra el top 20 y, si el jugador actual no está, su posición al pie.
-    * Ordena por puntos y desempata por menor tiempo promedio. Los jugadores bloqueados no aparecen.
-    * "Esta semana" cuenta la semana calendario, desde el lunes, en zona horaria de Argentina. "Histórico" cuenta todas las partidas desde el último reinicio de la tabla.
-    * En las pestañas de puntos solo aparecen los jugadores que resolvieron al menos un críptico en el período (y en la dificultad elegida si se usa el filtro).
-    * "Mejores rachas" ordena por racha activa y desempata por mejor racha. Una racha vencida (más de un día sin jugar) cuenta como 0 y el jugador no aparece en esa pestaña.
-    * "Porcentaje sin pistas" es el porcentaje de crípticos resueltos sin haber pedido ninguna pista.
+  * Es pública: se ve desde el menú, incluso antes de elegir un nombre. Muestra el top 20 y, si el jugador actual no está, su posición al pie.
+  * Ordena por puntos y desempata por menor tiempo promedio. Los jugadores bloqueados no aparecen.
+  * "Esta semana" cuenta la semana calendario, desde el lunes, en zona horaria de Argentina. "Histórico" cuenta todas las partidas desde el último reinicio de la tabla.
+  * **Reinicio de la tabla sin pérdida de datos (`leaderboard_reset_at`):** al reiniciar la tabla desde el panel de administración, se guarda la fecha y hora del corte en la configuración del sistema (`Setting#leaderboard_reset_at`). De este modo, el ranking comienza a contabilizar únicamente las partidas posteriores a esa marca sin eliminar ni alterar el historial de partidas previas.
+  * En las pestañas de puntos solo aparecen los jugadores que resolvieron al menos un críptico en el período (y en la dificultad elegida si se usa el filtro).
+  * "Mejores rachas" ordena por racha activa y desempata por mejor racha. Una racha vencida (más de un día sin jugar) cuenta como 0 y el jugador no aparece en esa pestaña.
+  * "Porcentaje sin pistas" es el porcentaje de crípticos resueltos sin haber pedido ninguna pista.
     
 * **Panel de administración con roles:** los controladores bajo `app/controllers/admin/` heredan de `Admin::BaseController` y verifican permisos por rol (`admin` o `score_editor`) en cada acción.
 
@@ -207,6 +208,13 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 
 * **Sincronización con la API de la cátedra:**
     * Los crípticos se identifican por su `source_id`. Al sincronizar, los existentes se actualizan sin perder historial de partidas; los que dejan de venir en la fuente externa se marcan como inactivos (`active: false`) en lugar de eliminarse, y los registros inválidos se rechazan dejando traza en el reporte de `Synchronization`.
+## ❓ Decisiones pendientes de consulta
+
+Estas decisiones de diseño todavía no están definidas y se consultan a la cátedra. Hasta tener esa respuesta, rige el comportamiento actual del código.
+
+* **Crípticos elegibles del día en el sorteo común:** falta definir si los crípticos marcados como elegibles para el juego diario participan también del sorteo común de crípticos (el de las partidas de práctica) o si quedan reservados exclusivamente para la partida diaria.
+
+* **Piso de 10 puntos al duplicar el puntaje del críptico del día:** falta definir cómo se aplica el piso de 10 puntos cuando se duplica el puntaje del críptico del día, es decir si el piso se aplica antes de duplicar, después de duplicar, o si actúa como mínimo sobre el resultado final.
 
 ## 👥 Equipo de Desarrollo
 

@@ -3,6 +3,12 @@ class HomeController < ApplicationController
 
   before_action :redirect_to_open_game
 
+  def index
+    @welcome_text = Setting.current.welcome_text
+    @daily_cryptic = DailyCrypticPicker.call
+    @daily_already_played = @daily_cryptic.present? && current_player.played?(@daily_cryptic)
+  end
+
   private
     def redirect_to_open_game
       open_game = current_player.open_game

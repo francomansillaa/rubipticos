@@ -26,6 +26,46 @@ class GameSolverTest < ActiveSupport::TestCase
     assert_equal 4, game.streak_days
   end
 
+  test "a daily game scores double the textbook example" do
+    cryptic_type_scores(:contenedor).update!(points: 100)
+    difficulty_settings(:medio).update!(multiplier: 2, reference_seconds: 180)
+    game = nil
+
+    travel_to FIXED_NOW do
+      player = Player.create!(token: "game-solver-daily", name: "Jugador Diario",
+                               current_streak: 3, best_streak: 3, last_played_on: Date.current - 1.day)
+      game = build_game(player: player, daily: true)
+      game.request_hint!
+    end
+
+    result = travel_to(FIXED_NOW + 240.seconds) { GameSolver.call(game: game) }
+
+    assert result
+    game.reload
+    assert game.solved?
+    assert_equal 288, game.points
+    assert_equal 4, game.streak_days
+  end
+
+  test "a non daily game does not get the doubled score" do
+    cryptic_type_scores(:contenedor).update!(points: 100)
+    difficulty_settings(:medio).update!(multiplier: 2, reference_seconds: 180)
+    game = nil
+
+    travel_to FIXED_NOW do
+      player = Player.create!(token: "game-solver-not-daily", name: "Jugador No Diario",
+                               current_streak: 3, best_streak: 3, last_played_on: Date.current - 1.day)
+      game = build_game(player: player, daily: false)
+      game.request_hint!
+    end
+
+    result = travel_to(FIXED_NOW + 240.seconds) { GameSolver.call(game: game) }
+
+    assert result
+    game.reload
+    assert_equal 144, game.points
+  end
+
   test "the textbook variant without hints scores exactly 240 points" do
     cryptic_type_scores(:contenedor).update!(points: 100)
     difficulty_settings(:medio).update!(multiplier: 2, reference_seconds: 180)
@@ -126,8 +166,8 @@ class GameSolverTest < ActiveSupport::TestCase
   end
 
   private
-    def build_game(player:, source_id: "game-solver-#{SecureRandom.hex(4)}", answer: "TORNO")
+    def build_game(player:, source_id: "game-solver-#{SecureRandom.hex(4)}", answer: "TORNO", daily: false)
       cryptic = create_cryptic!(source_id: source_id, answer: answer)
-      player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
+      player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current, daily: daily)
     end
 end
