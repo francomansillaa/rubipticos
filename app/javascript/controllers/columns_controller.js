@@ -32,7 +32,7 @@ export default class extends Controller {
     }
 
     this.checkboxTargets.forEach((checkbox) => {
-      const cells = this.element.querySelectorAll(`[data-column="${checkbox.dataset.column}"]`)
+      const cells = this.element.querySelectorAll(`th[data-column="${checkbox.dataset.column}"], td[data-column="${checkbox.dataset.column}"]`)
       cells.forEach((cell) => cell.classList.toggle("d-none", !checkbox.checked))
     })
   }

@@ -218,6 +218,19 @@ module Admin
       assert_select "select[name='per_page'][form='cryptics_filters']"
     end
 
+    test "per_page is shown above the table, next to the filters" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path
+
+      per_page_position = response.body.index("name=\"per_page\"")
+      table_position = response.body.index("<table")
+
+      assert per_page_position
+      assert table_position
+      assert per_page_position < table_position
+    end
+
     test "with all there is no pagination" do
       25.times { |n| create_cryptic!(source_id: "ac-all-#{n}") }
       sign_in_as(@admin)
