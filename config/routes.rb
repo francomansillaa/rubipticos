@@ -27,6 +27,12 @@ Rails.application.routes.draw do
     resource :setting, only: :update
     resources :cryptics, only: %i[ index update ]
     resource :statistics, only: :show, controller: "statistics"
+    resources :users, only: %i[ index new create edit update ] do
+      member do
+        patch :deactivate
+        patch :activate
+      end
+    end
     resources :synchronizations, only: %i[ index create show ]
   end
 end
