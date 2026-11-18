@@ -71,6 +71,31 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
     assert_equal 105, game.points
   end
 
+  test "a correct guess on the fifth attempt still scores the minimum points when the factors would otherwise score less" do
+    game = in_progress_game(answer: "MORA")
+
+    4.times { game.request_hint! }
+    4.times { AttemptSubmitter.call(game: game, guess: "incorrecta") }
+    result = travel_to(Time.current + 2.hours) { AttemptSubmitter.call(game: game, guess: "mora") }
+
+    assert result.correct
+    game.reload
+    assert game.solved?
+    assert_equal 5, game.attempts_count
+    assert_equal ScoreCalculator::MINIMUM_POINTS, game.points
+  end
+
+  test "no further attempts are accepted after the fifth wrong attempt surrenders the game" do
+    game = in_progress_game(answer: "MORA")
+
+    5.times { AttemptSubmitter.call(game: game, guess: "incorrecta") }
+    result = AttemptSubmitter.call(game: game, guess: "mora")
+
+    assert_not result.success?
+    assert_equal :not_in_progress, result.error
+    assert_equal 5, game.reload.attempts_count
+  end
+
   test "a correct guess saves points and streak_days through the full flow" do
     cryptic_type_scores(:contenedor).update!(points: 100)
     difficulty_settings(:medio).update!(multiplier: 2, reference_seconds: 180)
