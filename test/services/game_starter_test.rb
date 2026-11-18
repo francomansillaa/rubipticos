@@ -13,6 +13,18 @@ class GameStarterTest < ActiveSupport::TestCase
     assert_equal :no_cryptics_available, result.error
   end
 
+  test "does not select a daily eligible cryptic that is not today's daily cryptic" do
+    Cryptic.where(difficulty: "facil").update_all(active: false)
+    create_cryptic!(source_id: "game-starter-daily-today", answer: "TORNO", difficulty: "medio", daily_eligible: true)
+    upcoming = create_cryptic!(source_id: "game-starter-daily-upcoming", answer: "MATE", difficulty: "facil", daily_eligible: true)
+    date = [ Date.current, Date.current + 1.day ].find { |candidate| DailyCrypticPicker.call(date: candidate) != upcoming }
+
+    result = travel_to(date) { GameStarter.call(player: players(:bruno), difficulty: "facil") }
+
+    assert_not result.success?
+    assert_equal :no_cryptics_available, result.error
+  end
+
   test "selects that same cryptic when it is not today's daily cryptic" do
     Cryptic.where(difficulty: "facil").update_all(active: false)
     cryptic = create_cryptic!(source_id: "game-starter-not-daily", answer: "MATE", difficulty: "facil", daily_eligible: false)
