@@ -1,0 +1,54 @@
+<h1 class="fw-bold mb-1"><%= t(".title") %></h1>
+<p class="text-muted"><%= t(".summary", date: l(@synchronization.created_at, format: :admin), user: @synchronization.user.email_address, version: @synchronization.version) %></p>
+
+<div class="row g-3 mb-4">
+  <% %w[ created updated deactivated rejected ].each do |kind| %>
+    <div class="col-6 col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="display-6"><%= @synchronization.public_send("#{kind}_count") %></div>
+          <div class="text-muted"><%= t(".#{kind}") %></div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% %w[ created updated deactivated ].each do |kind| %>
+  <% ids = @synchronization.report[kind] %>
+  <% if ids.present? %>
+    <h2 class="h5"><%= t(".#{kind}") %></h2>
+    <p>
+      <% ids.each do |id| %>
+        <span class="badge text-bg-light border me-1"><%= id %></span>
+      <% end %>
+    </p>
+  <% end %>
+<% end %>
+
+<h2 class="h5"><%= t(".rejected") %></h2>
+<% rejected = @synchronization.report["rejected"] %>
+<% if rejected.blank? %>
+  <p class="text-muted"><%= t(".no_rejected") %></p>
+<% else %>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle bg-white">
+      <thead>
+        <tr>
+          <th><%= t(".columns.id") %></th>
+          <th><%= t(".columns.reasons") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rejected.each do |entry| %>
+          <tr>
+            <td><%= entry["id"].presence || t(".no_id") %></td>
+            <td><%= Array(entry["reasons"]).join(". ") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<%= link_to t(".back"), admin_synchronizations_path, class: "btn btn-outline-secondary" %>

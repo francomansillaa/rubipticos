@@ -1,3 +1,18 @@
+<% share_text = ShareTextBuilder.call(game: game, url: root_url) %>
 <p><%= t("games.result.headings.#{game.status}") %></p>
 <p><%= t("games.result.answer_label") %> <%= game.cryptic.answer %></p>
 <p><%= game.cryptic.explanation %></p>
+
+<div class="mt-3 d-flex flex-wrap gap-2"
+     data-controller="clipboard"
+     data-clipboard-text-value="<%= share_text %>"
+     data-clipboard-default-label-value="<%= t("games.share.button") %>"
+     data-clipboard-copied-label-value="<%= t("games.share.copied") %>">
+  <button type="button"
+          class="btn btn-outline-success"
+          data-clipboard-target="button"
+          data-action="click->clipboard#copy">
+    <%= t("games.share.button") %>
+  </button>
+  <%= link_to t("games.share.whatsapp"), "https://wa.me/?text=#{ERB::Util.url_encode(share_text)}", class: "btn btn-success", target: "_blank", rel: "noopener" %>
+</div>

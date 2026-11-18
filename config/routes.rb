@@ -25,5 +25,6 @@ Rails.application.routes.draw do
     resource :scoring, only: :show
     resources :cryptics, only: %i[ index update ]
     resource :statistics, only: :show, controller: "statistics"
+    resources :synchronizations, only: %i[ index create show ]
   end
 end
