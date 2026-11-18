@@ -28,13 +28,12 @@ module Admin
 
       patch admin_scoring_path, params: {
         cryptic_type_scores: { "#{score.id}" => { points: 250 } },
-        difficulty_settings: { "#{difficulty.id}" => { multiplier: 1.5, reference_seconds: 90 } }
+        difficulty_settings: { "#{difficulty.id}" => { multiplier: 1.5 } }
       }
 
       assert_redirected_to admin_scoring_path
       assert_equal 250, score.reload.points
       assert_equal 1.5, difficulty.reload.multiplier
-      assert_equal 90, difficulty.reload.reference_seconds
     end
 
     test "does not save anything when a value is invalid" do
@@ -44,23 +43,29 @@ module Admin
 
       patch admin_scoring_path, params: {
         cryptic_type_scores: { "#{score.id}" => { points: 5 } },
-        difficulty_settings: { "#{difficulty.id}" => { multiplier: 2, reference_seconds: 90 } }
+        difficulty_settings: { "#{difficulty.id}" => { multiplier: 2 } }
       }
 
       assert_response :unprocessable_entity
       assert_equal 100, score.reload.points
-      assert_equal 60, difficulty.reload.reference_seconds
+      assert_equal 1, difficulty.reload.multiplier
     end
 
     test "ignores attributes that are not editable" do
       sign_in_as(users(:one))
       score = cryptic_type_scores(:anagrama)
+      difficulty = difficulty_settings(:facil)
 
-      patch admin_scoring_path, params: { cryptic_type_scores: { "#{score.id}" => { points: 250, cryptic_type: "oculta" } } }
+      patch admin_scoring_path, params: {
+        cryptic_type_scores: { "#{score.id}" => { points: 250, cryptic_type: "oculta" } },
+        difficulty_settings: { "#{difficulty.id}" => { multiplier: 2, reference_seconds: 999 } }
+      }
 
       assert_redirected_to admin_scoring_path
       assert_equal "anagrama", score.reload.cryptic_type
       assert_equal 250, score.points
+      assert_equal 2, difficulty.reload.multiplier
+      assert_equal 60, difficulty.reference_seconds
     end
 
     test "responds with bad request when the params are malformed" do
@@ -92,7 +97,7 @@ module Admin
           "#{oculta.id}" => { points: 1000 }
         },
         difficulty_settings: {
-          "#{facil.id}" => { multiplier: 5, reference_seconds: 60 }
+          "#{facil.id}" => { multiplier: 5 }
         }
       }
 
@@ -131,7 +136,7 @@ module Admin
       difficulty = difficulty_settings(:facil)
 
       patch admin_scoring_path, params: {
-        difficulty_settings: { "#{difficulty.id}" => { multiplier: 0, reference_seconds: 60 } }
+        difficulty_settings: { "#{difficulty.id}" => { multiplier: 0 } }
       }
 
       assert_response :unprocessable_entity
@@ -143,7 +148,7 @@ module Admin
       difficulty = difficulty_settings(:facil)
 
       patch admin_scoring_path, params: {
-        difficulty_settings: { "#{difficulty.id}" => { multiplier: 5.01, reference_seconds: 60 } }
+        difficulty_settings: { "#{difficulty.id}" => { multiplier: 5.01 } }
       }
 
       assert_response :unprocessable_entity

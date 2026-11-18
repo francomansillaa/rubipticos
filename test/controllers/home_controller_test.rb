@@ -80,6 +80,14 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "the home page includes the chatbot panel" do
+    post player_path, params: { player: { name: "Jugadora Chatbot" } }
+
+    get root_url
+
+    assert_select "[data-controller='chatbot']"
+  end
+
   test "another player's open game does not redirect a different player" do
     post player_path, params: { player: { name: "Jugadora Casa Cuatro" } }
     post games_path, params: { difficulty: "facil" }

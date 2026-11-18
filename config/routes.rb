@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   end
 
   resource :how_to_play, only: :show, controller: "how_to_play"
+  resource :chatbot, only: %i[ show update ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 
@@ -25,5 +26,6 @@ Rails.application.routes.draw do
     resource :scoring, only: %i[ show update ]
     resource :setting, only: :update
     resource :statistics, only: :show, controller: "statistics"
+    resources :synchronizations, only: %i[ index create show ]
   end
 end

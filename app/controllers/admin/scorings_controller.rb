@@ -30,7 +30,7 @@ module Admin
       end
 
       def difficulties_params
-        nested_params(:difficulty_settings, :multiplier, :reference_seconds)
+        nested_params(:difficulty_settings, :multiplier)
       end
 
       def nested_params(key, *attributes)

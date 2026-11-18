@@ -1,0 +1,10 @@
+<%= turbo_frame_tag "chatbot" do %>
+  <%= simple_format @node.message %>
+
+  <div class="d-flex flex-column gap-2">
+    <% @options.each do |option| %>
+      <%= button_to option.label, chatbot_path(node: option.target), method: :patch,
+                    class: "btn btn-outline-primary text-start w-100" %>
+    <% end %>
+  </div>
+<% end %>
