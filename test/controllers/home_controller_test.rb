@@ -98,4 +98,24 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get root_url
     assert_response :success
   end
+
+  test "shows welcome text when configured" do
+    Setting.current.update!(welcome_text: "¡Bienvenidos al desafío diario de palabras!")
+    post player_path, params: { player: { name: "Jugadora Bienvenida" } }
+
+    get root_url
+
+    assert_response :success
+    assert_select "p.lead", text: "¡Bienvenidos al desafío diario de palabras!"
+  end
+
+  test "does not render welcome text block when blank" do
+    Setting.current.update!(welcome_text: "")
+    post player_path, params: { player: { name: "Ana" } }
+
+    get root_url
+
+    assert_response :success
+    assert_select "p.lead", count: 0
+  end
 end
