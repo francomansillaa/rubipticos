@@ -20,6 +20,12 @@ es:
         hint: Pista
         explanation: Explicación
         author: Autor
+      user:
+        email_address: Correo electrónico
+        role: Rol
+        password: Contraseña
+        password_confirmation: Confirmación de contraseña
+        active: Activo
       setting:
         source_url: URL de la fuente del catálogo
         welcome_text: Texto de bienvenida
@@ -49,6 +55,14 @@ es:
           attributes:
             base:
               open_game_already_exists: ya tenés una partida sin terminar
+        user:
+          attributes:
+            base:
+              last_active_admin: no se puede desactivar ni quitar el rol al último administrador activo
+  users:
+    roles:
+      admin: Administrador
+      score_editor: Editor de puntajes
   cryptics:
     difficulties:
       facil: Fácil
@@ -207,6 +221,7 @@ es:
       scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
       statistics: Estadísticas
+      users: Usuarios
       synchronizations: Sincronización
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
@@ -300,6 +315,39 @@ es:
           columns:
             type: Tipo
             avg_seconds: Tiempo promedio
+    users:
+      form:
+        password_hint: Dejá estos campos en blanco si no querés cambiar la contraseña.
+        cancel: Cancelar
+      index:
+        title: Usuarios del panel
+        subtitle: Administración de cuentas, roles y estado de acceso.
+        new_user: Nuevo usuario
+        columns:
+          email_address: Correo electrónico
+          role: Rol
+          status: Estado
+          actions: Acciones
+        statuses:
+          active: Activo
+          inactive: Inactivo
+        actions:
+          edit: Editar
+          deactivate: Desactivar
+          activate: Activar
+        confirm_deactivate: "¿Seguro que querés desactivar a %{email}?"
+      new:
+        title: Nuevo usuario
+      edit:
+        title: Editar usuario
+      create:
+        notice: Usuario creado correctamente.
+      update:
+        notice: Usuario actualizado correctamente.
+      deactivate:
+        notice: Usuario desactivado correctamente.
+      activate:
+        notice: Usuario reactivado correctamente.
   streaks:
     show:
       title: Mi racha
@@ -429,6 +477,12 @@ es:
     create:
       invalid_credentials: Correo electrónico o contraseña incorrectos.
       rate_limited: Demasiados intentos. Probá de nuevo en unos minutos.
+      inactive_account: Tu cuenta está desactivada.
+  helpers:
+    submit:
+      user:
+        create: Crear usuario
+        update: Guardar cambios
   time:
     formats:
       admin: "%d/%m/%Y %H:%M"
