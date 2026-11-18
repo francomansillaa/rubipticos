@@ -4,8 +4,22 @@ class ChatbotScript
 
   PATH = Rails.root.join("config/chatbot.yml")
 
-  def self.default
-    new(YAML.safe_load_file(PATH))
+  class << self
+    def default
+      mtime = File.mtime(PATH)
+
+      if @default.nil? || @default_mtime != mtime
+        @default = new(YAML.safe_load_file(PATH))
+        @default_mtime = mtime
+      end
+
+      @default
+    end
+
+    def reset_default!
+      @default = nil
+      @default_mtime = nil
+    end
   end
 
   def initialize(data)

@@ -1,7 +1,11 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["button", "panel"]
+  static targets = ["button", "panel", "messages", "option"]
+
+  connect() {
+    this.scrollToBottom()
+  }
 
   toggle() {
     if (this.panelTarget.classList.contains("d-none")) {
@@ -14,10 +18,23 @@ export default class extends Controller {
   open() {
     this.panelTarget.classList.remove("d-none")
     this.buttonTarget.setAttribute("aria-expanded", "true")
+    this.scrollToBottom()
+    this.focusFirstOption()
   }
 
   close() {
     this.panelTarget.classList.add("d-none")
     this.buttonTarget.setAttribute("aria-expanded", "false")
+    this.buttonTarget.focus()
+  }
+
+  scrollToBottom() {
+    this.messagesTarget.scrollTop = this.messagesTarget.scrollHeight
+  }
+
+  focusFirstOption() {
+    const [ firstOption ] = this.optionTargets
+
+    ;(firstOption || this.panelTarget).focus()
   }
 }

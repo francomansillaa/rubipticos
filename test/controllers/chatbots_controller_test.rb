@@ -56,7 +56,7 @@ class ChatbotsControllerTest < ActionDispatch::IntegrationTest
 
     patch chatbot_path, params: { node: target }
 
-    assert_equal target, session[ChatbotConversation::SESSION_KEY]
+    assert_equal [ script.start_id, target ], session[ChatbotConversation::SESSION_KEY]
     assert_predicate token_cookie, :present?
     assert_equal token_cookie, cookies[PlayerIdentification::TOKEN_COOKIE_NAME]
   end

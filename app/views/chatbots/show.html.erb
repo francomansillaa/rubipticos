@@ -1,10 +1,23 @@
 <%= turbo_frame_tag "chatbot" do %>
-  <%= simple_format @node.message %>
+  <div class="d-flex flex-column gap-2 mb-2" role="log" aria-live="polite">
+    <% @timeline.each do |entry| %>
+      <% if entry.role == :bot %>
+        <div class="chatbot-bubble chatbot-bubble-bot align-self-start">
+          <%= simple_format entry.node.message %>
+        </div>
+      <% else %>
+        <div class="chatbot-bubble chatbot-bubble-player align-self-end">
+          <%= entry.label %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
 
   <div class="d-flex flex-column gap-2">
     <% @options.each do |option| %>
       <%= button_to option.label, chatbot_path(node: option.target), method: :patch,
-                    class: "btn btn-outline-primary text-start w-100" %>
+                    class: "btn btn-outline-primary text-start w-100",
+                    data: { chatbot_target: "option" } %>
     <% end %>
   </div>
 <% end %>

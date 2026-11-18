@@ -1,20 +1,20 @@
 <div id="chatbot-widget" data-controller="chatbot" data-turbo-permanent data-action="keydown.esc@document->chatbot#close">
   <button type="button" data-chatbot-target="button" data-action="chatbot#toggle"
-          class="btn btn-primary rounded-circle position-fixed bottom-0 end-0 m-3"
-          style="width: 3.5rem; height: 3.5rem;"
+          class="btn btn-primary rounded-circle position-fixed bottom-0 end-0 m-3 chatbot-button"
           aria-label="<%= t("chatbot.open") %>" aria-expanded="false" aria-controls="chatbot-panel">
     ?
   </button>
 
   <div id="chatbot-panel" data-chatbot-target="panel"
-       class="card d-none position-fixed end-0 m-3"
-       style="width: min(360px, calc(100vw - 2rem)); max-height: 70vh; bottom: 5.5rem;">
+       class="card d-none position-fixed end-0 m-3 chatbot-panel"
+       role="dialog" aria-label="<%= t("chatbot.title") %>" tabindex="-1">
     <div class="card-header d-flex justify-content-between align-items-center">
       <span><%= t("chatbot.title") %></span>
       <button type="button" class="btn-close" data-action="chatbot#close" aria-label="<%= t("chatbot.close") %>"></button>
     </div>
-    <div class="card-body overflow-auto">
-      <%= turbo_frame_tag "chatbot", src: chatbot_path, loading: :lazy %>
+    <div class="card-body overflow-auto" data-chatbot-target="messages">
+      <%= turbo_frame_tag "chatbot", src: chatbot_path, loading: :lazy,
+                          data: { action: "turbo:frame-load->chatbot#scrollToBottom turbo:frame-load->chatbot#focusFirstOption" } %>
     </div>
   </div>
 </div>

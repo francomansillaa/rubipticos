@@ -3,7 +3,7 @@ class ChatbotsController < ApplicationController
 
   def show
     conversation = ChatbotConversation.new(session: session)
-    @node = conversation.current_node
+    @timeline = conversation.timeline
     @options = conversation.options
   end
 
