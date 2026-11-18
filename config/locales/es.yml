@@ -20,6 +20,9 @@ es:
         hint: Pista
         explanation: Explicación
         author: Autor
+      setting:
+        source_url: URL de la fuente del catálogo
+        welcome_text: Texto de bienvenida
     errors:
       messages:
         not_an_array: tiene que ser una lista
@@ -200,6 +203,8 @@ es:
   admin:
     title: Panel de Administración
     navigation:
+      dashboard: Inicio
+      scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
       statistics: Estadísticas
       synchronizations: Sincronización
@@ -246,10 +251,33 @@ es:
       show:
         title: Inicio de Administración
         subtitle: Gestión general de Rubípticos.
+        general_settings:
+          title: Configuración general
+          source_url: URL de la fuente del catálogo
+          source_url_help: Dirección base o URL directa del JSON utilizado para sincronizar los crípticos.
+          welcome_text: Texto de bienvenida
+          welcome_text_help: Mensaje opcional que se muestra en la pantalla principal a los jugadores.
+          submit: Guardar configuración
+    settings:
+      update:
+        updated: Configuración general actualizada correctamente.
+        invalid: No se pudo guardar la configuración. Revisá los datos ingresados.
     scorings:
       show:
         title: Puntajes y multiplicadores
         subtitle: Configuración de valores de puntuación del juego.
+        cryptic_types:
+          title: Puntaje base por tipo de críptico (10 a 1000)
+          type_column: Tipo de críptico
+          points_column: Puntos base
+        difficulties:
+          title: Multiplicadores por dificultad
+          difficulty_column: Dificultad
+          multiplier_column: Multiplicador
+        submit: Guardar puntajes y multiplicadores
+      update:
+        updated: Puntajes y multiplicadores actualizados correctamente.
+        invalid: No se pudieron actualizar los valores. Verificá que los puntos estén entre 10 y 1000 y los multiplicadores sean válidos.
     statistics:
       show:
         title: Estadísticas del juego
