@@ -87,4 +87,34 @@ class PaginationTest < ActiveSupport::TestCase
 
     assert_equal 10, pagination.apply(Cryptic.order(:source_id)).to_a.size
   end
+
+  test "page_window shows every page when there are few pages" do
+    assert_equal [ 1, 2, 3, 4 ], Pagination.new(total: 34, page: 1, per_page: "10").page_window
+    assert_equal [ 1, 2, 3, 4 ], Pagination.new(total: 34, page: 4, per_page: "10").page_window
+  end
+
+  test "page_window shows a single page when there is only one" do
+    assert_equal [ 1 ], Pagination.new(total: 0, page: 1, per_page: "10").page_window
+    assert_equal [ 1 ], Pagination.new(total: 34, page: 1, per_page: "all").page_window
+    assert_equal [ 1 ], Pagination.new(total: 10, page: 1, per_page: "10").page_window
+  end
+
+  test "page_window adds a gap between the window and the last page" do
+    assert_equal [ 1, 2, 3, :gap, 20 ], Pagination.new(total: 200, page: 1, per_page: "10").page_window
+    assert_equal [ 1, 2, 3, 4, 5, :gap, 20 ], Pagination.new(total: 200, page: 3, per_page: "10").page_window
+  end
+
+  test "page_window adds a gap on both sides when the current page is in the middle" do
+    assert_equal [ 1, :gap, 8, 9, 10, 11, 12, :gap, 20 ], Pagination.new(total: 200, page: 10, per_page: "10").page_window
+  end
+
+  test "page_window merges the gap into a contiguous page when they are adjacent" do
+    assert_equal [ 1, 2, 3, 4, 5, 6, 7, :gap, 20 ], Pagination.new(total: 200, page: 5, per_page: "10").page_window
+    assert_equal [ 1, :gap, 14, 15, 16, 17, 18, 19, 20 ], Pagination.new(total: 200, page: 16, per_page: "10").page_window
+  end
+
+  test "page_window adds a gap near the last page" do
+    assert_equal [ 1, :gap, 16, 17, 18, 19, 20 ], Pagination.new(total: 200, page: 18, per_page: "10").page_window
+    assert_equal [ 1, :gap, 18, 19, 20 ], Pagination.new(total: 200, page: 20, per_page: "10").page_window
+  end
 end

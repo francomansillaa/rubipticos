@@ -279,7 +279,6 @@ es:
           aria_label: Paginado
           previous: Anterior
           next: Siguiente
-          page_indicator: "Página %{page} de %{total}"
           showing: "Mostrando %{first} a %{last} de %{total}"
         activate: Activar
         deactivate: Desactivar

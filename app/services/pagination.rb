@@ -45,6 +45,25 @@ class Pagination
     limit.nil? ? scope : scope.limit(limit)
   end
 
+  WINDOW_RADIUS = 2
+
+  def page_window
+    visible = ([ 1, total_pages ] + (page - WINDOW_RADIUS..page + WINDOW_RADIUS).to_a)
+      .select { |number| number.between?(1, total_pages) }
+      .uniq
+      .sort
+
+    visible.each_with_object([]) do |number, items|
+      previous = items.last
+      if previous
+        gap = number - previous
+        items << previous + 1 if gap == 2
+        items << :gap if gap > 2
+      end
+      items << number
+    end
+  end
+
   private
     def unlimited?
       per_page == "all"

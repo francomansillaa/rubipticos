@@ -196,6 +196,28 @@ module Admin
       assert_select "a.page-link[href*='difficulty=avanzado'][href*='per_page=10']", minimum: 1
     end
 
+    test "renders numbered page links with the current page marked" do
+      25.times { |n| create_cryptic!(source_id: "ac-numbered-#{n}") }
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(per_page: "10", page: "2")
+
+      assert_select "li.page-item.active[aria-current=page]", text: "2"
+      [ 1, 3, 4 ].each do |page|
+        assert_select "a.page-link", text: page.to_s
+      end
+      assert_select "a.page-link", text: "5", count: 0
+    end
+
+    test "per_page lives outside the filters form but submits it through the form attribute" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path
+
+      assert_select "form#cryptics_filters select[name=per_page]", false
+      assert_select "select[name='per_page'][form='cryptics_filters']"
+    end
+
     test "with all there is no pagination" do
       25.times { |n| create_cryptic!(source_id: "ac-all-#{n}") }
       sign_in_as(@admin)
@@ -221,6 +243,16 @@ module Admin
       get admin_cryptics_path
 
       assert_select "form[data-controller='auto-submit'] input[name=page]", false
+    end
+
+    test "the column switches are not submitted with the filters form" do
+      sign_in_as(users(:one))
+
+      get admin_cryptics_path
+
+      assert_response :success
+      assert_select "[data-columns-target='checkbox']", minimum: 1
+      assert_select "[data-columns-target='checkbox'][name]", count: 0
     end
   end
 end

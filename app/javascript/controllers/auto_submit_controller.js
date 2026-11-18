@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   submit() {
-    this.element.requestSubmit()
+    const form = this.element.form ?? this.element
+    form.requestSubmit()
   }
 }
