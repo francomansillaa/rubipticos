@@ -23,6 +23,8 @@ export default class extends Controller {
   }
 
   close() {
+    if (this.panelTarget.classList.contains("d-none")) return
+
     this.panelTarget.classList.add("d-none")
     this.buttonTarget.setAttribute("aria-expanded", "false")
     this.buttonTarget.focus()
@@ -33,8 +35,9 @@ export default class extends Controller {
   }
 
   focusFirstOption() {
-    const [ firstOption ] = this.optionTargets
+    if (this.panelTarget.classList.contains("d-none")) return
 
-    ;(firstOption || this.panelTarget).focus()
+    const target = this.hasOptionTarget ? this.optionTarget : this.panelTarget
+    target.focus()
   }
 }
