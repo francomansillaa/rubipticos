@@ -28,7 +28,7 @@ nodes:
         next: cryptic_types
 
   statement_parts:
-    message: "Todo enunciado críptico tiene tres componentes clave (salvo la doble definición, que usa dos definiciones):\n1) Definición: suele ir al principio o al final y significa lo mismo que la respuesta.\n2) Indicador: palabra o frase que avisa qué truco aplicar (mezclar, invertir, quitar letras, etc.).\n3) Material: las letras o palabras sobre las que se aplica ese truco.\nAl final, entre paréntesis, aparece la longitud de la respuesta, por ejemplo (4).\n\nEjemplo: «Mamífero doméstico al revés en OTAG (4)».\n• Definición: «Mamífero doméstico»\n• Indicador: «al revés» (inversión)\n• Material: «OTAG» → GATO."
+    message: "Todo enunciado críptico tiene tres componentes clave (salvo la doble definición, que usa dos definiciones):\n1) Definición: suele ir al principio o al final y significa lo mismo que la respuesta.\n2) Indicador: palabra o frase que avisa qué truco aplicar (mezclar, invertir, quitar letras, etc.).\n3) Material: las letras o palabras sobre las que se aplica ese truco.\nAl final, entre paréntesis, aparece la longitud de la respuesta, por ejemplo (4).\n\nEjemplo: «Deporte a caballo con OLOP al revés (4)».\n• Definición: «Deporte a caballo»\n• Indicador: «al revés» (inversión)\n• Material: «OLOP» → POLO."
     options:
       - label: "¿Qué es un críptico?"
         next: what_is_cryptic
@@ -66,7 +66,7 @@ nodes:
         next: type_combinada
 
   type_anagrama:
-    message: "Anagrama: reordena todas las letras del material cuando aparece un indicador de mezcla (loco, revuelto, agitado, desordenado).\n\nEjemplo: «Fruta cítrica con RIMA agitada (4)»\n• Definición: Fruta cítrica\n• Indicador: agitada\n• Material: RIMA → LIMA."
+    message: "Anagrama: reordena todas las letras del material cuando aparece un indicador de mezcla (loco, revuelto, agitado, desordenado).\n\nEjemplo: «Fruta cítrica con MALI agitado (4)»\n• Definición: Fruta cítrica\n• Indicador: agitado\n• Material: MALI → LIMA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
@@ -96,19 +96,19 @@ nodes:
         next: cryptic_types
 
   type_supresion:
-    message: "Supresión: elimina la primera, la última o una letra interna de una palabra base según el indicador (sin cabeza, sin cola, pierde el centro).\n\nEjemplo: «Embarcación al quitarle la cola a REMOS (4)»\n• Definición: Embarcación\n• Indicador: al quitarle la cola\n• Material: REMOS sin la S → REMO."
+    message: "Supresión: elimina la primera, la última o una letra interna de una palabra base según el indicador (sin cabeza, sin cola, pierde el centro).\n\nEjemplo: «Instrumento para bogar al quitarle la cola a REMOS (4)»\n• Definición: Instrumento para bogar\n• Indicador: al quitarle la cola\n• Material: REMOS sin la S → REMO."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_homofono:
-    message: "Homófono: la respuesta suena igual al pronunciarse en voz alta que otra palabra indicada en el enunciado (suena como, dicen, al oído).\n\nEjemplo: «Ciervo joven que suena como animal de granja (6)»\n• Definición: Ciervo joven\n• Indicador: que suena como\n• Material: BACA → VACA."
+    message: "Homófono: la respuesta suena igual al pronunciarse en voz alta que otra palabra indicada en el enunciado (suena como, dicen, al oído).\n\nEjemplo: «Saludo que suena como una onda del mar (4)»\n• Definición: Saludo\n• Indicador: que suena como\n• Material: OLA → HOLA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_doble_definicion:
-    message: "Doble definición: no tiene indicador ni juego de letras. Presenta dos significados distintos de la misma palabra.\n\nEjemplo: «Asiento de madera o entidad financiera (5)»\n• Definición 1: Asiento de madera\n• Definición 2: Entidad financiera\n• Respuesta: BANCO."
+    message: "Doble definición: no tiene indicador ni juego de letras. Presenta dos significados distintos de la misma palabra.\n\nEjemplo: «Árbol tropical o parte interior de la mano (5)»\n• Definición 1: Árbol tropical\n• Definición 2: Parte interior de la mano\n• Respuesta: PALMA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
@@ -126,7 +126,7 @@ nodes:
         next: cryptic_types
 
   type_sustitucion:
-    message: "Sustitución: cambia una letra o grupo de letras por otro dentro de una palabra conocida.\n\nEjemplo: «Vivienda tras cambiar la M de MASA por C (4)»\n• Definición: Vivienda\n• Indicador: tras cambiar la M ... por C\n• Material: MASA → CASA."
+    message: "Sustitución: cambia una letra o grupo de letras por otro dentro de una palabra conocida.\n\nEjemplo: «Vestimenta tras cambiar la S de SOPA por R (4)»\n• Definición: Vestimenta\n• Indicador: tras cambiar la S ... por R\n• Material: SOPA → ROPA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
@@ -138,7 +138,7 @@ nodes:
         next: cryptic_types
 
   type_combinada:
-    message: "Combinada: encadena dos o más mecanismos distintos en un mismo enunciado (por ejemplo, inicial + inversión).\n\nEjemplo: «Ave con inicial de pato más OTA al revés (4)»\n• Definición: Ave\n• Mecanismo 1: inicial de Pato → P\n• Mecanismo 2: OTA al revés → ATO\n• Respuesta: PATO."
+    message: "Combinada: encadena dos o más mecanismos distintos en un mismo enunciado (por ejemplo, inicial + inversión).\n\nEjemplo: «Ciudad italiana con inicial de rey y AMO al revés (4)»\n• Definición: Ciudad italiana\n• Mecanismo 1: inicial de Rey → R\n• Mecanismo 2: AMO al revés → OMA\n• Respuesta: ROMA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
