@@ -7,16 +7,21 @@
   </head>
 
   <body class="bg-light d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-dark bg-secondary">
+    <nav class="navbar navbar-expand navbar-dark bg-secondary">
       <div class="container-fluid">
         <span class="navbar-brand mb-0 h1"><%= t("admin.title") %></span>
-        <div class="d-flex gap-2">
+        <div class="navbar-nav me-auto">
           <% if Current.user&.admin? %>
-            <%= link_to t("admin.navigation.statistics"), admin_statistics_path, class: "btn btn-outline-light btn-sm" %>
-            <%= link_to t("admin.navigation.synchronizations"), admin_synchronizations_path, class: "btn btn-outline-light btn-sm" %>
+            <%= link_to t("admin.navigation.dashboard"), admin_root_path, class: "nav-link" %>
           <% end %>
-          <%= link_to t("admin.navigation.back_to_site"), root_path, class: "btn btn-outline-light btn-sm" %>
+          <%= link_to t("admin.navigation.scorings"), admin_scoring_path, class: "nav-link" %>
+          <% if Current.user&.admin? %>
+            <%= link_to t("admin.navigation.statistics"), admin_statistics_path, class: "nav-link" %>
+            <%= link_to t("admin.navigation.users"), admin_users_path, class: "nav-link" %>
+            <%= link_to t("admin.navigation.synchronizations"), admin_synchronizations_path, class: "nav-link" %>
+          <% end %>
         </div>
+        <%= link_to t("admin.navigation.back_to_site"), root_path, class: "btn btn-outline-light btn-sm" %>
       </div>
     </nav>
 

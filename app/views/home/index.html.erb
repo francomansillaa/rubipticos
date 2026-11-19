@@ -2,6 +2,10 @@
 
 <p><%= t(".greeting", name: current_player.name) %></p>
 
+<% if @welcome_text.present? %>
+  <p class="lead"><%= @welcome_text %></p>
+<% end %>
+
 <% if @daily_cryptic %>
   <div class="card mb-3">
     <div class="card-body">
