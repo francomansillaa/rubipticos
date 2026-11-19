@@ -71,4 +71,18 @@ class ChatbotScriptTest < ActiveSupport::TestCase
 
     assert_equal script.nodes.keys.sort, visited.sort
   end
+
+  test "the real script covers all rule topics and every cryptic type" do
+    script = ChatbotScript.default
+
+    %w[ what_is_cryptic statement_parts cryptic_types scoring hints streaks ].each do |topic_id|
+      assert script.node(topic_id), "Expected topic node #{topic_id} to exist"
+    end
+
+    Cryptic::CRYPTIC_TYPES.each do |cryptic_type|
+      node = script.node("type_#{cryptic_type}")
+      assert node, "Expected node type_#{cryptic_type} to exist"
+      assert_includes node.message, "Ejemplo:"
+    end
+  end
 end
