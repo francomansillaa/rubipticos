@@ -25,6 +25,7 @@ Rails.application.routes.draw do
     root "dashboard#show"
     resource :scoring, only: %i[ show update ]
     resource :setting, only: :update
+    resources :cryptics, only: %i[ index update ]
     resource :statistics, only: :show, controller: "statistics"
     resources :users, only: %i[ index new create edit update ] do
       member do

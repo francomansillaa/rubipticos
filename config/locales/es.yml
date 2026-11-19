@@ -220,6 +220,7 @@ es:
       dashboard: Inicio
       scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
+      cryptics: Crípticos
       statistics: Estadísticas
       users: Usuarios
       synchronizations: Sincronización
@@ -277,6 +278,51 @@ es:
       update:
         updated: Configuración general actualizada correctamente.
         invalid: No se pudo guardar la configuración. Revisá los datos ingresados.
+    cryptics:
+      no_data: "-"
+      index:
+        title: Crípticos
+        subtitle: Catálogo de crípticos con sus estadísticas de juego.
+        empty: No hay crípticos que coincidan con los filtros.
+        filters:
+          difficulty: Dificultad
+          type: Tipo
+          status: Estado
+          origin: Origen
+          all: Todos
+          submit: Filtrar
+          clear: Limpiar
+          per_page: Por página
+        status:
+          active: Activo
+          inactive: Inactivo
+        daily_yes: "Sí"
+        daily_no: "No"
+        columns:
+          source_id: Identificador
+          statement: Enunciado
+          type: Tipo
+          difficulty: Dificultad
+          origin: Origen
+          status: Estado
+          daily: Del día
+          played: Veces jugado
+          solved: Resuelto
+          average_time: Tiempo promedio
+          actions: Acciones
+        columns_label: Columnas
+        pagination:
+          aria_label: Paginado
+          previous: Anterior
+          next: Siguiente
+          showing: "Mostrando %{first} a %{last} de %{total}"
+        activate: Activar
+        deactivate: Desactivar
+        mark_daily: Marcar para el día
+        unmark_daily: Quitar del día
+      update:
+        updated: "El críptico %{source_id} se actualizó."
+        failure: "No se pudo actualizar el críptico %{source_id}."
     scorings:
       show:
         title: Puntajes y multiplicadores
