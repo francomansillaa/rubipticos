@@ -47,12 +47,6 @@ class GameStarter
     end
 
     def available_cryptic_ids
-      scope = Cryptic.active.where(difficulty: difficulty).unplayed_by(player)
-      scope = scope.where.not(id: daily_cryptic.id) if daily_cryptic
-      scope.pluck(:id)
-    end
-
-    def daily_cryptic
-      @daily_cryptic ||= DailyCrypticPicker.call
+      Cryptic.active.not_daily_eligible.where(difficulty: difficulty).unplayed_by(player).pluck(:id)
     end
 end

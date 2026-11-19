@@ -14,6 +14,7 @@ class Cryptic < ApplicationRecord
   has_many :games, dependent: :restrict_with_exception
 
   scope :active, -> { where(active: true) }
+  scope :not_daily_eligible, -> { where(daily_eligible: false) }
 
   validates :source_id, presence: true, uniqueness: true
   validates :statement, presence: true
