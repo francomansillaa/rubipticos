@@ -307,6 +307,7 @@ es:
     blocked_names:
       create:
         notice: "Se bloqueó el nombre «%{name}»."
+        already_blocked: "El nombre «%{name}» ya estaba bloqueado."
       destroy:
         notice: "Se quitó el bloqueo de «%{name}»."
     dashboard:

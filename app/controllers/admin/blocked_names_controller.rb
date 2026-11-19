@@ -1,24 +1,16 @@
 module Admin
   class BlockedNamesController < BaseController
+    include LoadsAdminPlayersIndex
+
     def create
-      name = blocked_name_params[:name].to_s.strip
-      existing = name.present? ? BlockedName.find_by(name_key: BlockedName.name_key_for(name)) : nil
+      result = BlockedName.block!(blocked_name_params[:name])
 
-      if existing
-        hide_matching_players(existing.name_key)
-        redirect_to admin_players_path, notice: t(".notice", name: existing.name)
-        return
-      end
-
-      @blocked_name = BlockedName.new(name: name)
-
-      if @blocked_name.save
-        hide_matching_players(@blocked_name.name_key)
-        redirect_to admin_players_path, notice: t(".notice", name: @blocked_name.name)
+      if result.already_blocked?
+        redirect_to admin_players_path, alert: t(".already_blocked", name: result.record.name)
+      elsif result.blocked?
+        redirect_to admin_players_path, notice: t(".notice", name: result.record.name)
       else
-        @last_reset_at = Setting.first&.leaderboard_reset_at
-        @players = Player.order(:name)
-        @blocked_names = BlockedName.order(:name)
+        load_players_index_data(blocked_name: result.record)
         render "admin/players/index", status: :unprocessable_entity
       end
     end
@@ -32,10 +24,6 @@ module Admin
     private
       def blocked_name_params
         params.expect(blocked_name: [ :name ])
-      end
-
-      def hide_matching_players(name_key)
-        Player.where(name_key: name_key).update_all(blocked: true)
       end
   end
 end

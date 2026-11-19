@@ -4,7 +4,7 @@
     <p class="text-muted mb-0"><%= t(".subtitle") %></p>
     <% if @last_reset_at.present? %>
       <p class="text-muted small mt-1 mb-0">
-        <%= t(".last_reset", date: l(@last_reset_at, format: :short)) %>
+        <%= t(".last_reset", date: l(@last_reset_at, format: :admin)) %>
       </p>
     <% end %>
   </div>
@@ -40,7 +40,7 @@
           <% @players.each do |player| %>
             <tr>
               <td class="fw-semibold"><%= player.name %></td>
-              <td class="text-end"><%= player.respond_to?(:ranking_points) ? player.ranking_points : 0 %></td>
+              <td class="text-end"><%= player.ranking_points %></td>
               <td class="text-end"><%= player.active_streak %></td>
               <td class="text-end"><%= player.best_streak %></td>
               <td>

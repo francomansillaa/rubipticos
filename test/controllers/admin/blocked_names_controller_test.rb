@@ -40,11 +40,27 @@ module Admin
       end
 
       assert_redirected_to admin_players_path
+      assert_equal I18n.t("admin.blocked_names.create.notice", name: @player.name), flash[:notice]
       assert @player.reload.blocked?
       assert BlockedName.taken?(@player.name)
     end
 
-    test "admin gets unprocessable entity when blocking a blank name" do
+    test "admin gets an alert when blocking an already blocked name" do
+      existing = BlockedName.create!(name: @player.name)
+      sign_in_as(@admin)
+
+      assert_no_difference "BlockedName.count" do
+        post admin_blocked_names_path, params: { blocked_name: { name: @player.name.downcase } }
+      end
+
+      assert_redirected_to admin_players_path
+      assert_equal I18n.t("admin.blocked_names.create.already_blocked", name: existing.name), flash[:alert]
+      assert @player.reload.blocked?
+    end
+
+    test "admin gets unprocessable entity when blocking a blank name and preserves player points and order" do
+      games(:ana_facil).update!(points: 100, finished_at: Time.current)
+      games(:bruno_medio).update!(points: 450, finished_at: Time.current)
       sign_in_as(@admin)
 
       assert_no_difference "BlockedName.count" do
@@ -52,6 +68,16 @@ module Admin
       end
 
       assert_response :unprocessable_entity
+      assert_includes response.body, "450"
+      assert_includes response.body, "100"
+      assert_operator response.body.index(players(:bruno).name), :<, response.body.index(players(:ana).name)
+    end
+
+    test "responds with bad request when params are malformed" do
+      sign_in_as(@admin)
+
+      post admin_blocked_names_path, params: { blocked_name: [ "x" ] }
+      assert_response :bad_request
     end
 
     test "admin can unblock a name" do
