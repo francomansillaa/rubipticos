@@ -6,7 +6,20 @@ class User < ApplicationRecord
 
   enum :role, { admin: 0, score_editor: 1 }, validate: { allow_nil: true }
 
+  STATUSES = { "active" => true, "inactive" => false }.freeze
+
   scope :active, -> { where(active: true) }
+  scope :with_role, ->(role) { roles.key?(role.to_s) ? where(role: role) : all }
+  scope :active_status, ->(status) { STATUSES.key?(status.to_s) ? where(active: STATUSES[status.to_s]) : all }
+  scope :email_matching, ->(email) {
+    next all if email.blank?
+
+    where("email_address LIKE ? ESCAPE '\\'", "%#{sanitize_sql_like(email.to_s.downcase)}%")
+  }
+  scope :filtered_by, ->(filters) {
+    filters ||= {}
+    with_role(filters[:role]).active_status(filters[:active]).email_matching(filters[:email])
+  }
 
   validates :email_address, presence: true, uniqueness: true
   validates :password, length: { minimum: 8 }, allow_nil: true

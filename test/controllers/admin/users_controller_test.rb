@@ -173,6 +173,84 @@ module Admin
       assert_includes flash[:alert], I18n.t("activerecord.errors.models.user.attributes.base.last_active_admin")
     end
 
+    test "admin sees every user without filters" do
+      sign_in_as(@admin)
+
+      get admin_users_path
+
+      assert_response :success
+      assert_select "tbody tr", count: User.count
+    end
+
+    test "filters by role" do
+      sign_in_as(@admin)
+
+      get admin_users_path(filters: { role: "admin" })
+
+      assert_select "tbody tr", count: User.admin.count
+      assert_includes response.body, @admin.email_address
+      assert_not_includes response.body, @editor.email_address
+    end
+
+    test "filters by status" do
+      @editor.deactivate
+      sign_in_as(@admin)
+
+      get admin_users_path(filters: { active: "inactive" })
+
+      assert_includes response.body, @editor.email_address
+      assert_not_includes response.body, @admin.email_address
+    end
+
+    test "filters by email" do
+      sign_in_as(@admin)
+
+      get admin_users_path(filters: { email: "editor_be4" })
+
+      assert_includes response.body, @editor.email_address
+      assert_not_includes response.body, @admin.email_address
+    end
+
+    test "combines role, status and email filters" do
+      other_admin = User.create!(email_address: "second_admin@example.com", password: "password123", role: :admin)
+      sign_in_as(@admin)
+
+      get admin_users_path(filters: { role: "admin", active: "active", email: "admin_be4" })
+
+      assert_includes response.body, @admin.email_address
+      assert_not_includes response.body, other_admin.email_address
+      assert_not_includes response.body, @editor.email_address
+    end
+
+    test "pagination links keep the current filters" do
+      15.times { |n| User.create!(email_address: "role_page_#{n}@example.com", password: "password123", role: :score_editor) }
+      sign_in_as(@admin)
+
+      get admin_users_path(filters: { role: "score_editor" }, per_page: "10")
+
+      assert_select "a.page-link[href*='filters%5Brole%5D=score_editor'][href*='per_page=10']", minimum: 1
+    end
+
+    test "clear button only appears when filters are active" do
+      sign_in_as(@admin)
+
+      get admin_users_path
+      assert_select "a", text: I18n.t("admin.users.index.filters.clear"), count: 0
+
+      get admin_users_path(filters: { role: "admin" })
+      assert_select "a", text: I18n.t("admin.users.index.filters.clear"), count: 1
+    end
+
+    test "responds with bad request when filter params are malformed" do
+      sign_in_as(@admin)
+
+      get admin_users_path(filters: [ "x" ])
+      assert_response :bad_request
+
+      get admin_users_path(filters: "x")
+      assert_response :bad_request
+    end
+
     test "deactivated user cannot sign in" do
       @editor.deactivate
 
