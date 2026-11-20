@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <div>
     <h1 class="fw-bold mb-1"><%= t(".title") %></h1>
     <p class="text-muted mb-0"><%= t(".subtitle") %></p>
@@ -34,7 +34,7 @@
               <% end %>
             </td>
             <td class="text-end">
-              <div class="d-inline-flex gap-2">
+              <div class="d-inline-flex flex-wrap justify-content-end gap-2">
                 <%= link_to t(".actions.edit"), edit_admin_user_path(user), class: "btn btn-outline-primary btn-sm" %>
                 <% if user.active? %>
                   <%= button_to t(".actions.deactivate"),

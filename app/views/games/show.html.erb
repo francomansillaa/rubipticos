@@ -1,14 +1,20 @@
-<h1><%= t(".title") %></h1>
-
+<h1 class="fw-bold mb-3"><%= t(".title") %></h1>
 
 <% if @game.pending? %>
   <p><%= t(".pending_difficulty", difficulty: t("cryptics.difficulties.#{@game.cryptic.difficulty}")) %></p>
   <%= button_to t(".play"), game_start_path(@game), class: "btn btn-primary" %>
 <% else %>
   <%= render "games/stopwatch", game: @game %>
-  <%= render "games/hints", game: @game %>
+  <div class="mb-3">
+    <%= render "games/hints", game: @game %>
+  </div>
 
-  <%= render "games/attempt_form", game: @game if @game.in_progress? %>
+  <% if @game.in_progress? %>
+    <div class="mb-3">
+      <%= render "games/attempt_form", game: @game %>
+    </div>
+  <% end %>
+
   <%= render "games/surrender_button", game: @game %>
   <%= render "games/result", game: @game if @game.finished? %>
 <% end %>

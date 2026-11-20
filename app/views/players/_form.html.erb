@@ -1,20 +1,25 @@
 <% if @player.errors.any? %>
-  <ul>
-    <% @player.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
+  <div class="alert alert-danger" role="alert">
+    <ul class="mb-0">
+      <% @player.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
 <% end %>
 
-<%= form_with model: @player, url: player_path do |form| %>
-  <%= form.label :name %>
-  <%= form.text_field :name, autofocus: true %>
-  <%= form.submit submit_label %>
+<%= form_with model: @player, url: player_path, class: "mb-3" do |form| %>
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, autofocus: true, class: "form-control" %>
+  </div>
+  <%= form.submit submit_label, class: "btn btn-primary" %>
 <% end %>
 
 <% if @suggested_name %>
   <%= button_to t("players.form.use_suggestion", name: @suggested_name),
         player_path,
         params: { player: { name: @suggested_name } },
-        method: @player.persisted? ? :patch : :post %>
+        method: @player.persisted? ? :patch : :post,
+        class: "btn btn-outline-secondary" %>
 <% end %>
