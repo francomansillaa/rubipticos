@@ -8,7 +8,7 @@ Rubípticos es una plataforma web interactiva enfocada en la resolución de cruc
 
 ## 🛠️ Requisitos del Sistema
 
-* **Ruby:** `4.0.6` (gestionado preferentemente vía `rbenv`)
+* **Ruby:** `4.0.10` (gestionado preferentemente vía `rbenv`)
 * **Rails:** `8.1.x`
 * **Node.js:** `>= 18.x`
 * **Yarn:** Gestor de paquetes para assets
