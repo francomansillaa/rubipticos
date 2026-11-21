@@ -27,7 +27,7 @@
               <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                 <%= t(".columns_label") %>
               </button>
-              <ul class="dropdown-menu dropdown-menu-end p-2" style="min-width: 13rem;">
+              <ul class="dropdown-menu dropdown-menu-end p-2 admin-columns-menu">
                 <% toggleable_columns.each do |column| %>
                   <li class="form-check form-switch">
                     <%= check_box_tag "column_#{column}", "1", !column_hidden_by_default?(column), class: "form-check-input", role: "switch", name: nil, data: { columns_target: "checkbox", column: column, action: "change->columns#toggle" } %>
