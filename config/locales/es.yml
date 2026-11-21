@@ -417,6 +417,14 @@ es:
         title: Usuarios del panel
         subtitle: Administración de cuentas, roles y estado de acceso.
         new_user: Nuevo usuario
+        empty: No hay usuarios que coincidan con los filtros.
+        filters:
+          role: Rol
+          status: Estado
+          email: Correo electrónico
+          all: Todos
+          clear: Limpiar
+          per_page: Por página
         columns:
           email_address: Correo electrónico
           role: Rol
@@ -430,6 +438,11 @@ es:
           deactivate: Desactivar
           activate: Activar
         confirm_deactivate: "¿Seguro que querés desactivar a %{email}?"
+        pagination:
+          aria_label: Paginado
+          previous: Anterior
+          next: Siguiente
+          showing: "Mostrando %{first} a %{last} de %{total}"
       new:
         title: Nuevo usuario
       edit:
