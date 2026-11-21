@@ -45,6 +45,10 @@ module Admin
       class_names(*extra, "d-none" => column_hidden_by_default?(column))
     end
 
+    def filters_active?(filters)
+      filters.any? { |_name, value| value.present? }
+    end
+
     def pagination_path(filters, per_page, page)
       admin_cryptics_path(**filters, per_page: per_page, page: page)
     end

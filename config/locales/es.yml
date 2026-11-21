@@ -3,6 +3,8 @@ es:
     name: Rubípticos
   activerecord:
     attributes:
+      blocked_name:
+        name: Nombre
       player:
         name: Nombre
       attempt:
@@ -217,6 +219,7 @@ es:
   admin:
     title: Panel de Administración
     navigation:
+      players: Jugadores
       dashboard: Inicio
       scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
@@ -263,6 +266,51 @@ es:
           missing_source_url: Falta configurar la URL de la fuente de crípticos.
           fetch_failed: No se pudo conectar con la fuente. No se modificó nada.
           invalid_catalog: La fuente devolvió un catálogo inválido. No se modificó nada.
+    players:
+      index:
+        title: Jugadores
+        subtitle: Consultá puntajes, rachas, moderá nombres y administrá la tabla de posiciones.
+        last_reset: "Último reinicio de la tabla: %{date}"
+        reset_leaderboard: Reiniciar tabla de posiciones
+        reset_confirm: "¿Seguro que querés reiniciar la tabla de posiciones? Los puntajes anteriores dejarán de contar en el ranking."
+        players_heading: Jugadores registrados
+        empty_players: Todavía no hay jugadores registrados.
+        columns:
+          name: Nombre
+          points: Puntaje
+          current_streak: Racha actual
+          best_streak: Mejor racha
+          status: Estado en ranking
+          actions: Acciones
+        statuses:
+          visible: Visible
+          hidden: Oculto
+        actions:
+          hide: Ocultar del ranking
+          unhide: Mostrar en ranking
+          block_name: Bloquear nombre
+          block_name_confirm: "¿Seguro que querés bloquear el nombre «%{name}»? El jugador dejará de aparecer en el ranking y nadie podrá volver a usarlo."
+          unblock_name: Quitar bloqueo
+        blocked_names_heading: Nombres bloqueados
+        blocked_name_label: Nombre a bloquear
+        blocked_name_placeholder: Ej. palabra ofensiva
+        add_blocked_name: Bloquear nombre
+        empty_blocked_names: No hay nombres bloqueados.
+        blocked_columns:
+          name: Nombre bloqueado
+          actions: Acciones
+      hide:
+        notice: "El jugador %{name} quedó oculto del ranking."
+      unhide:
+        notice: "El jugador %{name} vuelve a mostrarse en el ranking."
+      reset_leaderboard:
+        notice: Se reinició la tabla de posiciones.
+    blocked_names:
+      create:
+        notice: "Se bloqueó el nombre «%{name}»."
+        already_blocked: "El nombre «%{name}» ya estaba bloqueado."
+      destroy:
+        notice: "Se quitó el bloqueo de «%{name}»."
     dashboard:
       show:
         title: Inicio de Administración

@@ -154,7 +154,7 @@ nodes:
         next: gameplay_rules
 
   hints:
-    message: "Podés pedir hasta 4 pistas escalonadas en orden durante la partida:\n1) Tipo de críptico.\n2) Definición resaltada en el enunciado.\n3) Indicador y material resaltados (en doble definición, aclara que solo hay dos definiciones).\n4) Ayuda textual adicional.\n\nCada pista pedida reduce un 20% el multiplicador de pistas de esa partida."
+    message: "Podés pedir hasta 4 pistas escalonadas en orden durante la partida:\n1) Tipo de críptico.\n2) Definición resaltada en el enunciado.\n3) Indicador y material resaltados (en doble definición, aclara que solo hay dos definiciones).\n4) Ayuda textual adicional.\n\nCada pista pedida resta 0,20 al factor de pistas de esa partida (de 1,0 sin pistas hasta 0,2 con 4 pistas)."
     options:
       - label: "¿Cómo se calculan los puntos?"
         next: scoring
