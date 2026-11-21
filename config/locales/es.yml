@@ -223,6 +223,7 @@ es:
       dashboard: Inicio
       scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
+      sign_out: Cerrar sesión
       cryptics: Crípticos
       statistics: Estadísticas
       users: Usuarios
