@@ -4,7 +4,6 @@ let pendingFocus = null
 
 export default class extends Controller {
   static targets = [ "preserveFocus" ]
-  static values = { debounce: { type: Number, default: 0 } }
 
   connect() {
     this.boundBeforeFrameRender = this.beforeFrameRender.bind(this)
@@ -17,16 +16,17 @@ export default class extends Controller {
     if (this.timeout) clearTimeout(this.timeout)
   }
 
-  submit() {
+  submit(event) {
     const form = this.element.form ?? this.element
+    const delay = event?.params?.delay ?? 0
 
     if (this.timeout) clearTimeout(this.timeout)
 
-    if (this.debounceValue > 0) {
+    if (delay > 0) {
       this.timeout = setTimeout(() => {
         this.timeout = null
         form.requestSubmit()
-      }, this.debounceValue)
+      }, delay)
     } else {
       form.requestSubmit()
     }

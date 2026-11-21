@@ -27,5 +27,35 @@ module Admin
       assert_equal "filters_email", evaluate_script("document.activeElement.id")
       assert_equal "alpha_filter", find("#filters_email").value
     end
+
+    test "typing an email debounces the filter request" do
+      visit new_session_path
+      fill_in I18n.t("sessions.new.email_label"), with: @admin.email_address
+      fill_in I18n.t("sessions.new.password_label"), with: "password123"
+      click_on I18n.t("sessions.new.submit")
+      assert_no_current_path new_session_path
+
+      visit admin_users_path
+
+      request_count = 0
+      subscriber = ActiveSupport::Notifications.subscribe("process_action.action_controller") do |_name, _start, _finish, _id, payload|
+        if payload[:controller] == "Admin::UsersController" && payload[:action] == "index"
+          request_count += 1
+        end
+      end
+
+      field = find("#filters_email")
+      field.send_keys("alpha_filter")
+
+      assert_text @alpha.email_address
+      assert_no_text @beta.email_address
+      assert_no_text @admin.email_address
+
+      assert_equal 1, request_count
+      assert_equal "filters_email", evaluate_script("document.activeElement.id")
+      assert_equal "alpha_filter", find("#filters_email").value
+    ensure
+      ActiveSupport::Notifications.unsubscribe(subscriber) if subscriber
+    end
   end
 end
