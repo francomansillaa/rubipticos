@@ -1,11 +1,16 @@
 module Admin
   class UsersController < BaseController
     USER_ATTRIBUTES = %i[ email_address password password_confirmation role ].freeze
+    FILTERS = %i[ role active email ].freeze
 
     before_action :set_user, only: %i[ edit update deactivate activate ]
 
     def index
-      @users = User.order(:email_address)
+      @filters = filter_params
+      scope = User.filtered_by(@filters).order(:email_address)
+      pagination_params = params.permit(:page, :per_page)
+      @pagination = Pagination.new(total: scope.count, page: pagination_params[:page], per_page: pagination_params[:per_page])
+      @users = @pagination.apply(scope)
     end
 
     def new
@@ -50,6 +55,12 @@ module Admin
     end
 
     private
+      def filter_params
+        return {} if params[:filters].blank?
+
+        params.expect(filters: FILTERS).to_h.symbolize_keys
+      end
+
       def set_user
         @user = User.find(params[:id])
       end
