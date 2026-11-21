@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  include LikeSearchable
+
   has_secure_password
   has_many :sessions, dependent: :destroy
 
@@ -11,11 +13,7 @@ class User < ApplicationRecord
   scope :active, -> { where(active: true) }
   scope :with_role, ->(role) { roles.key?(role.to_s) ? where(role: role) : all }
   scope :active_status, ->(status) { STATUSES.key?(status.to_s) ? where(active: STATUSES[status.to_s]) : all }
-  scope :email_matching, ->(email) {
-    next all if email.blank?
-
-    where("email_address LIKE ? ESCAPE '\\'", "%#{sanitize_sql_like(email.to_s.downcase)}%")
-  }
+  scope :email_matching, ->(email) { where_like(:email_address, email) }
   scope :filtered_by, ->(filters) {
     filters ||= {}
     with_role(filters[:role]).active_status(filters[:active]).email_matching(filters[:email])

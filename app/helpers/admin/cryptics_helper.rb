@@ -29,10 +29,6 @@ module Admin
       format_duration(stats.average_seconds)
     end
 
-    def per_page_options
-      Pagination::PER_PAGE_VALUES.map { |value| [ value == "all" ? t("admin.cryptics.index.filters.all") : value, value ] }
-    end
-
     def toggleable_columns
       TOGGLEABLE_COLUMNS
     end
@@ -43,14 +39,6 @@ module Admin
 
     def column_classes(column, *extra)
       class_names(*extra, "d-none" => column_hidden_by_default?(column))
-    end
-
-    def filters_active?(filters)
-      filters.any? { |_name, value| value.present? }
-    end
-
-    def pagination_path(filters, per_page, page)
-      admin_cryptics_path(**filters, per_page: per_page, page: page)
     end
   end
 end
