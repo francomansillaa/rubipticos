@@ -18,6 +18,7 @@
           <% if Current.user&.admin? %>
             <%= link_to t("admin.navigation.cryptics"), admin_cryptics_path, class: "nav-link" %>
             <%= link_to t("admin.navigation.statistics"), admin_statistics_path, class: "nav-link" %>
+            <%= link_to t("admin.navigation.players"), admin_players_path, class: "nav-link" %>
             <%= link_to t("admin.navigation.users"), admin_users_path, class: "nav-link" %>
             <%= link_to t("admin.navigation.synchronizations"), admin_synchronizations_path, class: "nav-link" %>
           <% end %>

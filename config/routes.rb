@@ -34,5 +34,15 @@ Rails.application.routes.draw do
       end
     end
     resources :synchronizations, only: %i[ index create show ]
+    resources :players, only: :index do
+      member do
+        patch :hide
+        patch :unhide
+      end
+      collection do
+        post :reset_leaderboard
+      end
+    end
+    resources :blocked_names, only: %i[ create destroy ]
   end
 end

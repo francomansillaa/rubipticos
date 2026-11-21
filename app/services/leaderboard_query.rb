@@ -129,7 +129,7 @@ class LeaderboardQuery
     end
 
     def since_at
-      reset_at = Setting.first&.leaderboard_reset_at
+      reset_at = Setting.leaderboard_reset_at
 
       if tab == "weekly"
         [ reset_at, Time.current.beginning_of_week ].compact.max
