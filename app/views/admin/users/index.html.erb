@@ -20,7 +20,7 @@
         </div>
         <div class="col-12 col-sm-6 col-md-3">
           <%= label_tag "filters_email", t(".filters.email"), class: "form-label" %>
-          <%= text_field_tag :"filters[email]", @filters[:email], id: "filters_email", class: "form-control form-control-sm", data: { action: "change->auto-submit#submit" } %>
+          <%= text_field_tag :"filters[email]", @filters[:email], id: "filters_email", class: "form-control form-control-sm", data: { action: "input->auto-submit#submit", auto_submit_target: "preserveFocus", auto_submit_debounce_value: 300 } %>
         </div>
         <div class="col-12 col-md-5 d-flex justify-content-md-end align-items-end gap-2">
           <% if filters_active?(@filters) %>
