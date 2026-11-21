@@ -13,6 +13,7 @@ module Admin
       fill_in I18n.t("sessions.new.email_label"), with: @admin.email_address
       fill_in I18n.t("sessions.new.password_label"), with: "password123"
       click_on I18n.t("sessions.new.submit")
+      assert_no_current_path new_session_path
 
       visit admin_users_path
 
