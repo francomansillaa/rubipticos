@@ -38,10 +38,7 @@ export default class extends Controller {
     const field = this.preserveFocusTarget
     if (document.activeElement !== field) return
 
-    const newField = event.detail.newFrame.querySelector(`[name="${field.name}"]`)
-    if (newField) newField.value = field.value
-
-    pendingFocus = { name: field.name, selectionStart: field.selectionStart, selectionEnd: field.selectionEnd, pendingSubmit: !!this.timeout }
+    pendingFocus = { name: field.name, previousField: field }
   }
 
   restoreFocus() {
@@ -50,11 +47,13 @@ export default class extends Controller {
     const field = this.preserveFocusTarget
     if (field.name !== pendingFocus.name) return
 
-    const { selectionStart, selectionEnd, pendingSubmit } = pendingFocus
+    const { previousField } = pendingFocus
     pendingFocus = null
-    field.focus()
-    field.setSelectionRange(selectionStart, selectionEnd)
 
-    if (pendingSubmit) this.submit()
+    field.value = previousField.value
+    field.focus()
+    field.setSelectionRange(previousField.selectionStart, previousField.selectionEnd)
+
+    if (field.value !== field.defaultValue) this.submit()
   }
 }
