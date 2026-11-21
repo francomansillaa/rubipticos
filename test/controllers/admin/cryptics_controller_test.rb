@@ -258,6 +258,30 @@ module Admin
       assert_select "form[data-controller='auto-submit'] input[name=page]", false
     end
 
+    test "without filters the clear link is not shown" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path
+
+      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 0
+    end
+
+    test "with an active filter the clear link is shown" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(difficulty: "avanzado")
+
+      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 1
+    end
+
+    test "a blank filter does not show the clear link" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(difficulty: "")
+
+      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 0
+    end
+
     test "the column switches are not submitted with the filters form" do
       sign_in_as(users(:one))
 

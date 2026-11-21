@@ -1,0 +1,133 @@
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+  <div>
+    <h1 class="fw-bold mb-1"><%= t(".title") %></h1>
+    <p class="text-muted mb-0"><%= t(".subtitle") %></p>
+    <% if @last_reset_at.present? %>
+      <p class="text-muted small mt-1 mb-0">
+        <%= t(".last_reset", date: l(@last_reset_at, format: :admin)) %>
+      </p>
+    <% end %>
+  </div>
+  <%= button_to t(".reset_leaderboard"),
+                reset_leaderboard_admin_players_path,
+                method: :post,
+                class: "btn btn-outline-danger",
+                form: { data: { turbo_confirm: t(".reset_confirm") } } %>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white py-3">
+    <h2 class="h5 fw-bold mb-0"><%= t(".players_heading") %></h2>
+  </div>
+  <% if @players.empty? %>
+    <div class="card-body text-muted">
+      <%= t(".empty_players") %>
+    </div>
+  <% else %>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th><%= t(".columns.name") %></th>
+            <th class="text-end"><%= t(".columns.points") %></th>
+            <th class="text-end"><%= t(".columns.current_streak") %></th>
+            <th class="text-end"><%= t(".columns.best_streak") %></th>
+            <th><%= t(".columns.status") %></th>
+            <th class="text-end"><%= t(".columns.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @players.each do |player| %>
+            <tr>
+              <td class="fw-semibold"><%= player.name %></td>
+              <td class="text-end"><%= player.ranking_points %></td>
+              <td class="text-end"><%= player.active_streak %></td>
+              <td class="text-end"><%= player.best_streak %></td>
+              <td>
+                <% if player.blocked? %>
+                  <span class="badge bg-danger"><%= t(".statuses.hidden") %></span>
+                <% else %>
+                  <span class="badge bg-success"><%= t(".statuses.visible") %></span>
+                <% end %>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-2">
+                  <% if player.blocked? %>
+                    <%= button_to t(".actions.unhide"),
+                                  unhide_admin_player_path(player),
+                                  method: :patch,
+                                  class: "btn btn-outline-success btn-sm" %>
+                  <% else %>
+                    <%= button_to t(".actions.hide"),
+                                  hide_admin_player_path(player),
+                                  method: :patch,
+                                  class: "btn btn-outline-secondary btn-sm" %>
+                  <% end %>
+                  <%= button_to t(".actions.block_name"),
+                                admin_blocked_names_path,
+                                method: :post,
+                                params: { blocked_name: { name: player.name } },
+                                class: "btn btn-outline-danger btn-sm",
+                                form: { data: { turbo_confirm: t(".actions.block_name_confirm", name: player.name) } } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white py-3">
+    <h2 class="h5 fw-bold mb-0"><%= t(".blocked_names_heading") %></h2>
+  </div>
+  <div class="card-body border-bottom">
+    <%= form_with model: [ :admin, @blocked_name ], url: admin_blocked_names_path, class: "row g-2 align-items-end" do |form| %>
+      <div class="col-sm-8 col-md-6">
+        <%= form.label :name, t(".blocked_name_label"), class: "form-label" %>
+        <%= form.text_field :name,
+                            class: "form-control #{'is-invalid' if @blocked_name.errors[:name].any?}",
+                            placeholder: t(".blocked_name_placeholder"),
+                            required: true %>
+        <% @blocked_name.errors.full_messages_for(:name).each do |message| %>
+          <div class="invalid-feedback d-block"><%= message %></div>
+        <% end %>
+      </div>
+      <div class="col-auto">
+        <%= form.submit t(".add_blocked_name"), class: "btn btn-danger" %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @blocked_names.empty? %>
+    <div class="card-body text-muted">
+      <%= t(".empty_blocked_names") %>
+    </div>
+  <% else %>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th><%= t(".blocked_columns.name") %></th>
+            <th class="text-end"><%= t(".blocked_columns.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @blocked_names.each do |blocked_name| %>
+            <tr>
+              <td><%= blocked_name.name %></td>
+              <td class="text-end">
+                <%= button_to t(".actions.unblock_name"),
+                              admin_blocked_name_path(blocked_name),
+                              method: :delete,
+                              class: "btn btn-outline-secondary btn-sm" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
