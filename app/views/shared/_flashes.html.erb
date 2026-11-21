@@ -1,6 +1,10 @@
-<% flash.each do |level, message| %>
-  <div class="alert <%= flash_class(level) %> alert-dismissible fade show container mt-3" role="alert">
-    <%= message %>
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t("accessibility.close") %>"></button>
+<% if flash.any? %>
+  <div class="container mt-3">
+    <% flash.each do |level, message| %>
+      <div class="alert <%= flash_class(level) %> alert-dismissible fade show mb-2" role="alert">
+        <%= message %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t("accessibility.close") %>"></button>
+      </div>
+    <% end %>
   </div>
 <% end %>

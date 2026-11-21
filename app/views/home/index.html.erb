@@ -1,15 +1,15 @@
-<h1><%= t(".title") %></h1>
+<h1 class="fw-bold mb-3"><%= t(".title") %></h1>
 
-<p><%= t(".greeting", name: current_player.name) %></p>
+<p class="mb-2"><%= t(".greeting", name: current_player.name) %></p>
 
 <% if @welcome_text.present? %>
   <p class="lead"><%= @welcome_text %></p>
 <% end %>
 
 <% if @daily_cryptic %>
-  <div class="card mb-3">
+  <div class="card mb-3 shadow-sm">
     <div class="card-body">
-      <h2 class="card-title h5"><%= t(".daily_cryptic.title") %></h2>
+      <h2 class="card-title h5 fw-bold"><%= t(".daily_cryptic.title") %></h2>
       <p class="card-text"><%= t(".daily_cryptic.description") %></p>
       <% if @daily_already_played %>
         <p class="card-text text-muted mb-0"><%= t(".daily_cryptic.already_played") %></p>
@@ -20,7 +20,7 @@
   </div>
 <% end %>
 
-<%= form_with url: games_path, class: "d-flex flex-column flex-sm-row gap-2" do |form| %>
+<%= form_with url: games_path, class: "d-flex flex-column flex-sm-row gap-2 mb-3" do |form| %>
   <%= form.label :difficulty, t(".difficulty"), class: "visually-hidden" %>
   <%= form.select :difficulty,
         Cryptic::DIFFICULTIES.map { |difficulty| [ t("cryptics.difficulties.#{difficulty}"), difficulty ] },
@@ -28,7 +28,7 @@
   <%= form.submit t(".play"), class: "btn btn-primary" %>
 <% end %>
 
-<p>
-  <%= link_to t(".change_name"), edit_player_path %>
-  <%= link_to t(".start_over"), new_player_reset_path %>
-</p>
+<div class="d-flex flex-wrap gap-3">
+  <%= link_to t(".change_name"), edit_player_path, class: "link-secondary" %>
+  <%= link_to t(".start_over"), new_player_reset_path, class: "link-secondary" %>
+</div>

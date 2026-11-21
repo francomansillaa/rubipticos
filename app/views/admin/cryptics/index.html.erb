@@ -27,7 +27,7 @@
               <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                 <%= t(".columns_label") %>
               </button>
-              <ul class="dropdown-menu p-2">
+              <ul class="dropdown-menu dropdown-menu-end p-2" style="min-width: 13rem;">
                 <% toggleable_columns.each do |column| %>
                   <li class="form-check form-switch">
                     <%= check_box_tag "column_#{column}", "1", !column_hidden_by_default?(column), class: "form-check-input", role: "switch", name: nil, data: { columns_target: "checkbox", column: column, action: "change->columns#toggle" } %>
@@ -89,9 +89,9 @@
                 <td data-column="played" class="<%= column_classes(:played) %>"><%= stats&.played_count || 0 %></td>
                 <td data-column="solved" class="<%= column_classes(:solved) %>"><%= solved_percentage_label(stats) %></td>
                 <td data-column="average_time" class="<%= column_classes(:average_time) %>"><%= average_time_label(stats) %></td>
-                <td data-column="actions" class="<%= column_classes(:actions, "text-nowrap") %>">
-                  <%= button_to t(cryptic.active? ? ".deactivate" : ".activate"), admin_cryptic_path(cryptic), method: :patch, params: { cryptic: { active: !cryptic.active? } }, class: "btn btn-sm btn-outline-secondary", form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
-                  <%= button_to t(cryptic.daily_eligible? ? ".unmark_daily" : ".mark_daily"), admin_cryptic_path(cryptic), method: :patch, params: { cryptic: { daily_eligible: !cryptic.daily_eligible? } }, class: "btn btn-sm btn-outline-primary", form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+                <td data-column="actions" class="<%= column_classes(:actions) %>">
+                  <%= button_to t(cryptic.active? ? ".deactivate" : ".activate"), admin_cryptic_path(cryptic), method: :patch, params: { cryptic: { active: !cryptic.active? } }, class: "btn btn-sm btn-outline-secondary mb-1 me-1", form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+                  <%= button_to t(cryptic.daily_eligible? ? ".unmark_daily" : ".mark_daily"), admin_cryptic_path(cryptic), method: :patch, params: { cryptic: { daily_eligible: !cryptic.daily_eligible? } }, class: "btn btn-sm btn-outline-primary mb-1", form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
                 </td>
               </tr>
             <% end %>
