@@ -9,11 +9,7 @@ module Admin
     end
 
     test "typing an email filters the table while keeping focus on the field" do
-      visit new_session_path
-      fill_in I18n.t("sessions.new.email_label"), with: @admin.email_address
-      fill_in I18n.t("sessions.new.password_label"), with: "password123"
-      click_on I18n.t("sessions.new.submit")
-      assert_no_current_path new_session_path
+      sign_in_as_admin(@admin)
 
       visit admin_users_path
 
@@ -29,11 +25,7 @@ module Admin
     end
 
     test "typing an email debounces the filter request" do
-      visit new_session_path
-      fill_in I18n.t("sessions.new.email_label"), with: @admin.email_address
-      fill_in I18n.t("sessions.new.password_label"), with: "password123"
-      click_on I18n.t("sessions.new.submit")
-      assert_no_current_path new_session_path
+      sign_in_as_admin(@admin)
 
       visit admin_users_path
 

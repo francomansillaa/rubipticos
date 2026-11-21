@@ -47,6 +47,12 @@ class Player < ApplicationRecord
     games.exists?(cryptic_id: cryptic.id)
   end
 
+  def status
+    return "visible" unless blocked?
+
+    BlockedName.taken?(name) ? "blocked" : "hidden"
+  end
+
   private
     def name_without_edge_spaces
       return if name.blank?

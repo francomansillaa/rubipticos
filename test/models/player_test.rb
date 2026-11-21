@@ -282,4 +282,20 @@ class PlayerTest < ActiveSupport::TestCase
     assert_equal Player.all.to_a.sort_by(&:id), Player.filtered_by(name: "", status: "invalid").to_a.sort_by(&:id)
     assert_equal Player.all.to_a.sort_by(&:id), Player.filtered_by(nil).to_a.sort_by(&:id)
   end
+
+  test "status is visible for a player that is not blocked" do
+    assert_equal "visible", players(:ana).status
+  end
+
+  test "status is hidden for a blocked player whose name is not in the blocked names list" do
+    players(:ana).update!(blocked: true)
+
+    assert_equal "hidden", players(:ana).status
+  end
+
+  test "status is blocked for a blocked player whose name is in the blocked names list" do
+    BlockedName.block!(players(:ana).name)
+
+    assert_equal "blocked", players(:ana).reload.status
+  end
 end

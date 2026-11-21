@@ -25,7 +25,7 @@
         <div class="row g-2 align-items-end">
           <div class="col-12 col-sm-6 col-md-3">
             <%= label_tag "filters_name", t(".filters.name"), class: "form-label" %>
-            <%= text_field_tag :"filters[name]", @filters[:name], id: "filters_name", class: "form-control form-control-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= text_field_tag :"filters[name]", @filters[:name], id: "filters_name", class: "form-control form-control-sm", data: { action: "input->auto-submit#submit", auto_submit_target: "preserveFocus", auto_submit_delay_param: 300 } %>
           </div>
           <div class="col-12 col-sm-6 col-md-3">
             <%= label_tag "filters_status", t(".filters.status"), class: "form-label" %>
@@ -46,7 +46,7 @@
 
     <% if @players.empty? %>
       <div class="card-body text-muted">
-        <%= t(".empty_players") %>
+        <%= t(player_filters_active?(@filters) ? ".empty_players_filtered" : ".empty_players") %>
       </div>
     <% else %>
       <div class="table-responsive">
@@ -69,8 +69,12 @@
                 <td class="text-end"><%= player.active_streak %></td>
                 <td class="text-end"><%= player.best_streak %></td>
                 <td>
-                  <% if player.blocked? %>
-                    <span class="badge bg-danger"><%= t(".statuses.hidden") %></span>
+                  <% status = player.status %>
+                  <% case status %>
+                  <% when "blocked" %>
+                    <span class="badge bg-danger"><%= t(".statuses.blocked") %></span>
+                  <% when "hidden" %>
+                    <span class="badge bg-secondary"><%= t(".statuses.hidden") %></span>
                   <% else %>
                     <span class="badge bg-success"><%= t(".statuses.visible") %></span>
                   <% end %>

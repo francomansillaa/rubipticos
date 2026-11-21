@@ -68,6 +68,25 @@ module Admin
       assert_not @player.reload.blocked?
     end
 
+    test "hiding a player keeps the current filter and page" do
+      sign_in_as(@admin)
+      referer = admin_players_path(filters: { status: "visible" }, page: 2)
+
+      patch hide_admin_player_path(@player), headers: { "HTTP_REFERER" => referer }
+
+      assert_redirected_to referer
+    end
+
+    test "unhiding a player keeps the current filter and page" do
+      @player.update!(blocked: true)
+      sign_in_as(@admin)
+      referer = admin_players_path(filters: { status: "hidden" }, page: 2)
+
+      patch unhide_admin_player_path(@player), headers: { "HTTP_REFERER" => referer }
+
+      assert_redirected_to referer
+    end
+
     test "admin can reset the leaderboard non-destructively" do
       games(:ana_facil).update!(points: 300, finished_at: 1.hour.ago)
       sign_in_as(@admin)
@@ -159,6 +178,56 @@ module Admin
 
       get admin_players_path(filters: "x")
       assert_response :bad_request
+    end
+
+    test "shows a message for no players registered when there are none and no filters are active" do
+      Game.delete_all
+      Player.delete_all
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_includes response.body, I18n.t("admin.players.index.empty_players")
+    end
+
+    test "shows a message for no matches when filters are active and none match" do
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { name: "sin_coincidencias" })
+
+      assert_includes response.body, I18n.t("admin.players.index.empty_players_filtered")
+    end
+
+    test "badge shows visible for a player that is not blocked" do
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_select "tbody tr", text: /#{Regexp.escape(@player.name)}/ do
+        assert_select "span.badge", text: I18n.t("admin.players.index.statuses.visible")
+      end
+    end
+
+    test "badge shows hidden for a blocked player whose name is not blocked" do
+      @player.update!(blocked: true)
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_select "tbody tr", text: /#{Regexp.escape(@player.name)}/ do
+        assert_select "span.badge", text: I18n.t("admin.players.index.statuses.hidden")
+      end
+    end
+
+    test "badge shows blocked for a player whose name is blocked" do
+      BlockedName.block!(@player.name)
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_select "tbody tr", text: /#{Regexp.escape(@player.name)}/ do
+        assert_select "span.badge", text: I18n.t("admin.players.index.statuses.blocked")
+      end
     end
 
     test "score, streaks and order stay correct with filters and pagination" do
