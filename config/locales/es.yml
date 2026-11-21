@@ -275,7 +275,22 @@ es:
         reset_leaderboard: Reiniciar tabla de posiciones
         reset_confirm: "¿Seguro que querés reiniciar la tabla de posiciones? Los puntajes anteriores dejarán de contar en el ranking."
         players_heading: Jugadores registrados
-        empty_players: Todavía no hay jugadores registrados.
+        empty_players: No hay jugadores que coincidan con los filtros.
+        filters:
+          name: Nombre
+          status: Estado
+          all: Todos
+          clear: Limpiar
+          per_page: Por página
+          statuses:
+            visible: Visibles
+            hidden: Ocultos
+            blocked: Con nombre bloqueado
+        pagination:
+          aria_label: Paginado
+          previous: Anterior
+          next: Siguiente
+          showing: "Mostrando %{first} a %{last} de %{total}"
         columns:
           name: Nombre
           points: Puntaje

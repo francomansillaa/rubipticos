@@ -198,4 +198,88 @@ class PlayerTest < ActiveSupport::TestCase
     assert_not player.update(name: " #{player.name}")
     assert_includes player.errors[:name], "no puede empezar ni terminar con espacios"
   end
+
+  test "name_matching finds players regardless of case" do
+    assert_includes Player.name_matching("ANA"), players(:ana)
+    assert_includes Player.name_matching("ana fixture"), players(:ana)
+  end
+
+  test "name_matching finds players regardless of accents and uppercase Ñ or tildes" do
+    player = Player.create!(name: "Ñoño Ángel")
+
+    assert_includes Player.name_matching("ÑOÑO"), player
+    assert_includes Player.name_matching("ángel"), player
+  end
+
+  test "name_matching escapes % and _ wildcards" do
+    Player.create!(name: "Ana_Wild")
+
+    assert_empty Player.name_matching("ana%wild")
+    assert_includes Player.name_matching("ana_wild"), Player.find_by!(name: "Ana_Wild")
+  end
+
+  test "name_matching returns all players when the term is blank" do
+    assert_equal Player.all.to_a.sort_by(&:id), Player.name_matching("").to_a.sort_by(&:id)
+    assert_equal Player.all.to_a.sort_by(&:id), Player.name_matching(nil).to_a.sort_by(&:id)
+  end
+
+  test "with_status visible returns players that are not blocked" do
+    players(:ana).update!(blocked: true)
+
+    result = Player.with_status("visible")
+
+    assert_not_includes result, players(:ana)
+    assert_includes result, players(:bruno)
+  end
+
+  test "with_status hidden returns manually blocked players whose name is not blocked" do
+    players(:ana).update!(blocked: true)
+
+    result = Player.with_status("hidden")
+
+    assert_includes result, players(:ana)
+    assert_not_includes result, players(:bruno)
+  end
+
+  test "with_status blocked returns players blocked through a blocked name" do
+    player = Player.create!(name: "NombrePorBloquear")
+    BlockedName.block!(player.name)
+
+    result = Player.with_status("blocked")
+
+    assert_includes result, player.reload
+    assert_not_includes result, players(:ana)
+  end
+
+  test "a player blocked manually becomes hidden again once its name is unblocked" do
+    blocked = BlockedName.create!(name: players(:ana).name)
+    players(:ana).update_column(:blocked, true)
+
+    assert_includes Player.with_status("blocked"), players(:ana)
+
+    blocked.destroy!
+
+    assert_includes Player.with_status("hidden"), players(:ana)
+    assert_not_includes Player.with_status("blocked"), players(:ana)
+  end
+
+  test "with_status ignores invalid statuses and returns all players" do
+    assert_equal Player.all.to_a.sort_by(&:id), Player.with_status("unknown").to_a.sort_by(&:id)
+    assert_equal Player.all.to_a.sort_by(&:id), Player.with_status(nil).to_a.sort_by(&:id)
+    assert_equal Player.all.to_a.sort_by(&:id), Player.with_status("").to_a.sort_by(&:id)
+  end
+
+  test "filtered_by combines name and status filters" do
+    players(:ana).update!(blocked: true)
+
+    result = Player.filtered_by(name: "fixture", status: "hidden")
+
+    assert_includes result, players(:ana)
+    assert_not_includes result, players(:bruno)
+  end
+
+  test "filtered_by ignores blank or invalid values and returns all players" do
+    assert_equal Player.all.to_a.sort_by(&:id), Player.filtered_by(name: "", status: "invalid").to_a.sort_by(&:id)
+    assert_equal Player.all.to_a.sort_by(&:id), Player.filtered_by(nil).to_a.sort_by(&:id)
+  end
 end

@@ -5,6 +5,30 @@ class Player < ApplicationRecord
 
   has_many :games, dependent: :restrict_with_exception
 
+  STATUSES = %w[ visible hidden blocked ].freeze
+
+  scope :name_matching, ->(term) {
+    next all if term.blank?
+
+    where("players.name_key LIKE ? ESCAPE '\\'", "%#{sanitize_sql_like(name_key_for(term))}%")
+  }
+  scope :with_status, ->(status) {
+    next all unless STATUSES.include?(status.to_s)
+
+    case status.to_s
+    when "visible"
+      where(blocked: false)
+    when "hidden"
+      where(blocked: true).where.not(name_key: BlockedName.select(:name_key))
+    when "blocked"
+      where(blocked: true).where(name_key: BlockedName.select(:name_key))
+    end
+  }
+  scope :filtered_by, ->(filters) {
+    filters ||= {}
+    name_matching(filters[:name]).with_status(filters[:status])
+  }
+
   validates :name, presence: true, length: { minimum: 3, maximum: 20 }
   validate :name_without_edge_spaces, if: :will_save_change_to_name?
   validate :name_not_blocked, if: :will_save_change_to_name?

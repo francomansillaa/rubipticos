@@ -15,69 +15,133 @@
                 form: { data: { turbo_confirm: t(".reset_confirm") } } %>
 </div>
 
-<div class="card shadow-sm mb-4">
-  <div class="card-header bg-white py-3">
-    <h2 class="h5 fw-bold mb-0"><%= t(".players_heading") %></h2>
-  </div>
-  <% if @players.empty? %>
-    <div class="card-body text-muted">
-      <%= t(".empty_players") %>
+<%= turbo_frame_tag "players", data: { turbo_action: "advance" } do %>
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white py-3">
+      <h2 class="h5 fw-bold mb-0"><%= t(".players_heading") %></h2>
     </div>
-  <% else %>
-    <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
-          <tr>
-            <th><%= t(".columns.name") %></th>
-            <th class="text-end"><%= t(".columns.points") %></th>
-            <th class="text-end"><%= t(".columns.current_streak") %></th>
-            <th class="text-end"><%= t(".columns.best_streak") %></th>
-            <th><%= t(".columns.status") %></th>
-            <th class="text-end"><%= t(".columns.actions") %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @players.each do |player| %>
+    <div class="card-body border-bottom">
+      <%= form_with url: admin_players_path, method: :get, id: "players_filters", data: { controller: "auto-submit" } do %>
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-sm-6 col-md-3">
+            <%= label_tag "filters_name", t(".filters.name"), class: "form-label" %>
+            <%= text_field_tag :"filters[name]", @filters[:name], id: "filters_name", class: "form-control form-control-sm", data: { action: "change->auto-submit#submit" } %>
+          </div>
+          <div class="col-12 col-sm-6 col-md-3">
+            <%= label_tag "filters_status", t(".filters.status"), class: "form-label" %>
+            <%= select_tag :"filters[status]", options_for_select(player_status_options, @filters[:status]), include_blank: t(".filters.all"), id: "filters_status", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          </div>
+          <div class="col-12 col-sm-6 col-md-2">
+            <%= label_tag :per_page, t(".filters.per_page"), class: "form-label" %>
+            <%= select_tag :per_page, options_for_select(player_per_page_options, @pagination.per_page), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          </div>
+          <div class="col-12 col-md-4 d-flex justify-content-md-end align-items-end gap-2">
+            <% if player_filters_active?(@filters) %>
+              <%= link_to t(".filters.clear"), admin_players_path, class: "btn btn-outline-secondary btn-sm" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @players.empty? %>
+      <div class="card-body text-muted">
+        <%= t(".empty_players") %>
+      </div>
+    <% else %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
             <tr>
-              <td class="fw-semibold"><%= player.name %></td>
-              <td class="text-end"><%= player.ranking_points %></td>
-              <td class="text-end"><%= player.active_streak %></td>
-              <td class="text-end"><%= player.best_streak %></td>
-              <td>
-                <% if player.blocked? %>
-                  <span class="badge bg-danger"><%= t(".statuses.hidden") %></span>
-                <% else %>
-                  <span class="badge bg-success"><%= t(".statuses.visible") %></span>
-                <% end %>
-              </td>
-              <td class="text-end">
-                <div class="d-inline-flex gap-2">
-                  <% if player.blocked? %>
-                    <%= button_to t(".actions.unhide"),
-                                  unhide_admin_player_path(player),
-                                  method: :patch,
-                                  class: "btn btn-outline-success btn-sm" %>
-                  <% else %>
-                    <%= button_to t(".actions.hide"),
-                                  hide_admin_player_path(player),
-                                  method: :patch,
-                                  class: "btn btn-outline-secondary btn-sm" %>
-                  <% end %>
-                  <%= button_to t(".actions.block_name"),
-                                admin_blocked_names_path,
-                                method: :post,
-                                params: { blocked_name: { name: player.name } },
-                                class: "btn btn-outline-danger btn-sm",
-                                form: { data: { turbo_confirm: t(".actions.block_name_confirm", name: player.name) } } %>
-                </div>
-              </td>
+              <th><%= t(".columns.name") %></th>
+              <th class="text-end"><%= t(".columns.points") %></th>
+              <th class="text-end"><%= t(".columns.current_streak") %></th>
+              <th class="text-end"><%= t(".columns.best_streak") %></th>
+              <th><%= t(".columns.status") %></th>
+              <th class="text-end"><%= t(".columns.actions") %></th>
             </tr>
-          <% end %>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            <% @players.each do |player| %>
+              <tr>
+                <td class="fw-semibold"><%= player.name %></td>
+                <td class="text-end"><%= player.ranking_points %></td>
+                <td class="text-end"><%= player.active_streak %></td>
+                <td class="text-end"><%= player.best_streak %></td>
+                <td>
+                  <% if player.blocked? %>
+                    <span class="badge bg-danger"><%= t(".statuses.hidden") %></span>
+                  <% else %>
+                    <span class="badge bg-success"><%= t(".statuses.visible") %></span>
+                  <% end %>
+                </td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-2">
+                    <% if player.blocked? %>
+                      <%= button_to t(".actions.unhide"),
+                                    unhide_admin_player_path(player),
+                                    method: :patch,
+                                    class: "btn btn-outline-success btn-sm",
+                                    form: { data: { turbo_frame: "_top" } } %>
+                    <% else %>
+                      <%= button_to t(".actions.hide"),
+                                    hide_admin_player_path(player),
+                                    method: :patch,
+                                    class: "btn btn-outline-secondary btn-sm",
+                                    form: { data: { turbo_frame: "_top" } } %>
+                    <% end %>
+                    <%= button_to t(".actions.block_name"),
+                                  admin_blocked_names_path,
+                                  method: :post,
+                                  params: { blocked_name: { name: player.name } },
+                                  class: "btn btn-outline-danger btn-sm",
+                                  form: { data: { turbo_frame: "_top", turbo_confirm: t(".actions.block_name_confirm", name: player.name) } } %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @players.any? %>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <p class="text-muted mb-0"><%= t(".pagination.showing", first: @pagination.first_item, last: @pagination.last_item, total: @pagination.total) %></p>
+
+      <% if @pagination.paginated? %>
+        <nav aria-label="<%= t(".pagination.aria_label") %>">
+          <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
+            <li class="page-item <%= "disabled" if @pagination.page == 1 %>">
+              <% if @pagination.page == 1 %>
+                <span class="page-link"><%= t(".pagination.previous") %></span>
+              <% else %>
+                <%= link_to t(".pagination.previous"), player_pagination_path(@filters, @pagination.per_page, @pagination.page - 1), class: "page-link", aria: { label: t(".pagination.previous") } %>
+              <% end %>
+            </li>
+            <% @pagination.page_window.each do |item| %>
+              <% if item == :gap %>
+                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+              <% elsif item == @pagination.page %>
+                <li class="page-item active" aria-current="page"><span class="page-link"><%= item %></span></li>
+              <% else %>
+                <li class="page-item"><%= link_to item, player_pagination_path(@filters, @pagination.per_page, item), class: "page-link" %></li>
+              <% end %>
+            <% end %>
+            <li class="page-item <%= "disabled" if @pagination.page == @pagination.total_pages %>">
+              <% if @pagination.page == @pagination.total_pages %>
+                <span class="page-link"><%= t(".pagination.next") %></span>
+              <% else %>
+                <%= link_to t(".pagination.next"), player_pagination_path(@filters, @pagination.per_page, @pagination.page + 1), class: "page-link", aria: { label: t(".pagination.next") } %>
+              <% end %>
+            </li>
+          </ul>
+        </nav>
+      <% end %>
     </div>
   <% end %>
-</div>
+<% end %>
 
 <div class="card shadow-sm">
   <div class="card-header bg-white py-3">
