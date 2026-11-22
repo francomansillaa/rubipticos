@@ -28,9 +28,18 @@ class AverageSolveTimeByCrypticTypeQueryTest < ActiveSupport::TestCase
     assert_nil row
   end
 
+  test "includes a blocked player's resolved game in the average" do
+    player = create_player(blocked: true)
+    solve_game!(player: player, cryptic_type: "charada", elapsed_seconds: 80)
+
+    row = AverageSolveTimeByCrypticTypeQuery.call.find { |row| row.cryptic_type == "charada" }
+
+    assert_equal 80, row.avg_seconds
+  end
+
   private
-    def create_player
-      Player.create!(name: "Jugador #{SecureRandom.hex(4)}")
+    def create_player(blocked: false)
+      Player.create!(name: "Jugador #{SecureRandom.hex(4)}", blocked: blocked)
     end
 
     def solve_game!(player:, cryptic_type:, elapsed_seconds:)

@@ -57,9 +57,18 @@ class MostPlayedCrypticTypeQueryTest < ActiveSupport::TestCase
     assert_equal 1, result.rows.find { |row| row.cryptic_type == "homofono" }.games_count
   end
 
+  test "counts a blocked player's game" do
+    player = create_player(blocked: true)
+    create_started_game!(player: player, cryptic_type: "inversion", started_at: 1.day.ago)
+
+    rows = MostPlayedCrypticTypeQuery.call(days: 30).rows
+
+    assert_equal 1, rows.find { |row| row.cryptic_type == "inversion" }.games_count
+  end
+
   private
-    def create_player
-      Player.create!(name: "Jugador #{SecureRandom.hex(4)}")
+    def create_player(blocked: false)
+      Player.create!(name: "Jugador #{SecureRandom.hex(4)}", blocked: blocked)
     end
 
     def create_started_game!(player:, cryptic_type:, started_at:)
