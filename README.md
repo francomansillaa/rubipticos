@@ -211,13 +211,6 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 
 * **Sincronización con la API de la cátedra:**
     * Los crípticos se identifican por su `source_id`. Al sincronizar, los existentes se actualizan sin perder historial de partidas; los que dejan de venir en la fuente externa se marcan como inactivos (`active: false`) en lugar de eliminarse, y los registros inválidos se rechazan dejando traza en el reporte de `Synchronization`.
-## ❓ Decisiones pendientes de consulta
-
-Estas decisiones de diseño todavía no están definidas y se consultan a la cátedra. Hasta tener esa respuesta, rige el comportamiento actual del código.
-
-* **Crípticos elegibles del día en el sorteo común:** falta definir si los crípticos marcados como elegibles para el juego diario participan también del sorteo común de crípticos (el de las partidas de práctica) o si quedan reservados exclusivamente para la partida diaria.
-
-* **Piso de 10 puntos al duplicar el puntaje del críptico del día:** falta definir cómo se aplica el piso de 10 puntos cuando se duplica el puntaje del críptico del día, es decir si el piso se aplica antes de duplicar, después de duplicar, o si actúa como mínimo sobre el resultado final.
 
 ## 👥 Equipo de Desarrollo
 
