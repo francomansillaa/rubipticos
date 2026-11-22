@@ -45,7 +45,7 @@
 
       <div class="row g-2 align-items-end mt-2">
         <div class="col-12 col-sm-6 col-md-2">
-          <%= label_tag :per_page, t(".filters.per_page"), class: "form-label" %>
+          <%= label_tag :per_page, t("admin.shared.per_page.label"), class: "form-label" %>
           <%= select_tag :per_page, options_for_select(per_page_options, @pagination.per_page), class: "form-select form-select-sm", form: "cryptics_filters", data: { controller: "auto-submit", action: "change->auto-submit#submit" } %>
         </div>
       </div>

@@ -334,6 +334,7 @@ es:
         showing: "Mostrando %{first} a %{last} de %{total}"
       per_page:
         all: Todos
+        label: Por página
     cryptics:
       no_data: "-"
       index:
@@ -348,7 +349,6 @@ es:
           all: Todos
           submit: Filtrar
           clear: Limpiar
-          per_page: Por página
         status:
           active: Activo
           inactive: Inactivo
@@ -427,7 +427,6 @@ es:
           email: Correo electrónico
           all: Todos
           clear: Limpiar
-          per_page: Por página
         columns:
           email_address: Correo electrónico
           role: Rol

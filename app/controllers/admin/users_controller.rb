@@ -1,6 +1,7 @@
 module Admin
   class UsersController < BaseController
     include Filterable
+    include Paginatable
 
     USER_ATTRIBUTES = %i[ email_address password password_confirmation role ].freeze
     FILTERS = %i[ role active email ].freeze
@@ -10,8 +11,7 @@ module Admin
     def index
       @filters = filters_from(FILTERS)
       scope = User.filtered_by(@filters).order(:email_address)
-      pagination_params = params.permit(:page, :per_page)
-      @pagination = Pagination.new(total: scope.count, page: pagination_params[:page], per_page: pagination_params[:per_page])
+      @pagination = paginate(scope)
       @users = @pagination.apply(scope)
     end
 

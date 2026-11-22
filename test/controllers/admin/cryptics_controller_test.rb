@@ -53,6 +53,14 @@ module Admin
       assert_select "td", text: "ac-filter"
     end
 
+    test "responds with bad request when a filter value is an array" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(filters: { difficulty: [ "facil" ] })
+
+      assert_response :bad_request
+    end
+
     test "responds with bad request when filter params are malformed" do
       sign_in_as(@admin)
 
