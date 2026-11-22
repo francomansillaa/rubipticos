@@ -46,6 +46,18 @@ class DailyGameStarterTest < ActiveSupport::TestCase
     assert_nil result.game
   end
 
+  test "returns already_played_daily when the player surrendered today's cryptic" do
+    daily_cryptic = create_cryptic!(source_id: "daily-starter-6", answer: "MATE", daily_eligible: true)
+    players(:bruno).games.create!(cryptic: daily_cryptic, status: :surrendered, started_at: Time.current,
+                                   finished_at: Time.current, points: 0)
+
+    result = DailyGameStarter.call(player: players(:bruno))
+
+    assert_not result.success?
+    assert_equal :already_played_daily, result.error
+    assert_nil result.game
+  end
+
   test "returns already_played_daily on a concurrent race for the same cryptic" do
     daily_cryptic = create_cryptic!(source_id: "daily-starter-4", answer: "MATE", daily_eligible: true)
     player = players(:bruno)

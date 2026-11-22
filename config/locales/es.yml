@@ -3,6 +3,8 @@ es:
     name: Rubípticos
   activerecord:
     attributes:
+      blocked_name:
+        name: Nombre
       player:
         name: Nombre
       attempt:
@@ -20,6 +22,12 @@ es:
         hint: Pista
         explanation: Explicación
         author: Autor
+      user:
+        email_address: Correo electrónico
+        role: Rol
+        password: Contraseña
+        password_confirmation: Confirmación de contraseña
+        active: Activo
       setting:
         source_url: URL de la fuente del catálogo
         welcome_text: Texto de bienvenida
@@ -49,6 +57,14 @@ es:
           attributes:
             base:
               open_game_already_exists: ya tenés una partida sin terminar
+        user:
+          attributes:
+            base:
+              last_active_admin: no se puede desactivar ni quitar el rol al último administrador activo
+  users:
+    roles:
+      admin: Administrador
+      score_editor: Editor de puntajes
   cryptics:
     difficulties:
       facil: Fácil
@@ -203,10 +219,14 @@ es:
   admin:
     title: Panel de Administración
     navigation:
+      players: Jugadores
       dashboard: Inicio
       scorings: Puntajes y multiplicadores
       back_to_site: Volver al sitio
+      sign_out: Cerrar sesión
+      cryptics: Crípticos
       statistics: Estadísticas
+      users: Usuarios
       synchronizations: Sincronización
     authorization:
       forbidden: No tenés permiso para acceder a esa sección.
@@ -247,6 +267,51 @@ es:
           missing_source_url: Falta configurar la URL de la fuente de crípticos.
           fetch_failed: No se pudo conectar con la fuente. No se modificó nada.
           invalid_catalog: La fuente devolvió un catálogo inválido. No se modificó nada.
+    players:
+      index:
+        title: Jugadores
+        subtitle: Consultá puntajes, rachas, moderá nombres y administrá la tabla de posiciones.
+        last_reset: "Último reinicio de la tabla: %{date}"
+        reset_leaderboard: Reiniciar tabla de posiciones
+        reset_confirm: "¿Seguro que querés reiniciar la tabla de posiciones? Los puntajes anteriores dejarán de contar en el ranking."
+        players_heading: Jugadores registrados
+        empty_players: Todavía no hay jugadores registrados.
+        columns:
+          name: Nombre
+          points: Puntaje
+          current_streak: Racha actual
+          best_streak: Mejor racha
+          status: Estado en ranking
+          actions: Acciones
+        statuses:
+          visible: Visible
+          hidden: Oculto
+        actions:
+          hide: Ocultar del ranking
+          unhide: Mostrar en ranking
+          block_name: Bloquear nombre
+          block_name_confirm: "¿Seguro que querés bloquear el nombre «%{name}»? El jugador dejará de aparecer en el ranking y nadie podrá volver a usarlo."
+          unblock_name: Quitar bloqueo
+        blocked_names_heading: Nombres bloqueados
+        blocked_name_label: Nombre a bloquear
+        blocked_name_placeholder: Ej. palabra ofensiva
+        add_blocked_name: Bloquear nombre
+        empty_blocked_names: No hay nombres bloqueados.
+        blocked_columns:
+          name: Nombre bloqueado
+          actions: Acciones
+      hide:
+        notice: "El jugador %{name} quedó oculto del ranking."
+      unhide:
+        notice: "El jugador %{name} vuelve a mostrarse en el ranking."
+      reset_leaderboard:
+        notice: Se reinició la tabla de posiciones.
+    blocked_names:
+      create:
+        notice: "Se bloqueó el nombre «%{name}»."
+        already_blocked: "El nombre «%{name}» ya estaba bloqueado."
+      destroy:
+        notice: "Se quitó el bloqueo de «%{name}»."
     dashboard:
       show:
         title: Inicio de Administración
@@ -262,6 +327,51 @@ es:
       update:
         updated: Configuración general actualizada correctamente.
         invalid: No se pudo guardar la configuración. Revisá los datos ingresados.
+    cryptics:
+      no_data: "-"
+      index:
+        title: Crípticos
+        subtitle: Catálogo de crípticos con sus estadísticas de juego.
+        empty: No hay crípticos que coincidan con los filtros.
+        filters:
+          difficulty: Dificultad
+          type: Tipo
+          status: Estado
+          origin: Origen
+          all: Todos
+          submit: Filtrar
+          clear: Limpiar
+          per_page: Por página
+        status:
+          active: Activo
+          inactive: Inactivo
+        daily_yes: "Sí"
+        daily_no: "No"
+        columns:
+          source_id: Identificador
+          statement: Enunciado
+          type: Tipo
+          difficulty: Dificultad
+          origin: Origen
+          status: Estado
+          daily: Del día
+          played: Veces jugado
+          solved: Resuelto
+          average_time: Tiempo promedio
+          actions: Acciones
+        columns_label: Columnas
+        pagination:
+          aria_label: Paginado
+          previous: Anterior
+          next: Siguiente
+          showing: "Mostrando %{first} a %{last} de %{total}"
+        activate: Activar
+        deactivate: Desactivar
+        mark_daily: Marcar para el día
+        unmark_daily: Quitar del día
+      update:
+        updated: "El críptico %{source_id} se actualizó."
+        failure: "No se pudo actualizar el críptico %{source_id}."
     scorings:
       show:
         title: Puntajes y multiplicadores
@@ -300,6 +410,52 @@ es:
           columns:
             type: Tipo
             avg_seconds: Tiempo promedio
+    users:
+      form:
+        password_hint: Dejá estos campos en blanco si no querés cambiar la contraseña.
+        cancel: Cancelar
+      index:
+        title: Usuarios del panel
+        subtitle: Administración de cuentas, roles y estado de acceso.
+        new_user: Nuevo usuario
+        empty: No hay usuarios que coincidan con los filtros.
+        filters:
+          role: Rol
+          status: Estado
+          email: Correo electrónico
+          all: Todos
+          clear: Limpiar
+          per_page: Por página
+        columns:
+          email_address: Correo electrónico
+          role: Rol
+          status: Estado
+          actions: Acciones
+        statuses:
+          active: Activo
+          inactive: Inactivo
+        actions:
+          edit: Editar
+          deactivate: Desactivar
+          activate: Activar
+        confirm_deactivate: "¿Seguro que querés desactivar a %{email}?"
+        pagination:
+          aria_label: Paginado
+          previous: Anterior
+          next: Siguiente
+          showing: "Mostrando %{first} a %{last} de %{total}"
+      new:
+        title: Nuevo usuario
+      edit:
+        title: Editar usuario
+      create:
+        notice: Usuario creado correctamente.
+      update:
+        notice: Usuario actualizado correctamente.
+      deactivate:
+        notice: Usuario desactivado correctamente.
+      activate:
+        notice: Usuario reactivado correctamente.
   streaks:
     show:
       title: Mi racha
@@ -429,6 +585,12 @@ es:
     create:
       invalid_credentials: Correo electrónico o contraseña incorrectos.
       rate_limited: Demasiados intentos. Probá de nuevo en unos minutos.
+      inactive_account: Tu cuenta está desactivada.
+  helpers:
+    submit:
+      user:
+        create: Crear usuario
+        update: Guardar cambios
   time:
     formats:
       admin: "%d/%m/%Y %H:%M"

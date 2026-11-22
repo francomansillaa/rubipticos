@@ -1,25 +1,178 @@
 start: welcome
+
 nodes:
   welcome:
-    message: "¡Hola! Soy el asistente de reglas de Rubípticos. Elegí un tema para aprender más:"
+    message: "¡Hola! Soy el asistente de reglas de Rubípticos. Elegí un tema para aprender cómo jugar:"
     options:
       - label: "¿Qué es un críptico?"
         next: what_is_cryptic
+      - label: "Partes del enunciado"
+        next: statement_parts
+      - label: "Tipos de críptico (13)"
+        next: cryptic_types
       - label: "¿Cómo se calculan los puntos?"
         next: scoring
       - label: "¿Cómo funcionan las pistas?"
         next: hints
       - label: "¿Cómo funciona la racha?"
         next: streaks
+      - label: "Intentos, rendirse y críptico del día"
+        next: gameplay_rules
+
   what_is_cryptic:
-    message: "Un críptico es una frase que esconde la respuesta de dos maneras a la vez: una parte es una definición común de la respuesta, y la otra es un juego de palabras que te permite armarla letra por letra."
-    options: []
+    message: "Un críptico es un acertijo en una sola frase que apunta a la misma palabra desde dos caminos a la vez: una definición directa (como en un crucigrama tradicional) y un juego de palabras que te indica qué operación hacer con las letras para construir la solución."
+    options:
+      - label: "Ver las partes del enunciado"
+        next: statement_parts
+      - label: "Explorar los 13 tipos de críptico"
+        next: cryptic_types
+
+  statement_parts:
+    message: "Todo enunciado críptico tiene tres componentes clave (salvo la doble definición, que usa dos definiciones):\n1) Definición: suele ir al principio o al final y significa lo mismo que la respuesta.\n2) Indicador: palabra o frase que avisa qué truco aplicar (mezclar, invertir, quitar letras, etc.).\n3) Material: las letras o palabras sobre las que se aplica ese truco.\nAl final, entre paréntesis, aparece la longitud de la respuesta, por ejemplo (4).\n\nEjemplo: «Deporte a caballo con OLOP al revés (4)».\n• Definición: «Deporte a caballo»\n• Indicador: «al revés» (inversión)\n• Material: «OLOP» → POLO."
+    options:
+      - label: "¿Qué es un críptico?"
+        next: what_is_cryptic
+      - label: "Ver los 13 tipos de críptico"
+        next: cryptic_types
+
+  cryptic_types:
+    message: "En Rubípticos hay 13 tipos de críptico según el mecanismo del juego de palabras. Elegí uno para ver cómo funciona con un ejemplo:"
+    options:
+      - label: "1. Anagrama"
+        next: type_anagrama
+      - label: "2. Oculta"
+        next: type_oculta
+      - label: "3. Charada"
+        next: type_charada
+      - label: "4. Contenedor"
+        next: type_contenedor
+      - label: "5. Inversión"
+        next: type_inversion
+      - label: "6. Supresión"
+        next: type_supresion
+      - label: "7. Homófono"
+        next: type_homofono
+      - label: "8. Doble definición"
+        next: type_doble_definicion
+      - label: "9. Iniciales"
+        next: type_iniciales
+      - label: "10. Finales"
+        next: type_finales
+      - label: "11. Sustitución"
+        next: type_sustitucion
+      - label: "12. Símbolos"
+        next: type_simbolos
+      - label: "13. Combinada"
+        next: type_combinada
+
+  type_anagrama:
+    message: "Anagrama: reordena todas las letras del material cuando aparece un indicador de mezcla (loco, revuelto, agitado, desordenado).\n\nEjemplo: «Fruta cítrica con MALI agitado (4)»\n• Definición: Fruta cítrica\n• Indicador: agitado\n• Material: MALI → LIMA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_oculta:
+    message: "Oculta: la respuesta está escrita de corrido y sin alterar su orden dentro de palabras consecutivas del enunciado.\n\nEjemplo: «Árbol escondido en el parque pinocho (4)»\n• Definición: Árbol\n• Indicador: escondido en\n• Material: parque PINOcho → PINO."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_charada:
+    message: "Charada: une en secuencia dos o más piezas o palabras cortas para formar la respuesta completa.\n\nEjemplo: «Insecto formado por MAR, I y POSA (8)»\n• Definición: Insecto\n• Indicador: formado por\n• Material: MAR + I + POSA → MARIPOSA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_contenedor:
+    message: "Contenedor: inserta un bloque de letras dentro de otro siguiendo un indicador de inclusión (en, dentro de, rodeado por, mete).\n\nEjemplo: «Ave cuando PA mete AT dentro (4)»\n• Definición: Ave\n• Indicador: mete ... dentro\n• Material: P + AT + A → PATA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_inversion:
+    message: "Inversión: da vuelta las letras del material de derecha a izquierda (al revés, regresa, vuelve, sube).\n\nEjemplo: «Fruto seco que regresa de ZEUN (4)»\n• Definición: Fruto seco\n• Indicador: que regresa\n• Material: ZEUN al revés → NUEZ."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_supresion:
+    message: "Supresión: elimina la primera, la última o una letra interna de una palabra base según el indicador (sin cabeza, sin cola, pierde el centro).\n\nEjemplo: «Instrumento para bogar al quitarle la cola a REMOS (4)»\n• Definición: Instrumento para bogar\n• Indicador: al quitarle la cola\n• Material: REMOS sin la S → REMO."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_homofono:
+    message: "Homófono: la respuesta suena igual al pronunciarse en voz alta que otra palabra indicada en el enunciado (suena como, dicen, al oído).\n\nEjemplo: «Saludo que suena como una onda del mar (4)»\n• Definición: Saludo\n• Indicador: que suena como\n• Material: OLA → HOLA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_doble_definicion:
+    message: "Doble definición: no tiene indicador ni juego de letras. Presenta dos significados distintos de la misma palabra.\n\nEjemplo: «Árbol tropical o parte interior de la mano (5)»\n• Definición 1: Árbol tropical\n• Definición 2: Parte interior de la mano\n• Respuesta: PALMA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_iniciales:
+    message: "Iniciales: toma únicamente la primera letra de cada palabra del fragmento señalado (principios de, cabezas de, iniciales de).\n\nEjemplo: «Astro nocturno con iniciales de luz única negra azul (4)»\n• Definición: Astro nocturno\n• Indicador: iniciales de\n• Material: Luz Única Negra Azul → LUNA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_finales:
+    message: "Finales: toma la última letra de cada palabra del fragmento señalado en orden (colas de, finales de, extremos derechos de).\n\nEjemplo: «Metal precioso con finales de alto, mar y vino (3)»\n• Definición: Metal precioso\n• Indicador: finales de\n• Material: altO, maR, vinO → ORO."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_sustitucion:
+    message: "Sustitución: cambia una letra o grupo de letras por otro dentro de una palabra conocida.\n\nEjemplo: «Vestimenta tras cambiar la S de SOPA por R (4)»\n• Definición: Vestimenta\n• Indicador: tras cambiar la S ... por R\n• Material: SOPA → ROPA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_simbolos:
+    message: "Símbolos: emplea abreviaturas conocidas, números romanos, puntos cardinales o símbolos químicos (por ejemplo, Sur = S, Oxígeno = O, mil = M).\n\nEjemplo: «Afirmación formada por Sur e Yodo (2)»\n• Definición: Afirmación\n• Indicador: formada por\n• Material: Sur (S) + Yodo (I) → SÍ."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
+  type_combinada:
+    message: "Combinada: encadena dos o más mecanismos distintos en un mismo enunciado (por ejemplo, inicial + inversión).\n\nEjemplo: «Ciudad italiana con inicial de rey y AMO al revés (4)»\n• Definición: Ciudad italiana\n• Mecanismo 1: inicial de Rey → R\n• Mecanismo 2: AMO al revés → OMA\n• Respuesta: ROMA."
+    options:
+      - label: "Ver otros tipos de críptico"
+        next: cryptic_types
+
   scoring:
-    message: "Ganás más puntos cuanto más rápido resolvés, cuantas menos pistas usás y si no cortás tu racha. El tipo de críptico y su dificultad determinan los puntos base, y si te rendís no sumás puntos."
-    options: []
+    message: "Fórmula de puntaje:\npuntos = base × tiempo × pistas × racha (mínimo 10 puntos por partida resuelta; 0 si te rendís o agotás intentos).\n\n• Base: puntaje del tipo de críptico × multiplicador de dificultad (inicialmente ×1 Fácil, ×2 Medio, ×3 Avanzado).\n• Tiempo: si resolvés dentro del tiempo de referencia (60s, 180s o 300s), el factor es 1. Si tardás más, baja proporcionalmente hasta un piso de 0,25.\n• Pistas: cada pista resta 0,20 al factor (de 1,0 con 0 pistas hasta 0,2 con 4 pistas).\n• Racha: suma +0,05 por día consecutivo, hasta un máximo de 1,50 a los 10 días."
+    options:
+      - label: "¿Cómo funcionan las pistas?"
+        next: hints
+      - label: "¿Cómo funciona la racha?"
+        next: streaks
+      - label: "Críptico del día (doble puntaje)"
+        next: gameplay_rules
+
   hints:
-    message: "Tenés 4 pistas disponibles, en este orden: el tipo de críptico, su definición, el indicador y material del juego de palabras, y una ayuda extra. Cada pista que usás reduce los puntos que podés ganar."
-    options: []
+    message: "Podés pedir hasta 4 pistas escalonadas en orden durante la partida:\n1) Tipo de críptico.\n2) Definición resaltada en el enunciado.\n3) Indicador y material resaltados (en doble definición, aclara que solo hay dos definiciones).\n4) Ayuda textual adicional.\n\nCada pista pedida resta 0,20 al factor de pistas de esa partida (de 1,0 sin pistas hasta 0,2 con 4 pistas)."
+    options:
+      - label: "¿Cómo se calculan los puntos?"
+        next: scoring
+      - label: "Partes del enunciado"
+        next: statement_parts
+
   streaks:
-    message: "Tu racha cuenta los días consecutivos en los que resolvés al menos un críptico. Se reinicia si pasa un día completo sin resolver ninguno, pero resolver varios el mismo día no la hace crecer más rápido."
-    options: []
+    message: "La racha mide cuántos días calendario consecutivos (hora de Argentina) resolviste al menos un críptico.\n\n• Resolver varios crípticos el mismo día suma puntos para la tabla, pero no duplica la racha.\n• Rendirse o fallar una partida no corta la racha en el momento.\n• Solo se reinicia a 0 si pasa un día calendario completo sin resolver ningún críptico."
+    options:
+      - label: "¿Cómo se calculan los puntos?"
+        next: scoring
+      - label: "Intentos, rendirse y críptico del día"
+        next: gameplay_rules
+
+  gameplay_rules:
+    message: "• Intentos: tenés hasta 5 intentos por partida. No importan mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N.\n• Rendirse: podés rendirte cuando quieras para ver la respuesta y su explicación completa (suma 0 puntos).\n• Partida pendiente: solo podés tener una partida en curso a la vez.\n• Críptico del día: es el mismo para todos cada día y otorga el doble de puntos."
+    options:
+      - label: "¿Cómo se calculan los puntos?"
+        next: scoring
+      - label: "¿Cómo funciona la racha?"
+        next: streaks

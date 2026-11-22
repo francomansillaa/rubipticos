@@ -184,6 +184,16 @@ class CrypticTest < ActiveSupport::TestCase
     assert_includes Cryptic.unplayed_by(players(:ana)), cryptics(:facil_dos)
   end
 
+  test "unplayed_by excludes a cryptic whose game ended in surrendered" do
+    player = Player.create!(token: "unplayed-by-surrendered", name: "Jugador Rendido")
+    cryptic = build_cryptic(source_id: "unplayed-by-surrendered")
+    cryptic.save!
+    player.games.create!(cryptic: cryptic, status: :surrendered, started_at: Time.current,
+                          finished_at: Time.current, points: 0)
+
+    assert_not_includes Cryptic.unplayed_by(player), cryptic
+  end
+
   test "destroying a cryptic with games is restricted" do
     assert_raises(ActiveRecord::DeleteRestrictionError) { cryptics(:facil).destroy! }
   end

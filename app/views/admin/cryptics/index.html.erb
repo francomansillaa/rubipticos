@@ -1,0 +1,137 @@
+<h1 class="fw-bold mb-3"><%= t(".title") %></h1>
+<p class="text-muted"><%= t(".subtitle") %></p>
+
+<div data-controller="columns">
+  <%= turbo_frame_tag "cryptics", data: { turbo_action: "advance" } do %>
+    <div class="mb-4">
+      <%= form_with url: admin_cryptics_path, method: :get, id: "cryptics_filters", data: { controller: "auto-submit" } do %>
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-sm-6 col-md-2">
+            <%= label_tag :difficulty, t(".filters.difficulty"), class: "form-label" %>
+            <%= select_tag :difficulty, options_for_select(difficulty_options, @filters[:difficulty]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          </div>
+          <div class="col-12 col-sm-6 col-md-2">
+            <%= label_tag :cryptic_type, t(".filters.type"), class: "form-label" %>
+            <%= select_tag :cryptic_type, options_for_select(type_options, @filters[:cryptic_type]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          </div>
+          <div class="col-12 col-sm-6 col-md-2">
+            <%= label_tag :status, t(".filters.status"), class: "form-label" %>
+            <%= select_tag :status, options_for_select(status_options, @filters[:status]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          </div>
+          <div class="col-12 col-sm-6 col-md-2">
+            <%= label_tag :author, t(".filters.origin"), class: "form-label" %>
+            <%= select_tag :author, options_for_select(@authors, @filters[:author]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          </div>
+          <div class="col-12 col-md-4 d-flex justify-content-md-end align-items-end gap-2">
+            <div class="dropdown">
+              <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                <%= t(".columns_label") %>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end p-2 admin-columns-menu">
+                <% toggleable_columns.each do |column| %>
+                  <li class="form-check form-switch">
+                    <%= check_box_tag "column_#{column}", "1", !column_hidden_by_default?(column), class: "form-check-input", role: "switch", name: nil, data: { columns_target: "checkbox", column: column, action: "change->columns#toggle" } %>
+                    <%= label_tag "column_#{column}", t(".columns.#{column}"), class: "form-check-label" %>
+                  </li>
+                <% end %>
+              </ul>
+            </div>
+            <% if filters_active?(@filters) %>
+              <%= link_to t(".filters.clear"), admin_cryptics_path, class: "btn btn-outline-secondary btn-sm" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="row g-2 align-items-end mt-2">
+        <div class="col-12 col-sm-6 col-md-2">
+          <%= label_tag :per_page, t(".filters.per_page"), class: "form-label" %>
+          <%= select_tag :per_page, options_for_select(per_page_options, @pagination.per_page), class: "form-select form-select-sm", form: "cryptics_filters", data: { controller: "auto-submit", action: "change->auto-submit#submit" } %>
+        </div>
+      </div>
+    </div>
+
+    <% if @cryptics.empty? %>
+      <p class="text-muted"><%= t(".empty") %></p>
+    <% else %>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle bg-white">
+          <thead>
+            <tr>
+              <th data-column="source_id"><%= t(".columns.source_id") %></th>
+              <th data-column="statement"><%= t(".columns.statement") %></th>
+              <th data-column="type" class="<%= column_classes(:type) %>"><%= t(".columns.type") %></th>
+              <th data-column="difficulty" class="<%= column_classes(:difficulty) %>"><%= t(".columns.difficulty") %></th>
+              <th data-column="origin" class="<%= column_classes(:origin) %>"><%= t(".columns.origin") %></th>
+              <th data-column="status" class="<%= column_classes(:status) %>"><%= t(".columns.status") %></th>
+              <th data-column="daily" class="<%= column_classes(:daily) %>"><%= t(".columns.daily") %></th>
+              <th data-column="played" class="<%= column_classes(:played) %>"><%= t(".columns.played") %></th>
+              <th data-column="solved" class="<%= column_classes(:solved) %>"><%= t(".columns.solved") %></th>
+              <th data-column="average_time" class="<%= column_classes(:average_time) %>"><%= t(".columns.average_time") %></th>
+              <th data-column="actions"><%= t(".columns.actions") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @cryptics.each do |cryptic| %>
+              <% stats = @stats[cryptic.id] %>
+              <tr>
+                <td data-column="source_id"><%= cryptic.source_id %></td>
+                <td data-column="statement"><%= truncate(cryptic.statement, length: 70) %></td>
+                <td data-column="type" class="<%= column_classes(:type) %>"><%= t("cryptics.types.#{cryptic.cryptic_type}") %></td>
+                <td data-column="difficulty" class="<%= column_classes(:difficulty) %>"><%= cryptic.difficulty.presence && t("cryptics.difficulties.#{cryptic.difficulty}") %></td>
+                <td data-column="origin" class="<%= column_classes(:origin) %>"><%= cryptic.author %></td>
+                <td data-column="status" class="<%= column_classes(:status) %>">
+                  <span class="badge <%= cryptic.active? ? "text-bg-success" : "text-bg-secondary" %>">
+                    <%= t(".status.#{cryptic.active? ? "active" : "inactive"}") %>
+                  </span>
+                </td>
+                <td data-column="daily" class="<%= column_classes(:daily) %>"><%= cryptic.daily_eligible? ? t(".daily_yes") : t(".daily_no") %></td>
+                <td data-column="played" class="<%= column_classes(:played) %>"><%= stats&.played_count || 0 %></td>
+                <td data-column="solved" class="<%= column_classes(:solved) %>"><%= solved_percentage_label(stats) %></td>
+                <td data-column="average_time" class="<%= column_classes(:average_time) %>"><%= average_time_label(stats) %></td>
+                <td data-column="actions" class="<%= column_classes(:actions) %>">
+                  <%= button_to t(cryptic.active? ? ".deactivate" : ".activate"), admin_cryptic_path(cryptic), method: :patch, params: { cryptic: { active: !cryptic.active? } }, class: "btn btn-sm btn-outline-secondary mb-1 me-1", form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+                  <%= button_to t(cryptic.daily_eligible? ? ".unmark_daily" : ".mark_daily"), admin_cryptic_path(cryptic), method: :patch, params: { cryptic: { daily_eligible: !cryptic.daily_eligible? } }, class: "btn btn-sm btn-outline-primary mb-1", form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <p class="text-muted mb-0"><%= t(".pagination.showing", first: @pagination.first_item, last: @pagination.last_item, total: @pagination.total) %></p>
+
+        <% if @pagination.paginated? %>
+          <nav aria-label="<%= t(".pagination.aria_label") %>">
+            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
+              <li class="page-item <%= "disabled" if @pagination.page == 1 %>">
+                <% if @pagination.page == 1 %>
+                  <span class="page-link"><%= t(".pagination.previous") %></span>
+                <% else %>
+                  <%= link_to t(".pagination.previous"), pagination_path(@filters, @pagination.per_page, @pagination.page - 1), class: "page-link", aria: { label: t(".pagination.previous") } %>
+                <% end %>
+              </li>
+              <% @pagination.page_window.each do |item| %>
+                <% if item == :gap %>
+                  <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                <% elsif item == @pagination.page %>
+                  <li class="page-item active" aria-current="page"><span class="page-link"><%= item %></span></li>
+                <% else %>
+                  <li class="page-item"><%= link_to item, pagination_path(@filters, @pagination.per_page, item), class: "page-link" %></li>
+                <% end %>
+              <% end %>
+              <li class="page-item <%= "disabled" if @pagination.page == @pagination.total_pages %>">
+                <% if @pagination.page == @pagination.total_pages %>
+                  <span class="page-link"><%= t(".pagination.next") %></span>
+                <% else %>
+                  <%= link_to t(".pagination.next"), pagination_path(@filters, @pagination.per_page, @pagination.page + 1), class: "page-link", aria: { label: t(".pagination.next") } %>
+                <% end %>
+              </li>
+            </ul>
+          </nav>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

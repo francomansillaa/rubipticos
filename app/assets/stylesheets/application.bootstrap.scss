@@ -1,2 +1,10 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
+
+main {
+  overflow-wrap: break-word;
+}
+
+.admin-columns-menu {
+  min-width: 13rem;
+}
