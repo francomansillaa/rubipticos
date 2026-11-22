@@ -99,7 +99,8 @@ yarn watch:css
 ```
 
 Una vez en marcha, accede desde tu navegador web a:
-👉 http://localhost:3000
+- **Sitio público:** http://localhost:3000
+- **Panel de administración:** http://localhost:3000/admin
 
 ## 🧪 Pruebas
 
@@ -132,6 +133,8 @@ bin/rubocop -A
 ```
 
 ## 🔐 Credenciales y Datos de Prueba
+
+El sitio público no tiene un enlace al panel de administración. Para ingresar, accedé manualmente a la ruta **`/admin`** (`http://localhost:3000/admin`).
 
 Al ejecutar `bin/rails db:prepare` sobre una base nueva, `bin/rails db:seed` o `bin/rails db:reset`, se crean los siguientes usuarios del backend:
 
