@@ -1,0 +1,33 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+  <p class="text-muted mb-0"><%= t(".showing", first: pagination.first_item, last: pagination.last_item, total: pagination.total) %></p>
+
+  <% if pagination.paginated? %>
+    <nav aria-label="<%= t(".aria_label") %>">
+      <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
+        <li class="page-item <%= "disabled" if pagination.page == 1 %>">
+          <% if pagination.page == 1 %>
+            <span class="page-link"><%= t(".previous") %></span>
+          <% else %>
+            <%= link_to t(".previous"), listing_path(filters: filters, per_page: pagination.per_page, page: pagination.page - 1), class: "page-link", aria: { label: t(".previous") } %>
+          <% end %>
+        </li>
+        <% pagination.page_window.each do |item| %>
+          <% if item == :gap %>
+            <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+          <% elsif item == pagination.page %>
+            <li class="page-item active" aria-current="page"><span class="page-link"><%= item %></span></li>
+          <% else %>
+            <li class="page-item"><%= link_to item, listing_path(filters: filters, per_page: pagination.per_page, page: item), class: "page-link" %></li>
+          <% end %>
+        <% end %>
+        <li class="page-item <%= "disabled" if pagination.page == pagination.total_pages %>">
+          <% if pagination.page == pagination.total_pages %>
+            <span class="page-link"><%= t(".next") %></span>
+          <% else %>
+            <%= link_to t(".next"), listing_path(filters: filters, per_page: pagination.per_page, page: pagination.page + 1), class: "page-link", aria: { label: t(".next") } %>
+          <% end %>
+        </li>
+      </ul>
+    </nav>
+  <% end %>
+</div>

@@ -7,20 +7,16 @@
       <%= form_with url: admin_cryptics_path, method: :get, id: "cryptics_filters", data: { controller: "auto-submit" } do %>
         <div class="row g-2 align-items-end">
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag :difficulty, t(".filters.difficulty"), class: "form-label" %>
-            <%= select_tag :difficulty, options_for_select(difficulty_options, @filters[:difficulty]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:difficulty, difficulty_options, @filters[:difficulty], t(".filters.difficulty")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag :cryptic_type, t(".filters.type"), class: "form-label" %>
-            <%= select_tag :cryptic_type, options_for_select(type_options, @filters[:cryptic_type]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:cryptic_type, type_options, @filters[:cryptic_type], t(".filters.type")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag :status, t(".filters.status"), class: "form-label" %>
-            <%= select_tag :status, options_for_select(status_options, @filters[:status]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:status, status_options, @filters[:status], t(".filters.status")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag :author, t(".filters.origin"), class: "form-label" %>
-            <%= select_tag :author, options_for_select(@authors, @filters[:author]), include_blank: t(".filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:author, @authors, @filters[:author], t(".filters.origin")) %>
           </div>
           <div class="col-12 col-md-4 d-flex justify-content-md-end align-items-end gap-2">
             <div class="dropdown">
@@ -36,19 +32,12 @@
                 <% end %>
               </ul>
             </div>
-            <% if filters_active?(@filters) %>
-              <%= link_to t(".filters.clear"), admin_cryptics_path, class: "btn btn-outline-secondary btn-sm" %>
-            <% end %>
+            <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_cryptics_path %>
           </div>
         </div>
       <% end %>
 
-      <div class="row g-2 align-items-end mt-2">
-        <div class="col-12 col-sm-6 col-md-2">
-          <%= label_tag :per_page, t(".filters.per_page"), class: "form-label" %>
-          <%= select_tag :per_page, options_for_select(per_page_options, @pagination.per_page), class: "form-select form-select-sm", form: "cryptics_filters", data: { controller: "auto-submit", action: "change->auto-submit#submit" } %>
-        </div>
-      </div>
+      <%= render "admin/shared/per_page_select", form_id: "cryptics_filters", pagination: @pagination %>
     </div>
 
     <% if @cryptics.empty? %>
@@ -99,39 +88,7 @@
         </table>
       </div>
 
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-        <p class="text-muted mb-0"><%= t(".pagination.showing", first: @pagination.first_item, last: @pagination.last_item, total: @pagination.total) %></p>
-
-        <% if @pagination.paginated? %>
-          <nav aria-label="<%= t(".pagination.aria_label") %>">
-            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-              <li class="page-item <%= "disabled" if @pagination.page == 1 %>">
-                <% if @pagination.page == 1 %>
-                  <span class="page-link"><%= t(".pagination.previous") %></span>
-                <% else %>
-                  <%= link_to t(".pagination.previous"), pagination_path(@filters, @pagination.per_page, @pagination.page - 1), class: "page-link", aria: { label: t(".pagination.previous") } %>
-                <% end %>
-              </li>
-              <% @pagination.page_window.each do |item| %>
-                <% if item == :gap %>
-                  <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
-                <% elsif item == @pagination.page %>
-                  <li class="page-item active" aria-current="page"><span class="page-link"><%= item %></span></li>
-                <% else %>
-                  <li class="page-item"><%= link_to item, pagination_path(@filters, @pagination.per_page, item), class: "page-link" %></li>
-                <% end %>
-              <% end %>
-              <li class="page-item <%= "disabled" if @pagination.page == @pagination.total_pages %>">
-                <% if @pagination.page == @pagination.total_pages %>
-                  <span class="page-link"><%= t(".pagination.next") %></span>
-                <% else %>
-                  <%= link_to t(".pagination.next"), pagination_path(@filters, @pagination.per_page, @pagination.page + 1), class: "page-link", aria: { label: t(".pagination.next") } %>
-                <% end %>
-              </li>
-            </ul>
-          </nav>
-        <% end %>
-      </div>
+      <%= render "admin/shared/pagination", pagination: @pagination, filters: @filters %>
     <% end %>
   <% end %>
 </div>

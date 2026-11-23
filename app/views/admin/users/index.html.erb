@@ -11,31 +11,22 @@
     <%= form_with url: admin_users_path, method: :get, id: "users_filters", data: { controller: "auto-submit" } do %>
       <div class="row g-2 align-items-end">
         <div class="col-12 col-sm-6 col-md-2">
-          <%= label_tag "filters_role", t(".filters.role"), class: "form-label" %>
-          <%= select_tag :"filters[role]", options_for_select(role_options, @filters[:role]), include_blank: t(".filters.all"), id: "filters_role", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          <%= filter_select(:role, role_options, @filters[:role], t(".filters.role")) %>
         </div>
         <div class="col-12 col-sm-6 col-md-2">
-          <%= label_tag "filters_active", t(".filters.status"), class: "form-label" %>
-          <%= select_tag :"filters[active]", options_for_select(user_status_options, @filters[:active]), include_blank: t(".filters.all"), id: "filters_active", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          <%= filter_select(:active, user_status_options, @filters[:active], t(".filters.status")) %>
         </div>
         <div class="col-12 col-sm-6 col-md-3">
           <%= label_tag "filters_email", t(".filters.email"), class: "form-label" %>
           <%= text_field_tag :"filters[email]", @filters[:email], id: "filters_email", class: "form-control form-control-sm", data: { action: "input->auto-submit#submit", auto_submit_target: "preserveFocus", auto_submit_delay_param: 300 } %>
         </div>
         <div class="col-12 col-md-5 d-flex justify-content-md-end align-items-end gap-2">
-          <% if filters_active?(@filters) %>
-            <%= link_to t(".filters.clear"), admin_users_path, class: "btn btn-outline-secondary btn-sm" %>
-          <% end %>
+          <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_users_path %>
         </div>
       </div>
     <% end %>
 
-    <div class="row g-2 align-items-end mt-2">
-      <div class="col-12 col-sm-6 col-md-2">
-        <%= label_tag :per_page, t(".filters.per_page"), class: "form-label" %>
-        <%= select_tag :per_page, options_for_select(user_per_page_options, @pagination.per_page), class: "form-select form-select-sm", form: "users_filters", data: { controller: "auto-submit", action: "change->auto-submit#submit" } %>
-      </div>
-    </div>
+    <%= render "admin/shared/per_page_select", form_id: "users_filters", pagination: @pagination %>
   </div>
 
   <% if @users.empty? %>
@@ -93,38 +84,6 @@
       </div>
     </div>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-      <p class="text-muted mb-0"><%= t(".pagination.showing", first: @pagination.first_item, last: @pagination.last_item, total: @pagination.total) %></p>
-
-      <% if @pagination.paginated? %>
-        <nav aria-label="<%= t(".pagination.aria_label") %>">
-          <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-            <li class="page-item <%= "disabled" if @pagination.page == 1 %>">
-              <% if @pagination.page == 1 %>
-                <span class="page-link"><%= t(".pagination.previous") %></span>
-              <% else %>
-                <%= link_to t(".pagination.previous"), user_pagination_path(@filters, @pagination.per_page, @pagination.page - 1), class: "page-link", aria: { label: t(".pagination.previous") } %>
-              <% end %>
-            </li>
-            <% @pagination.page_window.each do |item| %>
-              <% if item == :gap %>
-                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
-              <% elsif item == @pagination.page %>
-                <li class="page-item active" aria-current="page"><span class="page-link"><%= item %></span></li>
-              <% else %>
-                <li class="page-item"><%= link_to item, user_pagination_path(@filters, @pagination.per_page, item), class: "page-link" %></li>
-              <% end %>
-            <% end %>
-            <li class="page-item <%= "disabled" if @pagination.page == @pagination.total_pages %>">
-              <% if @pagination.page == @pagination.total_pages %>
-                <span class="page-link"><%= t(".pagination.next") %></span>
-              <% else %>
-                <%= link_to t(".pagination.next"), user_pagination_path(@filters, @pagination.per_page, @pagination.page + 1), class: "page-link", aria: { label: t(".pagination.next") } %>
-              <% end %>
-            </li>
-          </ul>
-        </nav>
-      <% end %>
-    </div>
+    <%= render "admin/shared/pagination", pagination: @pagination, filters: @filters %>
   <% end %>
 <% end %>

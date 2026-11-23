@@ -47,19 +47,28 @@ module Admin
       create_cryptic!(source_id: "ac-filter", difficulty: "avanzado")
       sign_in_as(@admin)
 
-      get admin_cryptics_path(difficulty: "avanzado")
+      get admin_cryptics_path(filters: { difficulty: "avanzado" })
 
       assert_select "tbody tr", count: Cryptic.where(difficulty: "avanzado").count
       assert_select "td", text: "ac-filter"
     end
 
-    test "ignores filters that arrive as arrays" do
+    test "responds with bad request when a filter value is an array" do
       sign_in_as(@admin)
 
-      get admin_cryptics_path(difficulty: [ "facil" ])
+      get admin_cryptics_path(filters: { difficulty: [ "facil" ] })
 
-      assert_response :success
-      assert_select "tbody tr", count: Cryptic.count
+      assert_response :bad_request
+    end
+
+    test "responds with bad request when filter params are malformed" do
+      sign_in_as(@admin)
+
+      get admin_cryptics_path(filters: [ "x" ])
+      assert_response :bad_request
+
+      get admin_cryptics_path(filters: "x")
+      assert_response :bad_request
     end
 
     test "shows the stats of a played cryptic" do
@@ -144,7 +153,7 @@ module Admin
       get admin_cryptics_path
 
       assert_select "tbody tr", count: 20
-      assert_includes response.body, I18n.t("admin.cryptics.index.pagination.showing", first: 1, last: 20, total: Cryptic.count)
+      assert_includes response.body, I18n.t("admin.shared.pagination.showing", first: 1, last: 20, total: Cryptic.count)
     end
 
     test "per_page shows the requested amount of rows" do
@@ -191,9 +200,9 @@ module Admin
       25.times { |n| create_cryptic!(source_id: "ac-links-#{n}", difficulty: "avanzado") }
       sign_in_as(@admin)
 
-      get admin_cryptics_path(difficulty: "avanzado", per_page: "10")
+      get admin_cryptics_path(filters: { difficulty: "avanzado" }, per_page: "10")
 
-      assert_select "a.page-link[href*='difficulty=avanzado'][href*='per_page=10']", minimum: 1
+      assert_select "a.page-link[href*='filters%5Bdifficulty%5D=avanzado'][href*='per_page=10']", minimum: 1
     end
 
     test "renders numbered page links with the current page marked" do
@@ -263,23 +272,23 @@ module Admin
 
       get admin_cryptics_path
 
-      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 0
+      assert_select "a.btn", text: I18n.t("admin.shared.filters.clear"), count: 0
     end
 
     test "with an active filter the clear link is shown" do
       sign_in_as(@admin)
 
-      get admin_cryptics_path(difficulty: "avanzado")
+      get admin_cryptics_path(filters: { difficulty: "avanzado" })
 
-      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 1
+      assert_select "a.btn", text: I18n.t("admin.shared.filters.clear"), count: 1
     end
 
     test "a blank filter does not show the clear link" do
       sign_in_as(@admin)
 
-      get admin_cryptics_path(difficulty: "")
+      get admin_cryptics_path(filters: { difficulty: "" })
 
-      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 0
+      assert_select "a.btn", text: I18n.t("admin.shared.filters.clear"), count: 0
     end
 
     test "the column switches are not submitted with the filters form" do
