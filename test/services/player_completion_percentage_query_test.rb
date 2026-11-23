@@ -40,9 +40,20 @@ class PlayerCompletionPercentageQueryTest < ActiveSupport::TestCase
     assert_nil PlayerCompletionPercentageQuery.call.find { |row| row.player_id == player.id }
   end
 
+  test "includes a blocked player with their completion percentage" do
+    player = create_player(blocked: true)
+    finish_game!(player: player, status: "solved")
+    finish_game!(player: player, status: "surrendered")
+
+    row = PlayerCompletionPercentageQuery.call.find { |row| row.player_id == player.id }
+
+    assert_equal 50, row.percentage
+    assert_equal 2, row.finished_count
+  end
+
   private
-    def create_player
-      Player.create!(name: "Jugador #{SecureRandom.hex(4)}")
+    def create_player(blocked: false)
+      Player.create!(name: "Jugador #{SecureRandom.hex(4)}", blocked: blocked)
     end
 
     def finish_game!(player:, status:)

@@ -51,9 +51,21 @@ class CrypticStatsQueryTest < ActiveSupport::TestCase
     assert_equal [ requested.id ], CrypticStatsQuery.call(cryptic_ids: [ requested.id ]).keys
   end
 
+  test "includes a blocked player's resolved game in all stats" do
+    cryptic = create_cryptic!(source_id: "cs-blocked")
+    create_game!(cryptic: cryptic, status: "solved", elapsed_seconds: 120, blocked: true)
+
+    stats = CrypticStatsQuery.call(cryptic_ids: [ cryptic.id ])[cryptic.id]
+
+    assert_equal 1, stats.played_count
+    assert_equal 1, stats.finished_count
+    assert_equal 1, stats.solved_count
+    assert_equal 120, stats.average_seconds
+  end
+
   private
-    def create_game!(cryptic:, status:, elapsed_seconds: 0)
-      player = Player.create!(name: "Jugador #{SecureRandom.hex(4)}")
+    def create_game!(cryptic:, status:, elapsed_seconds: 0, blocked: false)
+      player = Player.create!(name: "Jugador #{SecureRandom.hex(4)}", blocked: blocked)
       now = Time.current
 
       player.games.create!(
