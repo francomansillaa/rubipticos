@@ -164,10 +164,10 @@ module Admin
       sign_in_as(@admin)
 
       get admin_players_path
-      assert_select "a", text: I18n.t("admin.players.index.filters.clear"), count: 0
+      assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 0
 
       get admin_players_path(filters: { name: "ana" })
-      assert_select "a", text: I18n.t("admin.players.index.filters.clear"), count: 1
+      assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 1
     end
 
     test "responds with bad request when filter params are malformed" do
@@ -252,7 +252,7 @@ module Admin
       get admin_players_path(filters: { status: "hidden" })
 
       assert_response :success
-      assert_includes response.body, I18n.t("admin.players.index.pagination.showing", first: 1, last: 1, total: 1)
+      assert_includes response.body, I18n.t("admin.shared.pagination.showing", first: 1, last: 1, total: 1)
     end
 
     test "the blocked names 422 still renders the players list" do

@@ -28,25 +28,20 @@
             <%= text_field_tag :"filters[name]", @filters[:name], id: "filters_name", class: "form-control form-control-sm", data: { action: "input->auto-submit#submit", auto_submit_target: "preserveFocus", auto_submit_delay_param: 300 } %>
           </div>
           <div class="col-12 col-sm-6 col-md-3">
-            <%= label_tag "filters_status", t(".filters.status"), class: "form-label" %>
-            <%= select_tag :"filters[status]", options_for_select(player_status_options, @filters[:status]), include_blank: t(".filters.all"), id: "filters_status", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:status, player_status_options, @filters[:status], t(".filters.status")) %>
           </div>
-          <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag :per_page, t(".filters.per_page"), class: "form-label" %>
-            <%= select_tag :per_page, options_for_select(player_per_page_options, @pagination.per_page), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
-          </div>
-          <div class="col-12 col-md-4 d-flex justify-content-md-end align-items-end gap-2">
-            <% if player_filters_active?(@filters) %>
-              <%= link_to t(".filters.clear"), admin_players_path, class: "btn btn-outline-secondary btn-sm" %>
-            <% end %>
+          <div class="col-12 col-md-6 d-flex justify-content-md-end align-items-end gap-2">
+            <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_players_path %>
           </div>
         </div>
       <% end %>
+
+      <%= render "admin/shared/per_page_select", form_id: "players_filters", pagination: @pagination %>
     </div>
 
     <% if @players.empty? %>
       <div class="card-body text-muted">
-        <%= t(player_filters_active?(@filters) ? ".empty_players_filtered" : ".empty_players") %>
+        <%= t(filters_active?(@filters) ? ".empty_players_filtered" : ".empty_players") %>
       </div>
     <% else %>
       <div class="table-responsive">
@@ -111,39 +106,7 @@
   </div>
 
   <% if @players.any? %>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-      <p class="text-muted mb-0"><%= t(".pagination.showing", first: @pagination.first_item, last: @pagination.last_item, total: @pagination.total) %></p>
-
-      <% if @pagination.paginated? %>
-        <nav aria-label="<%= t(".pagination.aria_label") %>">
-          <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-            <li class="page-item <%= "disabled" if @pagination.page == 1 %>">
-              <% if @pagination.page == 1 %>
-                <span class="page-link"><%= t(".pagination.previous") %></span>
-              <% else %>
-                <%= link_to t(".pagination.previous"), player_pagination_path(@filters, @pagination.per_page, @pagination.page - 1), class: "page-link", aria: { label: t(".pagination.previous") } %>
-              <% end %>
-            </li>
-            <% @pagination.page_window.each do |item| %>
-              <% if item == :gap %>
-                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
-              <% elsif item == @pagination.page %>
-                <li class="page-item active" aria-current="page"><span class="page-link"><%= item %></span></li>
-              <% else %>
-                <li class="page-item"><%= link_to item, player_pagination_path(@filters, @pagination.per_page, item), class: "page-link" %></li>
-              <% end %>
-            <% end %>
-            <li class="page-item <%= "disabled" if @pagination.page == @pagination.total_pages %>">
-              <% if @pagination.page == @pagination.total_pages %>
-                <span class="page-link"><%= t(".pagination.next") %></span>
-              <% else %>
-                <%= link_to t(".pagination.next"), player_pagination_path(@filters, @pagination.per_page, @pagination.page + 1), class: "page-link", aria: { label: t(".pagination.next") } %>
-              <% end %>
-            </li>
-          </ul>
-        </nav>
-      <% end %>
-    </div>
+    <%= render "admin/shared/pagination", pagination: @pagination, filters: @filters %>
   <% end %>
 <% end %>
 
