@@ -11,31 +11,22 @@
     <%= form_with url: admin_users_path, method: :get, id: "users_filters", data: { controller: "auto-submit" } do %>
       <div class="row g-2 align-items-end">
         <div class="col-12 col-sm-6 col-md-2">
-          <%= label_tag "filters_role", t(".filters.role"), class: "form-label" %>
-          <%= select_tag :"filters[role]", options_for_select(role_options, @filters[:role]), include_blank: t(".filters.all"), id: "filters_role", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          <%= filter_select(:role, role_options, @filters[:role], t(".filters.role")) %>
         </div>
         <div class="col-12 col-sm-6 col-md-2">
-          <%= label_tag "filters_active", t(".filters.status"), class: "form-label" %>
-          <%= select_tag :"filters[active]", options_for_select(user_status_options, @filters[:active]), include_blank: t(".filters.all"), id: "filters_active", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+          <%= filter_select(:active, user_status_options, @filters[:active], t(".filters.status")) %>
         </div>
         <div class="col-12 col-sm-6 col-md-3">
           <%= label_tag "filters_email", t(".filters.email"), class: "form-label" %>
           <%= text_field_tag :"filters[email]", @filters[:email], id: "filters_email", class: "form-control form-control-sm", data: { action: "input->auto-submit#submit", auto_submit_target: "preserveFocus", auto_submit_delay_param: 300 } %>
         </div>
         <div class="col-12 col-md-5 d-flex justify-content-md-end align-items-end gap-2">
-          <% if filters_active?(@filters) %>
-            <%= link_to t(".filters.clear"), admin_users_path, class: "btn btn-outline-secondary btn-sm" %>
-          <% end %>
+          <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_users_path %>
         </div>
       </div>
     <% end %>
 
-    <div class="row g-2 align-items-end mt-2">
-      <div class="col-12 col-sm-6 col-md-2">
-        <%= label_tag :per_page, t("admin.shared.per_page.label"), class: "form-label" %>
-        <%= select_tag :per_page, options_for_select(per_page_options, @pagination.per_page), class: "form-select form-select-sm", form: "users_filters", data: { controller: "auto-submit", action: "change->auto-submit#submit" } %>
-      </div>
-    </div>
+    <%= render "admin/shared/per_page_select", form_id: "users_filters", pagination: @pagination %>
   </div>
 
   <% if @users.empty? %>

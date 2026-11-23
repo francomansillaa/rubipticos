@@ -272,7 +272,7 @@ module Admin
 
       get admin_cryptics_path
 
-      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 0
+      assert_select "a.btn", text: I18n.t("admin.shared.filters.clear"), count: 0
     end
 
     test "with an active filter the clear link is shown" do
@@ -280,7 +280,7 @@ module Admin
 
       get admin_cryptics_path(filters: { difficulty: "avanzado" })
 
-      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 1
+      assert_select "a.btn", text: I18n.t("admin.shared.filters.clear"), count: 1
     end
 
     test "a blank filter does not show the clear link" do
@@ -288,7 +288,7 @@ module Admin
 
       get admin_cryptics_path(filters: { difficulty: "" })
 
-      assert_select "a.btn", text: I18n.t("admin.cryptics.index.filters.clear"), count: 0
+      assert_select "a.btn", text: I18n.t("admin.shared.filters.clear"), count: 0
     end
 
     test "the column switches are not submitted with the filters form" do

@@ -333,8 +333,10 @@ es:
         next: Siguiente
         showing: "Mostrando %{first} a %{last} de %{total}"
       per_page:
-        all: Todos
         label: Por página
+      filters:
+        all: Todos
+        clear: Limpiar
     cryptics:
       no_data: "-"
       index:
@@ -346,9 +348,7 @@ es:
           type: Tipo
           status: Estado
           origin: Origen
-          all: Todos
           submit: Filtrar
-          clear: Limpiar
         status:
           active: Activo
           inactive: Inactivo
@@ -425,8 +425,6 @@ es:
           role: Rol
           status: Estado
           email: Correo electrónico
-          all: Todos
-          clear: Limpiar
         columns:
           email_address: Correo electrónico
           role: Rol

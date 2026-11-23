@@ -7,20 +7,16 @@
       <%= form_with url: admin_cryptics_path, method: :get, id: "cryptics_filters", data: { controller: "auto-submit" } do %>
         <div class="row g-2 align-items-end">
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag "filters_difficulty", t(".filters.difficulty"), class: "form-label" %>
-            <%= select_tag :"filters[difficulty]", options_for_select(difficulty_options, @filters[:difficulty]), include_blank: t(".filters.all"), id: "filters_difficulty", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:difficulty, difficulty_options, @filters[:difficulty], t(".filters.difficulty")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag "filters_cryptic_type", t(".filters.type"), class: "form-label" %>
-            <%= select_tag :"filters[cryptic_type]", options_for_select(type_options, @filters[:cryptic_type]), include_blank: t(".filters.all"), id: "filters_cryptic_type", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:cryptic_type, type_options, @filters[:cryptic_type], t(".filters.type")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag "filters_status", t(".filters.status"), class: "form-label" %>
-            <%= select_tag :"filters[status]", options_for_select(status_options, @filters[:status]), include_blank: t(".filters.all"), id: "filters_status", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:status, status_options, @filters[:status], t(".filters.status")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= label_tag "filters_author", t(".filters.origin"), class: "form-label" %>
-            <%= select_tag :"filters[author]", options_for_select(@authors, @filters[:author]), include_blank: t(".filters.all"), id: "filters_author", class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" } %>
+            <%= filter_select(:author, @authors, @filters[:author], t(".filters.origin")) %>
           </div>
           <div class="col-12 col-md-4 d-flex justify-content-md-end align-items-end gap-2">
             <div class="dropdown">
@@ -36,19 +32,12 @@
                 <% end %>
               </ul>
             </div>
-            <% if filters_active?(@filters) %>
-              <%= link_to t(".filters.clear"), admin_cryptics_path, class: "btn btn-outline-secondary btn-sm" %>
-            <% end %>
+            <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_cryptics_path %>
           </div>
         </div>
       <% end %>
 
-      <div class="row g-2 align-items-end mt-2">
-        <div class="col-12 col-sm-6 col-md-2">
-          <%= label_tag :per_page, t("admin.shared.per_page.label"), class: "form-label" %>
-          <%= select_tag :per_page, options_for_select(per_page_options, @pagination.per_page), class: "form-select form-select-sm", form: "cryptics_filters", data: { controller: "auto-submit", action: "change->auto-submit#submit" } %>
-        </div>
-      </div>
+      <%= render "admin/shared/per_page_select", form_id: "cryptics_filters", pagination: @pagination %>
     </div>
 
     <% if @cryptics.empty? %>

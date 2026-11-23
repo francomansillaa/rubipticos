@@ -13,7 +13,7 @@ module Admin
 
     test "per_page_options lists the known values with the shared label for all" do
       assert_equal(
-        Pagination::PER_PAGE_VALUES.map { |value| [ value == "all" ? I18n.t("admin.shared.per_page.all") : value, value ] },
+        Pagination::PER_PAGE_VALUES.map { |value| [ value == "all" ? I18n.t("admin.shared.filters.all") : value, value ] },
         per_page_options
       )
     end
@@ -24,6 +24,25 @@ module Admin
       path = listing_path(filters: { role: "admin", email: "" }, per_page: "10", page: 2)
 
       assert_equal "/admin/users?filters%5Bemail%5D=&filters%5Brole%5D=admin&page=2&per_page=10", path
+    end
+
+    test "filter_select renders a label pointing at the generated select id" do
+      html = filter_select(:difficulty, [ [ "Fácil", "facil" ] ], nil, "Dificultad")
+
+      assert_includes html, '<label class="form-label" for="filters_difficulty">Dificultad</label>'
+      assert_includes html, '<select name="filters[difficulty]" id="filters_difficulty" class="form-select form-select-sm" data-action="change-&gt;auto-submit#submit">'
+    end
+
+    test "filter_select uses the shared label for the blank option" do
+      html = filter_select(:difficulty, [ [ "Fácil", "facil" ] ], nil, "Dificultad")
+
+      assert_includes html, "<option value=\"\">#{I18n.t('admin.shared.filters.all')}</option>"
+    end
+
+    test "filter_select marks the selected option" do
+      html = filter_select(:difficulty, [ [ "Fácil", "facil" ] ], "facil", "Dificultad")
+
+      assert_includes html, '<option selected="selected" value="facil">Fácil</option>'
     end
   end
 end

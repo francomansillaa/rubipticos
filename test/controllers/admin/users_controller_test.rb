@@ -235,10 +235,10 @@ module Admin
       sign_in_as(@admin)
 
       get admin_users_path
-      assert_select "a", text: I18n.t("admin.users.index.filters.clear"), count: 0
+      assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 0
 
       get admin_users_path(filters: { role: "admin" })
-      assert_select "a", text: I18n.t("admin.users.index.filters.clear"), count: 1
+      assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 1
     end
 
     test "responds with bad request when filter params are malformed" do
