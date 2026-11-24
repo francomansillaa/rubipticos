@@ -68,6 +68,25 @@ module Admin
       assert_not @player.reload.blocked?
     end
 
+    test "hiding a player keeps the current filter and page" do
+      sign_in_as(@admin)
+      referer = admin_players_path(filters: { status: "visible" }, page: 2)
+
+      patch hide_admin_player_path(@player), headers: { "HTTP_REFERER" => referer }
+
+      assert_redirected_to referer
+    end
+
+    test "unhiding a player keeps the current filter and page" do
+      @player.update!(blocked: true)
+      sign_in_as(@admin)
+      referer = admin_players_path(filters: { status: "hidden" }, page: 2)
+
+      patch unhide_admin_player_path(@player), headers: { "HTTP_REFERER" => referer }
+
+      assert_redirected_to referer
+    end
+
     test "admin can reset the leaderboard non-destructively" do
       games(:ana_facil).update!(points: 300, finished_at: 1.hour.ago)
       sign_in_as(@admin)
@@ -83,10 +102,195 @@ module Admin
       assert_empty ranking.rows
     end
 
+    test "admin sees every player without filters" do
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_response :success
+      assert_select "turbo-frame#players tbody tr", count: Player.count
+    end
+
+    test "filters by name" do
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { name: "ana" })
+
+      assert_includes response.body, players(:ana).name
+      assert_not_includes response.body, players(:bruno).name
+    end
+
+    test "filters by status" do
+      players(:bruno).update!(blocked: true)
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { status: "hidden" })
+
+      assert_includes response.body, players(:bruno).name
+      assert_not_includes response.body, players(:ana).name
+    end
+
+    test "filters by blocked status" do
+      BlockedName.block!(players(:bruno).name)
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { status: "blocked" })
+
+      assert_includes response.body, players(:bruno).name
+      assert_not_includes response.body, players(:ana).name
+    end
+
+    test "combines name and status filters" do
+      players(:bruno).update!(blocked: true)
+      players(:ana).update!(blocked: true)
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { name: "bruno", status: "hidden" })
+
+      assert_includes response.body, players(:bruno).name
+      assert_not_includes response.body, players(:ana).name
+    end
+
+    test "pagination links keep the current filters and per_page" do
+      15.times { |n| Player.create!(name: "filtrado_#{n}") }
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { name: "filtrado" }, per_page: "10")
+
+      assert_select "a.page-link[href*='filters%5Bname%5D=filtrado'][href*='per_page=10']", minimum: 1
+    end
+
+    test "clear button only appears when filters are active" do
+      sign_in_as(@admin)
+
+      get admin_players_path
+      assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 0
+
+      get admin_players_path(filters: { name: "ana" })
+      assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 1
+    end
+
+    test "responds with bad request when filter params are malformed" do
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: [ "x" ])
+      assert_response :bad_request
+
+      get admin_players_path(filters: "x")
+      assert_response :bad_request
+    end
+
+    test "shows a message for no players registered when there are none and no filters are active" do
+      Game.delete_all
+      Player.delete_all
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_includes response.body, I18n.t("admin.players.index.empty_players")
+    end
+
+    test "shows a message for no matches when filters are active and none match" do
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { name: "sin_coincidencias" })
+
+      assert_includes response.body, I18n.t("admin.players.index.empty_players_filtered")
+    end
+
+    test "badge shows visible for a player that is not blocked" do
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_select "tbody tr", text: /#{Regexp.escape(@player.name)}/ do
+        assert_select "span.badge", text: I18n.t("admin.players.index.statuses.visible")
+      end
+    end
+
+    test "badge shows hidden for a blocked player whose name is not blocked" do
+      @player.update!(blocked: true)
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_select "tbody tr", text: /#{Regexp.escape(@player.name)}/ do
+        assert_select "span.badge", text: I18n.t("admin.players.index.statuses.hidden")
+      end
+    end
+
+    test "badge shows blocked for a player whose name is blocked" do
+      BlockedName.block!(@player.name)
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_select "tbody tr", text: /#{Regexp.escape(@player.name)}/ do
+        assert_select "span.badge", text: I18n.t("admin.players.index.statuses.blocked")
+      end
+    end
+
+    test "score, streaks and order stay correct with filters and pagination" do
+      games(:ana_facil).update!(points: 250, finished_at: Time.current)
+      players(:ana).update!(current_streak: 4, best_streak: 9, last_played_on: Date.current)
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { name: "fixture" }, per_page: "10")
+
+      assert_response :success
+      assert_select "tbody tr", text: /#{Regexp.escape(players(:ana).name)}/ do
+        assert_select "td", text: players(:ana).name
+        assert_select "td", text: "250"
+        assert_select "td", text: "4"
+        assert_select "td", text: "9"
+      end
+      assert_operator response.body.index(players(:ana).name), :<, response.body.index(players(:bruno).name)
+    end
+
+    test "the number of queries used to render the listing does not grow with the number of blocked players" do
+      sign_in_as(@admin)
+      BlockedName.block!(players(:bruno).name)
+
+      baseline = count_queries { get admin_players_path(filters: { status: "blocked" }, per_page: "all") }
+
+      9.times do |n|
+        player = Player.create!(name: "MasBloqueada#{n}")
+        BlockedName.block!(player.name)
+      end
+
+      assert_queries_count(baseline) { get admin_players_path(filters: { status: "blocked" }, per_page: "all") }
+    end
+
+    test "the total shown matches the filtered count" do
+      players(:bruno).update!(blocked: true)
+      sign_in_as(@admin)
+
+      get admin_players_path(filters: { status: "hidden" })
+
+      assert_response :success
+      assert_includes response.body, I18n.t("admin.shared.pagination.showing", first: 1, last: 1, total: 1)
+    end
+
+    test "the blocked names 422 still renders the players list" do
+      sign_in_as(@admin)
+
+      post admin_blocked_names_path, params: { blocked_name: { name: "" } }
+
+      assert_response :unprocessable_entity
+      assert_includes response.body, players(:ana).name
+      assert_includes response.body, I18n.t("admin.players.index.title")
+    end
+
     private
       def sign_in_as(user)
         post session_path, params: { email_address: user.email_address, password: "password123" }
         assert_redirected_to(user.score_editor? ? admin_scoring_path : admin_root_path)
+      end
+
+      def count_queries(&block)
+        counter = ActiveRecord::Assertions::QueryAssertions::SQLCounter.new
+        ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
+        counter.log.size
       end
   end
 end
