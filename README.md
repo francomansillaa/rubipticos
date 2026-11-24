@@ -190,11 +190,13 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 
 * **Críptico del día:** es uno por día, igual para todos, y se elige de forma determinística a partir de la fecha entre los crípticos activos marcados como elegibles (`daily_eligible`). Vale el doble de puntos, y los elegibles quedan reservados para el modo diario: el sorteo común no los asigna.
 
-* **Estadísticas del administrador:** el panel muestra el tipo de críptico más jugado en los últimos X días, el porcentaje resuelto por usuario, el tiempo promedio por tipo y las estadísticas de cada críptico (veces jugado, porcentaje resuelto y tiempo promedio), con gráficos y una tabla con los valores exactos. Es solo para administradores. Los jugadores bloqueados no aparecen en la tabla de posiciones, pero sí cuentan en estas estadísticas, porque el bloqueo oculta al jugador del ranking público pero sus partidas ocurrieron igual.
+* **Estadísticas del administrador:** la pantalla de estadísticas (`/admin/statistics`) muestra el tipo de críptico más jugado en los últimos X días, el porcentaje resuelto por usuario y el tiempo promedio por tipo, con gráficos y una tabla con los valores exactos. Es solo para administradores. Los jugadores bloqueados no aparecen en la tabla de posiciones, pero sí cuentan en estas estadísticas, porque el bloqueo oculta al jugador del ranking público pero sus partidas ocurrieron igual.
+
+* **Listado de crípticos (`/admin/cryptics`):** muestra las columnas con los datos de cada críptico (ID de origen, enunciado, tipo, dificultad, origen, estado y elegible para el día) junto con sus estadísticas individuales calculadas por `CrypticStatsQuery` (veces jugado, porcentaje resuelto y tiempo promedio), además de permitir activar/desactivar crípticos, marcarlos para el juego diario y configurar qué columnas mostrar.
 
 * **Compartir resultado:** al terminar una partida se genera un texto para WhatsApp que no revela la respuesta, con un botón para copiarlo y otro para abrir WhatsApp.
 
-* **Chatbot de reglas:** los nodos de la conversación se leen de `config/chatbot.yml` el estado se guarda en la sesión de Rails y el panel flotante usa Turbo y Stimulus. Los ejemplos del chatbot no son crípticos activos del catálogo.
+* **Chatbot de reglas:** los nodos de la conversación se leen de `config/chatbot.yml`. El estado se guarda en la sesión de Rails y el panel flotante usa Turbo y Stimulus. Los ejemplos del chatbot no son crípticos activos del catálogo.
 
 ### 📖 Reglas del Juego e Interpretación del Enunciado
 
