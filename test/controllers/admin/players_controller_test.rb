@@ -232,17 +232,33 @@ module Admin
 
     test "score, streaks and order stay correct with filters and pagination" do
       games(:ana_facil).update!(points: 250, finished_at: Time.current)
-      players(:ana).update!(current_streak: 4, best_streak: 9)
+      players(:ana).update!(current_streak: 4, best_streak: 9, last_played_on: Date.current)
       sign_in_as(@admin)
 
       get admin_players_path(filters: { name: "fixture" }, per_page: "10")
 
       assert_response :success
-      assert_includes response.body, players(:ana).name
-      assert_includes response.body, "250"
-      assert_includes response.body, "4"
-      assert_includes response.body, "9"
+      assert_select "tbody tr", text: /#{Regexp.escape(players(:ana).name)}/ do
+        assert_select "td", text: players(:ana).name
+        assert_select "td", text: "250"
+        assert_select "td", text: "4"
+        assert_select "td", text: "9"
+      end
       assert_operator response.body.index(players(:ana).name), :<, response.body.index(players(:bruno).name)
+    end
+
+    test "the number of queries used to render the listing does not grow with the number of blocked players" do
+      sign_in_as(@admin)
+      BlockedName.block!(players(:bruno).name)
+
+      baseline = count_queries { get admin_players_path(filters: { status: "blocked" }, per_page: "all") }
+
+      9.times do |n|
+        player = Player.create!(name: "MasBloqueada#{n}")
+        BlockedName.block!(player.name)
+      end
+
+      assert_queries_count(baseline) { get admin_players_path(filters: { status: "blocked" }, per_page: "all") }
     end
 
     test "the total shown matches the filtered count" do
@@ -269,6 +285,12 @@ module Admin
       def sign_in_as(user)
         post session_path, params: { email_address: user.email_address, password: "password123" }
         assert_redirected_to(user.score_editor? ? admin_scoring_path : admin_root_path)
+      end
+
+      def count_queries(&block)
+        counter = ActiveRecord::Assertions::QueryAssertions::SQLCounter.new
+        ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
+        counter.log.size
       end
   end
 end

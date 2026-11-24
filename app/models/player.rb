@@ -1,5 +1,6 @@
 class Player < ApplicationRecord
   include NameKeyed
+  include LikeSearchable
 
   has_secure_token
 
@@ -10,7 +11,7 @@ class Player < ApplicationRecord
   scope :name_matching, ->(term) {
     next all if term.blank?
 
-    where("players.name_key LIKE ? ESCAPE '\\'", "%#{sanitize_sql_like(name_key_for(term))}%")
+    where_like(:name_key, name_key_for(term))
   }
   scope :with_status, ->(status) {
     next all unless STATUSES.include?(status.to_s)
@@ -50,10 +51,16 @@ class Player < ApplicationRecord
   def status
     return "visible" unless blocked?
 
-    BlockedName.taken?(name) ? "blocked" : "hidden"
+    name_blocked? ? "blocked" : "hidden"
   end
 
   private
+    def name_blocked?
+      return ActiveModel::Type::Boolean.new.cast(self[:name_blocked]) if has_attribute?(:name_blocked)
+
+      BlockedName.taken?(name)
+    end
+
     def name_without_edge_spaces
       return if name.blank?
 

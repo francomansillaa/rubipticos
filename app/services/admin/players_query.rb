@@ -13,7 +13,8 @@ module Admin
 
       Player.filtered_by(@filters)
             .joins("LEFT JOIN (#{points_subquery.to_sql}) AS player_scores ON player_scores.player_id = players.id")
-            .select("players.*, COALESCE(player_scores.total_points, 0) AS ranking_points")
+            .joins("LEFT JOIN blocked_names ON blocked_names.name_key = players.name_key")
+            .select("players.*, COALESCE(player_scores.total_points, 0) AS ranking_points, blocked_names.name_key IS NOT NULL AS name_blocked")
             .order(Arel.sql("ranking_points DESC, players.name ASC"))
     end
   end

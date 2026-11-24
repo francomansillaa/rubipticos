@@ -44,5 +44,18 @@ module Admin
 
       assert_includes html, '<option selected="selected" value="facil">Fácil</option>'
     end
+
+    test "filter_text_field renders a label pointing at the generated input id" do
+      html = filter_text_field(:name, nil, "Nombre")
+
+      assert_includes html, '<label class="form-label" for="filters_name">Nombre</label>'
+      assert_includes html, '<input type="text" name="filters[name]" id="filters_name" class="form-control form-control-sm" data-action="input-&gt;auto-submit#submit" data-auto-submit-target="preserveFocus" data-auto-submit-delay-param="300" />'
+    end
+
+    test "filter_text_field keeps the current value" do
+      html = filter_text_field(:name, "ana", "Nombre")
+
+      assert_includes html, 'value="ana"'
+    end
   end
 end

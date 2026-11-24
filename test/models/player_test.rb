@@ -204,7 +204,7 @@ class PlayerTest < ActiveSupport::TestCase
     assert_includes Player.name_matching("ana fixture"), players(:ana)
   end
 
-  test "name_matching finds players regardless of accents and uppercase Ñ or tildes" do
+  test "name_matching finds players regardless of case, even with accented characters" do
     player = Player.create!(name: "Ñoño Ángel")
 
     assert_includes Player.name_matching("ÑOÑO"), player
@@ -219,8 +219,8 @@ class PlayerTest < ActiveSupport::TestCase
   end
 
   test "name_matching returns all players when the term is blank" do
-    assert_equal Player.all.to_a.sort_by(&:id), Player.name_matching("").to_a.sort_by(&:id)
-    assert_equal Player.all.to_a.sort_by(&:id), Player.name_matching(nil).to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.name_matching("").to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.name_matching(nil).to_a.sort_by(&:id)
   end
 
   test "with_status visible returns players that are not blocked" do
@@ -264,9 +264,9 @@ class PlayerTest < ActiveSupport::TestCase
   end
 
   test "with_status ignores invalid statuses and returns all players" do
-    assert_equal Player.all.to_a.sort_by(&:id), Player.with_status("unknown").to_a.sort_by(&:id)
-    assert_equal Player.all.to_a.sort_by(&:id), Player.with_status(nil).to_a.sort_by(&:id)
-    assert_equal Player.all.to_a.sort_by(&:id), Player.with_status("").to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.with_status("unknown").to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.with_status(nil).to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.with_status("").to_a.sort_by(&:id)
   end
 
   test "filtered_by combines name and status filters" do
@@ -279,8 +279,8 @@ class PlayerTest < ActiveSupport::TestCase
   end
 
   test "filtered_by ignores blank or invalid values and returns all players" do
-    assert_equal Player.all.to_a.sort_by(&:id), Player.filtered_by(name: "", status: "invalid").to_a.sort_by(&:id)
-    assert_equal Player.all.to_a.sort_by(&:id), Player.filtered_by(nil).to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.filtered_by(name: "", status: "invalid").to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.filtered_by(nil).to_a.sort_by(&:id)
   end
 
   test "status is visible for a player that is not blocked" do
@@ -298,4 +298,9 @@ class PlayerTest < ActiveSupport::TestCase
 
     assert_equal "blocked", players(:ana).reload.status
   end
+
+  private
+    def sorted_players
+      Player.all.to_a.sort_by(&:id)
+    end
 end

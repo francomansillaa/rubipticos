@@ -24,8 +24,7 @@
       <%= form_with url: admin_players_path, method: :get, id: "players_filters", data: { controller: "auto-submit" } do %>
         <div class="row g-2 align-items-end">
           <div class="col-12 col-sm-6 col-md-3">
-            <%= label_tag "filters_name", t(".filters.name"), class: "form-label" %>
-            <%= text_field_tag :"filters[name]", @filters[:name], id: "filters_name", class: "form-control form-control-sm", data: { action: "input->auto-submit#submit", auto_submit_target: "preserveFocus", auto_submit_delay_param: 300 } %>
+            <%= filter_text_field(:name, @filters[:name], t(".filters.name")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-3">
             <%= filter_select(:status, player_status_options, @filters[:status], t(".filters.status")) %>
@@ -63,17 +62,7 @@
                 <td class="text-end"><%= player.ranking_points %></td>
                 <td class="text-end"><%= player.active_streak %></td>
                 <td class="text-end"><%= player.best_streak %></td>
-                <td>
-                  <% status = player.status %>
-                  <% case status %>
-                  <% when "blocked" %>
-                    <span class="badge bg-danger"><%= t(".statuses.blocked") %></span>
-                  <% when "hidden" %>
-                    <span class="badge bg-secondary"><%= t(".statuses.hidden") %></span>
-                  <% else %>
-                    <span class="badge bg-success"><%= t(".statuses.visible") %></span>
-                  <% end %>
-                </td>
+                <td><%= player_status_badge(player) %></td>
                 <td class="text-end">
                   <div class="d-inline-flex gap-2">
                     <% if player.blocked? %>

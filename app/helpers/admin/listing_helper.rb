@@ -16,5 +16,10 @@ module Admin
       label_tag("filters_#{name}", label, class: "form-label") +
         select_tag(:"filters[#{name}]", options_for_select(options, selected), include_blank: t("admin.shared.filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" })
     end
+
+    def filter_text_field(name, value, label)
+      label_tag("filters_#{name}", label, class: "form-label") +
+        text_field_tag(:"filters[#{name}]", value, class: "form-control form-control-sm", data: { action: "input->auto-submit#submit", auto_submit_target: "preserveFocus", auto_submit_delay_param: 300 })
+    end
   end
 end
