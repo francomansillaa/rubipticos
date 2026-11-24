@@ -14,7 +14,7 @@ Rubípticos es una plataforma web interactiva enfocada en la resolución de cruc
 * **Yarn:** `1.x` (probado con `1.22.22`)
 * **Base de Datos:** SQLite 3 (desarrollo y test)
 * **Frontend & Estilos:** Bootstrap (framework CSS principal)
-* **Conexión a internet:** necesaria para cargar el catálogo de crípticos desde la API de la cátedra al ejecutar `bin/rails db:setup` y al sincronizar desde el panel de administración
+* **Conexión a internet:** necesaria para cargar el catálogo de crípticos desde la API de la cátedra
 
 ## 🚀 Instalación y Configuración del Entorno Local
 
@@ -188,11 +188,13 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
     
 * **Panel de administración con roles:** los controladores bajo `app/controllers/admin/` heredan de `Admin::BaseController` y verifican permisos por rol (`admin` o `score_editor`) en cada acción.
 
-* **Críptico del día:** es uno por día, igual para todos, y se elige de forma determinística a partir de la fecha entre los crípticos activos marcados como elegibles (`daily_eligible`). Vale el doble de puntos, y los elegibles quedan reservados para el modo diario: el sorteo común no los asigna.
+* **Críptico del día:** es uno por día, igual para todos, y se elige de forma determinística a partir de la fecha entre los crípticos activos marcados como elegibles (`daily_eligible`). Vale el doble de puntos (el piso de 10 puntos se aplica antes de duplicar, por lo que su puntaje mínimo es de 20 puntos), y los elegibles quedan reservados para el modo diario: el sorteo común no los asigna.
 
 * **Estadísticas del administrador:** la pantalla de estadísticas (`/admin/statistics`) muestra el tipo de críptico más jugado en los últimos X días, el porcentaje resuelto por usuario y el tiempo promedio por tipo, con gráficos y una tabla con los valores exactos. Es solo para administradores. Los jugadores bloqueados no aparecen en la tabla de posiciones, pero sí cuentan en estas estadísticas, porque el bloqueo oculta al jugador del ranking público pero sus partidas ocurrieron igual.
 
 * **Listado de crípticos (`/admin/cryptics`):** muestra las columnas con los datos de cada críptico (ID de origen, enunciado, tipo, dificultad, origen, estado y elegible para el día) junto con sus estadísticas individuales calculadas por `CrypticStatsQuery` (veces jugado, porcentaje resuelto y tiempo promedio), además de permitir activar/desactivar crípticos, marcarlos para el juego diario y configurar qué columnas mostrar.
+
+* **Filtros y paginado en los listados del panel:** los listados de Crípticos (filtra por dificultad, tipo, estado y origen), Usuarios (rol, estado y email) y Jugadores (nombre y estado: Visible, Oculto —sacado del ranking por un administrador con "Ocultar del ranking"— o Bloqueado —incluido en la lista de nombres bloqueados—) comparten el mismo comportamiento. Los desplegables aplican al seleccionar una opción y los campos de texto (email y nombre) filtran mientras se escribe sin apretar Enter. El botón "Limpiar" solo aparece cuando hay algún filtro activo. El paginado permite mostrar 10, 20 (por defecto), 50 o todos los registros, conservando los filtros y la cantidad por página al navegar.
 
 * **Compartir resultado:** al terminar una partida se genera un texto para WhatsApp que no revela la respuesta, con un botón para copiarlo y otro para abrir WhatsApp.
 
@@ -207,7 +209,7 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 
 * **Cálculo de puntaje (`ScoreCalculator`):**
     * Solo las partidas resueltas otorgan puntos; rendirse o agotar intentos otorga 0 puntos.
-    * `puntos = base × tiempo × pistas × racha`, redondeado al entero más cercano y con un mínimo de 10 puntos por partida resuelta.
+    * `puntos = base × tiempo × pistas × racha`, redondeado al entero más cercano y con un mínimo de 10 puntos por partida resuelta. En el críptico del día este piso se aplica antes de duplicar el puntaje, por lo que el mínimo es de 20 puntos.
     * **Base:** puntos del tipo de críptico (`CrypticTypeScore`) × multiplicador de la dificultad (`DifficultySetting`). Con los valores iniciales: 100 para fácil, 200 para medio y 300 para avanzado. Ambos valores se editan desde el backend y un cambio solo afecta a las partidas que se resuelvan después, porque cada partida guarda sus puntos al resolverse.
     * **Tiempo:** si el jugador resuelve dentro del tiempo de referencia de la dificultad (`reference_seconds`: 60, 180 y 300 segundos) el factor es 1. Si tarda más, es la referencia dividida por lo que tardó, con un mínimo de 0,25.
     * **Pistas:** cada pista pedida resta 0,20 (0 pistas: 1, 1: 0,8, 2: 0,6, 3: 0,4, 4: 0,2).
