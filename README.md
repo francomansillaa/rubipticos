@@ -10,11 +10,11 @@ Rubípticos es una plataforma web interactiva enfocada en la resolución de cruc
 
 * **Ruby:** `4.0.10` (gestionado preferentemente vía `rbenv`)
 * **Rails:** `8.1.x`
-* **Node.js:** `>= 18.x`
-* **Yarn:** Gestor de paquetes para assets
+* **Node.js:** `22.x` (versión con la que se probó el proyecto)
+* **Yarn:** `1.x` (probado con `1.22.22`)
 * **Base de Datos:** SQLite 3 (desarrollo y test)
 * **Frontend & Estilos:** Bootstrap (framework CSS principal)
-* **Conexión a internet:** solo para sincronizar el catálogo de crípticos desde la API de la cátedra (ver "Credenciales y datos de prueba")
+* **Conexión a internet:** necesaria para cargar el catálogo de crípticos desde la API de la cátedra al ejecutar `bin/rails db:setup` y al sincronizar desde el panel de administración
 
 ## 🚀 Instalación y Configuración del Entorno Local
 
@@ -39,8 +39,9 @@ yarn install
 **3. Preparar la base de datos y cargar los datos iniciales**
 
 ```bash
-bin/rails db:prepare
+bin/rails db:setup
 ```
+**Este paso carga el catálogo desde la API de la cátedra, por lo que necesita conexión a internet.**
 
 **Resetear la base de datos** (borra los datos locales y vuelve a cargar los datos iniciales):
 
@@ -67,8 +68,9 @@ yarn install
 **3. Preparar la base de datos y cargar los datos iniciales**
 
 ```powershell
-ruby bin/rails db:prepare
+ruby bin/rails db:setup
 ```
+**Este paso carga el catálogo desde la API de la cátedra, por lo que necesita conexión a internet.**
 
 **Resetear la base de datos** (borra los datos locales y vuelve a cargar los datos iniciales):
 
@@ -136,7 +138,7 @@ bin/rubocop -A
 
 El sitio público no tiene un enlace al panel de administración. Para ingresar, accedé manualmente a la ruta **`/admin`** (`http://localhost:3000/admin`).
 
-Al ejecutar `bin/rails db:prepare` sobre una base nueva, `bin/rails db:seed` o `bin/rails db:reset`, se crean los siguientes usuarios del backend:
+Al ejecutar `bin/rails db:setup`, `bin/rails db:seed` o `bin/rails db:reset`, se crean los siguientes usuarios del backend:
 
 | Rol | Email | Contraseña |
 | :--- | :--- | :--- |
@@ -185,6 +187,14 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
   * "Porcentaje sin pistas" es el porcentaje de crípticos resueltos sin haber pedido ninguna pista.
     
 * **Panel de administración con roles:** los controladores bajo `app/controllers/admin/` heredan de `Admin::BaseController` y verifican permisos por rol (`admin` o `score_editor`) en cada acción.
+
+* **Críptico del día:** es uno por día, igual para todos, y se elige de forma determinística a partir de la fecha entre los crípticos activos marcados como elegibles (`daily_eligible`). Vale el doble de puntos, y los elegibles quedan reservados para el modo diario: el sorteo común no los asigna.
+
+* **Estadísticas del administrador:** el panel muestra el tipo de críptico más jugado en los últimos X días, el porcentaje resuelto por usuario, el tiempo promedio por tipo y las estadísticas de cada críptico (veces jugado, porcentaje resuelto y tiempo promedio), con gráficos y una tabla con los valores exactos. Es solo para administradores. Los jugadores bloqueados no aparecen en la tabla de posiciones, pero sí cuentan en estas estadísticas, porque el bloqueo oculta al jugador del ranking público pero sus partidas ocurrieron igual.
+
+* **Compartir resultado:** al terminar una partida se genera un texto para WhatsApp que no revela la respuesta, con un botón para copiarlo y otro para abrir WhatsApp.
+
+* **Chatbot de reglas:** los nodos de la conversación se leen de `config/chatbot.yml` el estado se guarda en la sesión de Rails y el panel flotante usa Turbo y Stimulus. Los ejemplos del chatbot no son crípticos activos del catálogo.
 
 ### 📖 Reglas del Juego e Interpretación del Enunciado
 
