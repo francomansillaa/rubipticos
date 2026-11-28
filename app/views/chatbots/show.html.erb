@@ -1,10 +1,26 @@
-<%= turbo_frame_tag "chatbot" do %>
-  <%= simple_format @node.message %>
+<%= turbo_frame_tag "chatbot", class: "chatbot-frame" do %>
+  <div class="chatbot-body">
+    <% if @node.title.present? %>
+      <h3 class="chatbot-node-title"><%= @node.title %></h3>
+    <% end %>
 
-  <div class="d-flex flex-column gap-2">
-    <% @options.each do |option| %>
-      <%= button_to option.label, chatbot_path(node: option.target), method: :patch,
-                    class: "btn btn-outline-primary text-start w-100" %>
+    <%= simple_format @node.message, class: "chatbot-message" %>
+
+    <% if @options.any? %>
+      <p class="chatbot-prompt"><%= t("chatbot.prompt") %></p>
+
+      <div class="chatbot-options">
+        <%= render partial: "chatbots/option", collection: @options, as: :option %>
+      </div>
     <% end %>
   </div>
+
+  <% if @back_option %>
+    <div class="chatbot-footer">
+      <%= button_to chatbot_path(node: @back_option.target), method: :patch, class: "chatbot-back" do %>
+        <span aria-hidden="true">&larr;</span>
+        <%= @back_option.label %>
+      <% end %>
+    </div>
+  <% end %>
 <% end %>

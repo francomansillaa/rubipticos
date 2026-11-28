@@ -1,0 +1,4 @@
+<%= button_to chatbot_path(node: option.target), method: :patch, class: "chatbot-option" do %>
+  <span><%= option.label %></span>
+  <span class="chatbot-option-arrow" aria-hidden="true">&rsaquo;</span>
+<% end %>

@@ -6,15 +6,15 @@
     <%= t("chatbot.button") %>
   </button>
 
-  <div id="chatbot-panel" data-chatbot-target="panel"
-       class="card d-none position-fixed end-0 m-3"
-       style="width: min(360px, calc(100vw - 2rem)); max-height: 70vh; bottom: 5.5rem;">
-    <div class="card-header d-flex justify-content-between align-items-center">
-      <span><%= t("chatbot.title") %></span>
-      <button type="button" class="btn-close" data-action="chatbot#close" aria-label="<%= t("chatbot.close") %>"></button>
+  <section id="chatbot-panel" data-chatbot-target="panel" class="chatbot-panel d-none"
+           role="dialog" aria-label="<%= t("chatbot.title") %>">
+    <div class="chatbot-header">
+      <h2 class="chatbot-header-title"><%= t("chatbot.title") %></h2>
+      <button type="button" class="chatbot-close" data-action="chatbot#close" aria-label="<%= t("chatbot.close") %>">
+        <span aria-hidden="true">&times;</span>
+      </button>
     </div>
-    <div class="card-body overflow-auto">
-      <%= turbo_frame_tag "chatbot", src: chatbot_path, loading: :lazy %>
-    </div>
-  </div>
+
+    <%= turbo_frame_tag "chatbot", src: chatbot_path, loading: :lazy, class: "chatbot-frame" %>
+  </section>
 </div>

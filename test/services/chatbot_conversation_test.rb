@@ -46,11 +46,16 @@ class ChatbotConversationTest < ActiveSupport::TestCase
     assert_equal "welcome", conversation.current_node.id
   end
 
+  test "the options of a node are the ones declared in the script" do
+    conversation = ChatbotConversation.new(session: {}, script: @script)
+
+    assert_equal [ "Ir a hints" ], conversation.options.map(&:label)
+  end
+
   test "the start node does not offer to go back to the menu" do
     conversation = ChatbotConversation.new(session: {}, script: @script)
 
-    labels = conversation.options.map(&:label)
-    assert_not_includes labels, I18n.t("chatbot.back_to_menu")
+    assert_nil conversation.back_option
   end
 
   test "any other node offers to go back to the menu pointing at the start node" do
@@ -58,8 +63,9 @@ class ChatbotConversationTest < ActiveSupport::TestCase
     conversation = ChatbotConversation.new(session: session, script: @script)
     conversation.go_to("hints")
 
-    back_option = conversation.options.last
+    back_option = conversation.back_option
     assert_equal I18n.t("chatbot.back_to_menu"), back_option.label
     assert_equal "welcome", back_option.target
+    assert_not_includes conversation.options.map(&:label), back_option.label
   end
 end

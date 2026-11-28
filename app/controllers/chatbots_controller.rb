@@ -5,6 +5,7 @@ class ChatbotsController < ApplicationController
     conversation = ChatbotConversation.new(session: session)
     @node = conversation.current_node
     @options = conversation.options
+    @back_option = conversation.back_option
   end
 
   def update
