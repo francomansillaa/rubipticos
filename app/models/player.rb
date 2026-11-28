@@ -7,6 +7,7 @@ class Player < ApplicationRecord
   has_many :games, dependent: :restrict_with_exception
 
   STATUSES = %w[ visible hidden blocked ].freeze
+  NAME_LENGTH = (3..20).freeze
 
   scope :name_matching, ->(term) {
     next all if term.blank?
@@ -30,7 +31,7 @@ class Player < ApplicationRecord
     name_matching(filters[:name]).with_status(filters[:status])
   }
 
-  validates :name, presence: true, length: { minimum: 3, maximum: 20 }
+  validates :name, presence: true, length: { in: NAME_LENGTH }
   validate :name_without_edge_spaces, if: :will_save_change_to_name?
   validate :name_not_blocked, if: :will_save_change_to_name?
 

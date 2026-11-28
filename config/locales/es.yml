@@ -171,23 +171,44 @@ es:
     index:
       title: Bienvenido a Rubípticos
       greeting: "¡Hola, %{name}!"
+      subtitle: Resolvé crípticos en español, sumá puntos y mantené tu racha día a día.
+      play_now: Jugar ahora
       difficulty: Dificultad
       play: Jugar
       change_name: Cambiar de nombre
-      start_over: Empezar como otro jugador
+      play_options:
+        title: Elegí cómo jugar
+        subtitle: Tenés el críptico del día, partidas libres por dificultad y la tabla de posiciones.
+        daily:
+          chip: Vale el doble
+        free:
+          chip: Partida libre
+          title: Elegí tu dificultad
+          description: Resolvé un críptico nuevo según el nivel que quieras desafiar.
+          scoring: "Puntos ×%{multiplier} · Referencia de tiempo %{reference}"
+        leaderboard:
+          chip: Competencia
+          title: Tabla de posiciones
+          description: Mirá quién lidera el ranking y cuánto te falta para alcanzarlo.
+          link: Ver la tabla completa
       daily_cryptic:
         title: Críptico del día
-        description: Vale el doble de puntos y es el mismo para todos hoy.
-        play: Jugar el críptico del día
+        description: Uno por día, igual para todos. Una sola oportunidad para sumar puntos dobles.
+        play: Jugar el del día
         already_played: Ya jugaste el críptico de hoy. Volvé mañana.
   players:
     form:
       use_suggestion: "Usar «%{name}»"
+      name_hint: De %{minimum} a %{maximum} caracteres
+      start_over: Empezar como otro jugador
+      start_over_warning: "Si empezás como otro jugador, este jugador no se recupera: perdés el acceso a sus puntos y a su racha."
     new:
       title: Elegí tu nombre
-      submit: Continuar
+      subtitle: Con este nombre vas a aparecer en la tabla de posiciones. Lo podés cambiar cuando quieras.
+      submit: Empezar a jugar
     edit:
       title: Cambiar de nombre
+      subtitle: Tu historial, tus puntos y tu racha siguen siendo los mismos.
       submit: Guardar
       notice: Cambiaste tu nombre correctamente.
     resets:

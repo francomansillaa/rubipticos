@@ -15,9 +15,7 @@
           </li>
         <% end %>
         <li class="nav-item">
-          <button type="button" class="nav-link border-0 bg-transparent"
-                  data-chatbot-target="button" data-action="chatbot#toggle"
-                  aria-expanded="false" aria-controls="chatbot-panel">
+          <button type="button" class="nav-link border-0 bg-transparent" <%= tag.attributes(chatbot_toggle_attributes) %>>
             <%= t("navigation.how_to_play") %>
           </button>
         </li>
