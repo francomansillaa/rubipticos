@@ -1,4 +1,12 @@
 module ApplicationHelper
+  def public_navigation_links
+    [
+      [ t("navigation.play"), root_path ],
+      [ t("navigation.streak"), streak_path ],
+      [ t("navigation.leaderboard"), leaderboards_path ]
+    ]
+  end
+
   def format_duration(total_seconds)
     hours, remainder = total_seconds.divmod(3600)
     minutes, seconds = remainder.divmod(60)
