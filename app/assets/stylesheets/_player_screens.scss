@@ -10,6 +10,8 @@ $player-on-navy-color: rgba($theme-surface, .82);
 $player-on-navy-border-color: rgba($theme-surface, .45);
 $player-chip-success-color: shade-color($theme-success, 25%);
 $player-chip-success-bg: tint-color($theme-success, 88%);
+$player-chip-danger-color: shade-color($theme-danger, 25%);
+$player-chip-danger-bg: tint-color($theme-danger, 88%);
 
 .player-panel {
   padding: clamp(1.75rem, 5vw, 3rem);
@@ -72,7 +74,8 @@ $player-chip-success-bg: tint-color($theme-success, 88%);
   border-radius: $player-panel-radius;
 }
 
-.player-card-chip {
+.player-chip {
+  display: inline-block;
   align-self: flex-start;
   padding: .25rem .625rem;
   font-size: .8125rem;
@@ -80,19 +83,27 @@ $player-chip-success-bg: tint-color($theme-success, 88%);
   border-radius: $border-radius-pill;
 }
 
+.player-chip-amber,
 .player-card-chip-daily {
   color: $theme-amber-strong;
   background-color: $theme-amber-soft;
 }
 
+.player-chip-indigo,
 .player-card-chip-free {
   color: $theme-indigo;
   background-color: $theme-surface-muted;
 }
 
+.player-chip-success,
 .player-card-chip-leaderboard {
   color: $player-chip-success-color;
   background-color: $player-chip-success-bg;
+}
+
+.player-chip-danger {
+  color: $player-chip-danger-color;
+  background-color: $player-chip-danger-bg;
 }
 
 .player-card-title {

@@ -1,0 +1,20 @@
+<div class="game-card">
+  <h2 class="game-card-title"><%= t("games.show.stats.title") %></h2>
+
+  <dl class="game-stats">
+    <div>
+      <dt class="game-stat-label"><%= t("games.show.stats.time") %></dt>
+      <dd class="game-stat-value"><%= render "games/stopwatch", game: game %></dd>
+    </div>
+    <div>
+      <dt class="game-stat-label"><%= t("games.show.stats.attempts") %></dt>
+      <dd class="game-stat-value"><%= t("games.show.of_max", count: game.attempts_count, max: Attempt::MAX_ATTEMPTS) %></dd>
+    </div>
+    <div>
+      <dt class="game-stat-label"><%= t("streaks.show.current_label") %></dt>
+      <dd class="game-stat-value"><%= t("streaks.show.days", count: current_player.active_streak) %></dd>
+    </div>
+  </dl>
+
+  <p class="game-card-note"><%= t("games.show.stats.time_factor_note") %></p>
+</div>

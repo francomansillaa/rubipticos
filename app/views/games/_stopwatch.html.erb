@@ -1,8 +1,6 @@
 <% if game.in_progress? %>
   <% seconds = game.elapsed_seconds %>
-  <p data-controller="stopwatch" data-stopwatch-seconds-value="<%= seconds %>">
-    <%= t("games.show.time_label") %> <span data-stopwatch-target="display"><%= format_duration(seconds) %></span>
-  </p>
+  <p class="game-stat-time" data-controller="stopwatch" data-stopwatch-seconds-value="<%= seconds %>"><span data-stopwatch-target="display"><%= format_duration(seconds) %></span></p>
 <% elsif game.finished? %>
-  <p><%= t("games.show.time_label") %> <%= format_duration(game.elapsed_seconds) %></p>
+  <p class="game-result-time"><%= t("games.show.time_label") %> <%= format_duration(game.elapsed_seconds) %></p>
 <% end %>

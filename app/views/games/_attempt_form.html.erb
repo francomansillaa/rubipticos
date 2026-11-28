@@ -1,5 +1,5 @@
-<%= form_with url: game_attempts_path(game), scope: :attempt, class: "d-flex flex-column flex-sm-row gap-2" do |form| %>
-  <%= form.label :guess, t("games.attempt_form.guess_label"), class: "visually-hidden" %>
-  <%= form.text_field :guess, required: true, class: "form-control" %>
-  <%= form.submit t("games.attempt_form.submit"), class: "btn btn-primary" %>
+<%= form_with url: game_attempts_path(game), scope: :attempt, class: "game-answer" do |form| %>
+  <%= form.label :guess, t("games.attempt_form.guess_label"), class: "form-label game-answer-label" %>
+  <%= form.text_field :guess, required: true, class: "form-control game-answer-input" %>
+  <%= form.submit t("games.attempt_form.submit"), class: "btn btn-primary game-answer-submit" %>
 <% end %>
