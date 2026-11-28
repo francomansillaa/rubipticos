@@ -1,6 +1,6 @@
 require "capybara/selenium/driver"
 
-module ChromeCookiesReset
+module ChromeSessionReset
   private
     def execute_cdp(cmd, params = {})
       if cmd == "Storage.clearDataForOrigin"
@@ -9,6 +9,10 @@ module ChromeCookiesReset
         super
       end
     end
+
+    def uniform_storage_clear?
+      false
+    end
 end
 
-Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeCookiesReset)
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeSessionReset)

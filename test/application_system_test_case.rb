@@ -1,5 +1,5 @@
 require "test_helper"
-require_relative "support/chrome_cookies_reset"
+require_relative "support/chrome_session_reset"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
