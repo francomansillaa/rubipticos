@@ -4,7 +4,6 @@
   --rb-amber: #{$theme-amber};
   --rb-amber-strong: #{$theme-amber-strong};
   --rb-surface: #{$theme-surface};
-  --rb-surface-muted: #{$theme-surface-muted};
   --rb-tap-target: #{$theme-tap-target};
   --rb-focus-ring-width: #{$theme-focus-ring-width};
   --rb-focus-ring-offset: #{$theme-focus-ring-offset};
@@ -15,10 +14,6 @@
 
 .theme-surface {
   background-color: var(--rb-surface);
-}
-
-.theme-surface-muted {
-  background-color: var(--rb-surface-muted);
 }
 
 .navbar-brand {
