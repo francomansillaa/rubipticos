@@ -17,7 +17,7 @@
 
 <%= turbo_frame_tag "players", data: { turbo_action: "advance" } do %>
   <div class="card shadow-sm mb-4">
-    <div class="card-header bg-white py-3">
+    <div class="card-header py-3">
       <h2 class="h5 fw-bold mb-0"><%= t(".players_heading") %></h2>
     </div>
     <div class="card-body border-bottom">
@@ -102,7 +102,7 @@
 <% end %>
 
 <div class="card shadow-sm">
-  <div class="card-header bg-white py-3">
+  <div class="card-header py-3">
     <h2 class="h5 fw-bold mb-0"><%= t(".blocked_names_heading") %></h2>
   </div>
   <div class="card-body border-bottom">

@@ -1,0 +1,108 @@
+@use "sass:list";
+
+$theme-navy: #14173b;
+$theme-navy-soft: #4a4e6b;
+$theme-indigo: #3730a3;
+$theme-indigo-dark: #312e81;
+$theme-amber: #fbbf24;
+$theme-amber-strong: #b45309;
+$theme-amber-soft: #fef3c7;
+$theme-teal: #0e7490;
+$theme-success: #047857;
+$theme-danger: #b91c1c;
+
+$theme-page-bg: #f4f6fa;
+$theme-surface: #fff;
+$theme-surface-muted: #eef1f8;
+$theme-surface-sunken: #e8ecf5;
+
+$theme-muted: #616685;
+$theme-disabled: #8a90a8;
+$theme-border: #dde1ec;
+$theme-control-border: #80869f;
+
+$theme-font-fallback: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+$theme-font-text: list.join(("Inter",), $theme-font-fallback, $separator: comma);
+$theme-font-display: list.join(("Space Grotesk",), $theme-font-fallback, $separator: comma);
+
+$theme-tap-target: 2.75rem;
+$theme-border-width: .0625rem;
+$theme-focus-ring-width: 3px;
+$theme-focus-ring-offset: 2px;
+$theme-focus-ring-inner-width: 2px;
+$theme-hint-underline-thickness: 3px;
+$theme-hint-underline-offset: .2em;
+
+$primary: $theme-indigo;
+$secondary: $theme-navy-soft;
+$success: $theme-success;
+$info: $theme-teal;
+$warning: $theme-amber;
+$danger: $theme-danger;
+$light: $theme-surface-muted;
+$dark: $theme-navy;
+
+$color-contrast-dark: $theme-navy;
+$color-contrast-light: $theme-surface;
+
+$body-bg: $theme-page-bg;
+$body-color: $theme-navy;
+$body-emphasis-color: $theme-navy;
+$body-secondary-color: $theme-muted;
+$body-secondary-bg: $theme-surface-sunken;
+$body-tertiary-color: $theme-disabled;
+$body-tertiary-bg: $theme-surface-muted;
+
+$link-color: $theme-indigo;
+$link-hover-color: $theme-indigo-dark;
+
+$border-width: $theme-border-width;
+$border-color: $theme-border;
+$mark-bg: $theme-amber-soft;
+
+$font-family-sans-serif: $theme-font-text;
+$headings-font-family: $theme-font-display;
+$headings-font-weight: 600;
+$headings-color: $theme-navy;
+
+@function theme-tap-padding($content-height, $border-width: 0) {
+  @return ($theme-tap-target - $content-height - $border-width * 2) * .5;
+}
+
+$font-size-base: 1rem;
+$font-size-sm: $font-size-base * .875;
+$font-size-lg: $font-size-base * 1.25;
+$line-height-base: 1.5;
+$headings-line-height: 1.2;
+$navbar-brand-font-size: $font-size-lg;
+
+$input-btn-padding-y: theme-tap-padding($font-size-base * $line-height-base, $theme-border-width);
+$input-btn-padding-y-sm: theme-tap-padding($font-size-sm * $line-height-base, $theme-border-width);
+$pagination-padding-y: theme-tap-padding($font-size-base * $line-height-base, $theme-border-width);
+$pagination-padding-y-sm: theme-tap-padding($font-size-sm * $line-height-base, $theme-border-width);
+$nav-link-padding-y: theme-tap-padding($font-size-base * $line-height-base);
+$dropdown-item-padding-y: theme-tap-padding($font-size-base * $line-height-base);
+$navbar-brand-padding-y: theme-tap-padding($navbar-brand-font-size * $headings-line-height);
+
+$focus-ring-width: $theme-focus-ring-inner-width;
+$focus-ring-opacity: 1;
+$focus-ring-color: $theme-navy;
+
+$card-bg: $theme-surface;
+$card-cap-bg: $theme-surface-muted;
+$table-bg: $theme-surface;
+$input-bg: $theme-surface;
+$input-border-color: $theme-control-border;
+$input-focus-border-color: $theme-navy;
+$form-check-input-border: $border-width solid $theme-control-border;
+$pagination-bg: $theme-surface;
+$dropdown-bg: $theme-surface;
+$list-group-bg: $theme-surface;
+$modal-content-bg: $theme-surface;
+$offcanvas-bg-color: $theme-surface;
+$accordion-bg: $theme-surface;
+$nav-tabs-link-active-bg: $theme-surface;
+
+$navbar-dark-color: rgba($theme-surface, .85);
+$navbar-dark-hover-color: $theme-surface;
+$navbar-dark-toggler-border-color: rgba($theme-surface, .3);

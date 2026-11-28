@@ -1,0 +1,95 @@
+:root {
+  --rb-navy: #{$theme-navy};
+  --rb-indigo: #{$theme-indigo};
+  --rb-amber: #{$theme-amber};
+  --rb-amber-strong: #{$theme-amber-strong};
+  --rb-surface: #{$theme-surface};
+  --rb-tap-target: #{$theme-tap-target};
+  --rb-focus-ring-width: #{$theme-focus-ring-width};
+  --rb-focus-ring-offset: #{$theme-focus-ring-offset};
+  --rb-focus-ring-inner: 0 0 0 #{$theme-focus-ring-inner-width} #{$theme-navy};
+  --rb-hint-underline-thickness: #{$theme-hint-underline-thickness};
+  --rb-hint-underline-offset: #{$theme-hint-underline-offset};
+}
+
+.theme-surface {
+  background-color: var(--rb-surface);
+}
+
+.navbar-brand {
+  font-family: $headings-font-family;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: var(--rb-tap-target);
+  padding-left: 0;
+}
+
+.form-check.form-check-inline {
+  display: inline-flex;
+}
+
+.form-check .form-check-input {
+  flex-shrink: 0;
+  float: none;
+  margin-top: 0;
+  margin-left: 0;
+}
+
+.form-check .form-check-label {
+  display: flex;
+  align-items: center;
+  min-height: var(--rb-tap-target);
+}
+
+.btn:focus-visible,
+.btn-check:focus-visible + .btn,
+.navbar-brand:focus-visible,
+.nav-link:focus-visible,
+.page-link:focus,
+.dropdown-item:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.form-range:focus,
+.navbar-toggler:focus,
+.accordion-button:focus,
+.btn-close:focus,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--rb-focus-ring-width) solid var(--rb-amber);
+  outline-offset: var(--rb-focus-ring-offset);
+  box-shadow: var(--rb-focus-ring-inner);
+}
+
+.hint-highlight--definition,
+.hint-highlight--indicator,
+.hint-highlight--material {
+  padding: 0;
+  color: inherit;
+  background-color: transparent;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--rb-hint-underline-thickness);
+  text-decoration-skip-ink: none;
+  text-underline-offset: var(--rb-hint-underline-offset);
+}
+
+.hint-highlight--definition {
+  text-decoration-style: solid;
+  text-decoration-color: var(--rb-amber-strong);
+}
+
+.hint-highlight--indicator {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--rb-indigo);
+}
+
+.hint-highlight--material {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--rb-navy);
+}
