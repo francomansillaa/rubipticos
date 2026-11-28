@@ -271,6 +271,54 @@ module Admin
       assert_includes response.body, I18n.t("admin.shared.pagination.showing", first: 1, last: 1, total: 1)
     end
 
+    test "rows of players whose name is blocked show no actions" do
+      BlockedName.block!(@player.name)
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_player_row_actions @player, []
+    end
+
+    test "rows of visible players keep the hide and block name actions" do
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_player_row_actions @player, %w[ hide block_name ]
+    end
+
+    test "rows of hidden players keep the unhide and block name actions" do
+      @player.update!(blocked: true)
+      sign_in_as(@admin)
+
+      get admin_players_path
+
+      assert_player_row_actions @player, %w[ unhide block_name ]
+    end
+
+    test "unhide does not show a player whose name is blocked" do
+      BlockedName.block!(@player.name)
+      sign_in_as(@admin)
+
+      patch unhide_admin_player_path(@player)
+
+      assert_redirected_to admin_players_path
+      assert_equal I18n.t("admin.players.unhide.name_blocked", name: @player.name), flash[:alert]
+      assert @player.reload.blocked?
+    end
+
+    test "unhide still shows a hidden player whose name is free" do
+      @player.update!(blocked: true)
+      sign_in_as(@admin)
+
+      patch unhide_admin_player_path(@player)
+
+      assert_redirected_to admin_players_path
+      assert_equal I18n.t("admin.players.unhide.notice", name: @player.name), flash[:notice]
+      assert_not @player.reload.blocked?
+    end
+
     test "the blocked names 422 still renders the players list" do
       sign_in_as(@admin)
 
@@ -281,7 +329,19 @@ module Admin
       assert_includes response.body, I18n.t("admin.players.index.title")
     end
 
+    ROW_ACTIONS = %w[ hide unhide block_name ].freeze
+
     private
+      def assert_player_row_actions(player, expected)
+        assert_select "turbo-frame#players tbody tr", text: /#{Regexp.escape(player.name)}/ do
+          ROW_ACTIONS.each do |action|
+            assert_select "button",
+                          text: I18n.t("admin.players.index.actions.#{action}"),
+                          count: expected.include?(action) ? 1 : 0
+          end
+        end
+      end
+
       def sign_in_as(user)
         post session_path, params: { email_address: user.email_address, password: "password123" }
         assert_redirected_to(user.score_editor? ? admin_scoring_path : admin_root_path)

@@ -92,6 +92,28 @@ module Admin
       assert_not BlockedName.taken?("Insulto")
     end
 
+    test "blocking a name keeps the current filters and per_page and falls back to the players list" do
+      sign_in_as(@admin)
+      referer = admin_players_path(filters: { status: "visible" }, per_page: "10")
+
+      post admin_blocked_names_path, params: { blocked_name: { name: @player.name } }, headers: { "HTTP_REFERER" => referer }
+      assert_redirected_to referer
+
+      post admin_blocked_names_path, params: { blocked_name: { name: players(:ana).name } }
+      assert_redirected_to admin_players_path
+    end
+
+    test "unblocking a name keeps the current filters and per_page and falls back to the players list" do
+      sign_in_as(@admin)
+      referer = admin_players_path(filters: { status: "blocked" }, per_page: "10")
+
+      delete admin_blocked_name_path(blocked_names(:offensive_one)), headers: { "HTTP_REFERER" => referer }
+      assert_redirected_to referer
+
+      delete admin_blocked_name_path(blocked_names(:offensive_two))
+      assert_redirected_to admin_players_path
+    end
+
     private
       def sign_in_as(user)
         post session_path, params: { email_address: user.email_address, password: "password123" }

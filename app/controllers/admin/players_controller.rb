@@ -14,8 +14,12 @@ module Admin
     end
 
     def unhide
-      @player.update!(blocked: false)
-      redirect_back_or_to admin_players_path, notice: t(".notice", name: @player.name)
+      if @player.name_blocked?
+        redirect_back_or_to admin_players_path, alert: t(".name_blocked", name: @player.name)
+      else
+        @player.update!(blocked: false)
+        redirect_back_or_to admin_players_path, notice: t(".notice", name: @player.name)
+      end
     end
 
     def reset_leaderboard
