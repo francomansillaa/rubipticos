@@ -1,0 +1,7 @@
+<%= content_tag tag_name, class: "leaderboard-segment", **attributes do %>
+  <% options.each do |label, url, current| %>
+    <%= link_to label, url,
+          class: class_names("leaderboard-segment-option", active: current),
+          aria: { current: ("page" if current) } %>
+  <% end %>
+<% end %>
