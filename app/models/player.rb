@@ -54,13 +54,13 @@ class Player < ApplicationRecord
     name_blocked? ? "blocked" : "hidden"
   end
 
+  def name_blocked?
+    return ActiveModel::Type::Boolean.new.cast(self[:name_blocked]) if has_attribute?(:name_blocked)
+
+    BlockedName.taken?(name)
+  end
+
   private
-    def name_blocked?
-      return ActiveModel::Type::Boolean.new.cast(self[:name_blocked]) if has_attribute?(:name_blocked)
-
-      BlockedName.taken?(name)
-    end
-
     def name_without_edge_spaces
       return if name.blank?
 

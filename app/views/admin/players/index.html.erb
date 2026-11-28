@@ -64,27 +64,29 @@
                 <td class="text-end"><%= player.best_streak %></td>
                 <td><%= player_status_badge(player) %></td>
                 <td class="text-end">
-                  <div class="d-inline-flex gap-2">
-                    <% if player.blocked? %>
-                      <%= button_to t(".actions.unhide"),
-                                    unhide_admin_player_path(player),
-                                    method: :patch,
-                                    class: "btn btn-outline-success btn-sm",
-                                    form: { data: { turbo_frame: "_top" } } %>
-                    <% else %>
-                      <%= button_to t(".actions.hide"),
-                                    hide_admin_player_path(player),
-                                    method: :patch,
-                                    class: "btn btn-outline-secondary btn-sm",
-                                    form: { data: { turbo_frame: "_top" } } %>
-                    <% end %>
-                    <%= button_to t(".actions.block_name"),
-                                  admin_blocked_names_path,
-                                  method: :post,
-                                  params: { blocked_name: { name: player.name } },
-                                  class: "btn btn-outline-danger btn-sm",
-                                  form: { data: { turbo_frame: "_top", turbo_confirm: t(".actions.block_name_confirm", name: player.name) } } %>
-                  </div>
+                  <% unless player.name_blocked? %>
+                    <div class="d-inline-flex gap-2">
+                      <% if player.blocked? %>
+                        <%= button_to t(".actions.unhide"),
+                                      unhide_admin_player_path(player),
+                                      method: :patch,
+                                      class: "btn btn-outline-success btn-sm",
+                                      form: { data: { turbo_frame: "_top" } } %>
+                      <% else %>
+                        <%= button_to t(".actions.hide"),
+                                      hide_admin_player_path(player),
+                                      method: :patch,
+                                      class: "btn btn-outline-secondary btn-sm",
+                                      form: { data: { turbo_frame: "_top" } } %>
+                      <% end %>
+                      <%= button_to t(".actions.block_name"),
+                                    admin_blocked_names_path,
+                                    method: :post,
+                                    params: { blocked_name: { name: player.name } },
+                                    class: "btn btn-outline-danger btn-sm",
+                                    form: { data: { turbo_frame: "_top", turbo_confirm: t(".actions.block_name_confirm", name: player.name) } } %>
+                    </div>
+                  <% end %>
                 </td>
               </tr>
             <% end %>
