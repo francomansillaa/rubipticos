@@ -239,6 +239,7 @@ es:
     resets:
       new:
         title: Empezar como otro jugador
+        warning_label: Atención
         warning: Tu jugador actual no se va a poder recuperar. Su historial queda guardado y sigue contando en la tabla de posiciones, pero nadie va a poder volver a jugar con él.
         confirm: Confirmar
         cancel: Cancelar
@@ -521,11 +522,14 @@ es:
         other: "%{count} días"
       last_played: "Último críptico resuelto: %{date}"
       empty:
+        chip: Sin racha
         heading: Todavía no tenés una racha activa
         body: Resolvé al menos un críptico hoy para iniciar tu racha diaria y empezar a sumar días consecutivos.
       broken_with_record:
+        chip: Racha cortada
         heading: Tu racha actual está en 0 días
         body: "Tu mejor marca fue de %{best}. Resolvé un críptico hoy para volver a arrancar."
+      active_chip: Racha activa
       active_notice: "¡Vas muy bien! Resolvé un críptico cada día calendario para mantener tu racha."
       play_button: Ir a jugar
   how_to_play:

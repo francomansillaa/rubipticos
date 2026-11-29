@@ -5,15 +5,6 @@ $leaderboard-option-padding-inline: .75rem;
 $leaderboard-option-padding-inline-sm: 1.25rem;
 $leaderboard-table-min-width: 54rem;
 
-.leaderboard-title {
-  font-size: 2.25rem;
-  font-weight: 700;
-}
-
-.leaderboard-lead {
-  color: $theme-muted;
-}
-
 .leaderboard-controls {
   display: flex;
   flex-wrap: wrap;
