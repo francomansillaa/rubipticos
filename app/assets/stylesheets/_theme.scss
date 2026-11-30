@@ -21,6 +21,13 @@
   font-family: $headings-font-family;
 }
 
+@include media-breakpoint-down(lg) {
+  .navbar-nav button.nav-link {
+    width: 100%;
+    text-align: inherit;
+  }
+}
+
 .layout-container {
   max-width: var(--rb-content-max-width);
 }
