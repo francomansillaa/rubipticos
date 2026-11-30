@@ -10,7 +10,7 @@ class LeaderboardPeriodsTest < ApplicationSystemTestCase
 
     assert_active_period "weekly"
 
-    click_on I18n.t("leaderboards.index.tabs.all_time")
+    awaiting_turbo_visit { click_on I18n.t("leaderboards.index.tabs.all_time") }
 
     assert_current_path leaderboards_path(tab: "all_time")
     assert_active_period "all_time"
