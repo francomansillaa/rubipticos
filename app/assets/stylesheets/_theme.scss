@@ -5,6 +5,7 @@
   --rb-amber-strong: #{$theme-amber-strong};
   --rb-surface: #{$theme-surface};
   --rb-tap-target: #{$theme-tap-target};
+  --rb-content-max-width: #{$theme-content-max-width};
   --rb-focus-ring-width: #{$theme-focus-ring-width};
   --rb-focus-ring-offset: #{$theme-focus-ring-offset};
   --rb-focus-ring-inner: 0 0 0 #{$theme-focus-ring-inner-width} #{$theme-navy};
@@ -18,6 +19,26 @@
 
 .navbar-brand {
   font-family: $headings-font-family;
+}
+
+@include media-breakpoint-down(lg) {
+  .navbar-nav button.nav-link {
+    width: 100%;
+    text-align: inherit;
+  }
+}
+
+.layout-container {
+  max-width: var(--rb-content-max-width);
+}
+
+.layout-footer {
+  padding-bottom: calc(var(--rb-tap-target) + 2rem);
+}
+
+.chatbot-toggle {
+  min-height: var(--rb-tap-target);
+  z-index: $zindex-fixed;
 }
 
 .form-check {

@@ -4,15 +4,16 @@
     <%= render "shared/head" %>
   </head>
 
-  <body class="d-flex flex-column min-vh-100">
+  <body class="d-flex flex-column min-vh-100"
+        data-controller="chatbot" data-action="keydown.esc@document->chatbot#close">
     <%= render "shared/navbar" %>
     <%= render "shared/flashes" %>
 
-    <main class="container my-4 flex-grow-1">
+    <main class="container layout-container my-4 flex-grow-1">
       <%= yield %>
     </main>
 
-    <%= render "shared/footer" %>
+    <%= render "shared/footer", guide_link: true %>
     <%= render "shared/chatbot" %>
   </body>
 </html>

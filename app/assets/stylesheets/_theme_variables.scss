@@ -26,6 +26,7 @@ $theme-font-text: list.join(("Inter",), $theme-font-fallback, $separator: comma)
 $theme-font-display: list.join(("Space Grotesk",), $theme-font-fallback, $separator: comma);
 
 $theme-tap-target: 2.75rem;
+$theme-content-max-width: 64rem;
 $theme-border-width: .0625rem;
 $theme-focus-ring-width: 3px;
 $theme-focus-ring-offset: 2px;

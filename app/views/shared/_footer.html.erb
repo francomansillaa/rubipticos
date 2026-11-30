@@ -1,5 +1,10 @@
-<footer class="theme-surface text-center text-muted py-3 mt-auto border-top">
-  <div class="container">
+<% guide_link = local_assigns.fetch(:guide_link, false) %>
+
+<footer class="theme-surface text-center text-muted mt-auto border-top <%= guide_link ? "layout-footer pt-3" : "py-3" %>">
+  <div class="container <%= "layout-container d-flex flex-column align-items-center gap-2" if guide_link %>">
+    <% if guide_link %>
+      <%= link_to t("footer.how_to_play"), how_to_play_path, class: "link-secondary small" %>
+    <% end %>
     <small>&copy; <%= Time.current.year %> <%= t("app.name") %> - <%= t("footer.rights") %></small>
   </div>
 </footer>

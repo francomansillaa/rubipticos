@@ -1,9 +1,9 @@
-<div id="chatbot-widget" data-controller="chatbot" data-turbo-permanent data-action="keydown.esc@document->chatbot#close">
+<div id="chatbot-widget" data-turbo-permanent>
   <button type="button" data-chatbot-target="button" data-action="chatbot#toggle"
-          class="btn btn-primary rounded-circle position-fixed bottom-0 end-0 m-3"
-          style="width: 3.5rem; height: 3.5rem;"
+          class="chatbot-toggle btn btn-primary rounded-pill shadow position-fixed bottom-0 end-0 m-3 d-inline-flex align-items-center gap-2"
           aria-label="<%= t("chatbot.open") %>" aria-expanded="false" aria-controls="chatbot-panel">
-    ?
+    <i class="bi bi-chat-dots" aria-hidden="true"></i>
+    <%= t("chatbot.button") %>
   </button>
 
   <div id="chatbot-panel" data-chatbot-target="panel"
