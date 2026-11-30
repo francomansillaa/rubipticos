@@ -1,5 +1,5 @@
 <h1 class="leaderboard-title mb-2"><%= t(".title") %></h1>
-<p class="leaderboard-lead mb-4"><%= t(".subtitle") %></p>
+<p class="leaderboard-lead mb-4"><%= leaderboard_subtitle %></p>
 
 <%= turbo_frame_tag "leaderboard", data: { turbo_action: "advance" } do %>
   <div class="leaderboard-controls">

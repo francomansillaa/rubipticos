@@ -13,6 +13,6 @@
   <td class="text-end"><%= row.no_hint_percentage ? "#{row.no_hint_percentage}%" : t("leaderboards.index.no_data") %></td>
   <td>
     <%= row.current_streak %>
-    <span class="player-chip leaderboard-chip-neutral ms-2" title="<%= t("leaderboards.index.best_streak_badge", days: row.best_streak) %>"><%= t("leaderboards.index.best_streak_short", days: row.best_streak) %></span>
+    <span class="player-chip player-chip-neutral ms-2" title="<%= t("leaderboards.index.best_streak_badge", days: row.best_streak) %>"><%= t("leaderboards.index.best_streak_short", days: row.best_streak) %></span>
   </td>
 <% end %>

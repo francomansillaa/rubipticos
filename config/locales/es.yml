@@ -169,7 +169,7 @@ es:
   leaderboards:
     index:
       title: Tabla de posiciones
-      subtitle: Los 20 mejores jugadores. Tu fila aparece resaltada.
+      subtitle: Los %{limit} mejores jugadores. Tu fila aparece resaltada.
       periods_label: Período de la tabla
       caption: "Tabla de posiciones · %{period}"
       tabs:

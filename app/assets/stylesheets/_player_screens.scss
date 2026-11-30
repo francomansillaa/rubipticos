@@ -12,6 +12,14 @@ $player-chip-success-color: shade-color($theme-success, 25%);
 $player-chip-success-bg: tint-color($theme-success, 88%);
 $player-chip-danger-color: shade-color($theme-danger, 25%);
 $player-chip-danger-bg: tint-color($theme-danger, 88%);
+$player-chip-neutral-color: $theme-navy-soft;
+$player-chip-neutral-bg: $theme-surface-muted;
+
+@mixin player-surface($radius: $player-panel-radius) {
+  background-color: $theme-surface;
+  border: $theme-border-width solid $theme-border;
+  border-radius: $radius;
+}
 
 .player-panel {
   padding: clamp(1.75rem, 5vw, 3rem);
@@ -101,6 +109,11 @@ $player-chip-danger-bg: tint-color($theme-danger, 88%);
 .player-chip-danger {
   color: $player-chip-danger-color;
   background-color: $player-chip-danger-bg;
+}
+
+.player-chip-neutral {
+  color: $player-chip-neutral-color;
+  background-color: $player-chip-neutral-bg;
 }
 
 .player-card-title {

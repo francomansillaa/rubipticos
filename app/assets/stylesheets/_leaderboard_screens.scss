@@ -4,8 +4,6 @@ $leaderboard-option-radius: .5625rem;
 $leaderboard-option-padding-inline: .75rem;
 $leaderboard-option-padding-inline-sm: 1.25rem;
 $leaderboard-table-min-width: 54rem;
-$leaderboard-chip-color: $theme-navy-soft;
-$leaderboard-chip-bg: $theme-surface-muted;
 
 .leaderboard-title {
   font-size: 2.25rem;
@@ -42,9 +40,8 @@ $leaderboard-chip-bg: $theme-surface-muted;
   flex-wrap: wrap;
   gap: $leaderboard-segment-gap;
   padding: $leaderboard-segment-gap;
-  background-color: $theme-surface;
-  border: $theme-border-width solid $theme-border;
-  border-radius: $leaderboard-segment-radius;
+
+  @include player-surface($leaderboard-segment-radius);
 }
 
 .leaderboard-segment-option {
@@ -80,9 +77,8 @@ $leaderboard-chip-bg: $theme-surface-muted;
 
 .leaderboard-card {
   overflow: hidden;
-  background-color: $theme-surface;
-  border: $theme-border-width solid $theme-border;
-  border-radius: $player-panel-radius;
+
+  @include player-surface;
 }
 
 .leaderboard-table {
@@ -129,9 +125,4 @@ $leaderboard-chip-bg: $theme-surface-muted;
   --bs-table-bg-type: #{$theme-amber-soft};
 
   font-weight: 600;
-}
-
-.leaderboard-chip-neutral {
-  color: $leaderboard-chip-color;
-  background-color: $leaderboard-chip-bg;
 }

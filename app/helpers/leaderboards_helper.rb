@@ -1,4 +1,8 @@
 module LeaderboardsHelper
+  def leaderboard_subtitle
+    t("leaderboards.index.subtitle", limit: LeaderboardQuery::TOP_LIMIT)
+  end
+
   def leaderboard_period_options(tab)
     LeaderboardQuery::TABS.map do |period|
       [ t("leaderboards.index.tabs.#{period}"), leaderboards_path(tab: period), period == tab ]

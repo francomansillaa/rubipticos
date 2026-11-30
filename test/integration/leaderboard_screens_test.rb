@@ -11,7 +11,8 @@ class LeaderboardScreensTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1.leaderboard-title", text: "Tabla de posiciones"
-    assert_select "p.leaderboard-lead", text: "Los 20 mejores jugadores. Tu fila aparece resaltada."
+    assert_select "p.leaderboard-lead",
+                  text: "Los #{LeaderboardQuery::TOP_LIMIT} mejores jugadores. Tu fila aparece resaltada."
   end
 
   test "the frame advances the url so the period and the difficulty stay in it" do
@@ -85,11 +86,11 @@ class LeaderboardScreensTest < ActionDispatch::IntegrationTest
     get leaderboards_url(tab: "all_time")
 
     assert_response :success
-    assert_select "tr.leaderboard-row-self .player-chip.leaderboard-chip-neutral[title=?]", "Mejor racha: 7", text: "Mejor: 7"
+    assert_select "tr.leaderboard-row-self .player-chip.player-chip-neutral[title=?]", "Mejor racha: 7", text: "Mejor: 7"
   end
 
   test "a player outside the top keeps a full highlighted row in the table footer" do
-    20.times do |index|
+    LeaderboardQuery::TOP_LIMIT.times do |index|
       create_solved_game(player: Player.create!(name: "Jugadora Top #{index}"), cryptic: cryptics(:facil), points: 1000 - index)
     end
     create_solved_game(player: @player, cryptic: cryptics(:avanzado), points: 1)
@@ -97,10 +98,10 @@ class LeaderboardScreensTest < ActionDispatch::IntegrationTest
     get leaderboards_url(tab: "all_time")
 
     assert_response :success
-    assert_select "tbody tr", 20
+    assert_select "tbody tr", LeaderboardQuery::TOP_LIMIT
     assert_select "tbody tr.leaderboard-row-self", count: 0
     assert_select "tfoot tr.leaderboard-row-self[aria-current='true']", 1 do
-      assert_select "td.leaderboard-position", text: "21"
+      assert_select "td.leaderboard-position", text: (LeaderboardQuery::TOP_LIMIT + 1).to_s
       assert_select "td", 7
       assert_select ".player-chip.player-chip-indigo", text: "Vos"
     end
