@@ -7,7 +7,7 @@
         <%= render "games/hints", game: @game %>
         <%= render "games/attempt_form", game: @game %>
         <%= render "games/surrender_button", game: @game %>
-        <p class="game-note"><%= t(".scoring_note") %></p>
+        <p class="game-note"><%= scoring_note %></p>
         <%= render "games/attempts", game: @game %>
       <% else %>
         <%= render "games/result", game: @game %>

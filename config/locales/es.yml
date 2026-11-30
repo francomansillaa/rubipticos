@@ -97,7 +97,7 @@ es:
       time_label: "Tiempo:"
       pending_note: Cuando apretás Jugar arranca el cronómetro y aparece el enunciado. Las pistas solo se ven cuando las pedís.
       hint_chip: "Pista %{number} de %{max} · %{label}"
-      scoring_note: Cada pista te resta 0,20 del factor de pistas. Si te rendís, la partida suma 0 puntos.
+      scoring_note: Cada pista te resta %{hint_penalty} del factor de pistas. Si te rendís, la partida suma 0 puntos.
       of_max: "%{count} de %{max}"
       attempts:
         title: Intentos anteriores
@@ -106,7 +106,7 @@ es:
         title: Tu partida
         time: Tiempo
         attempts: Intentos
-        time_factor_note: Si resolvés dentro de la referencia de tiempo de tu dificultad, el factor de tiempo es 1.
+        time_factor_note: Si resolvés dentro de la referencia de tiempo de tu dificultad, el factor de tiempo es %{time_factor}.
       assistant:
         title: "¿Primera vez con un críptico?"
         body: El asistente te explica las partes del enunciado y los tipos de críptico.

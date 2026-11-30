@@ -1,6 +1,7 @@
 class ScoreCalculator
   MINIMUM_POINTS = 10
   MINIMUM_TIME_FACTOR = Rational(1, 4)
+  MAXIMUM_TIME_FACTOR = 1
   HINT_PENALTY_PER_HINT = Rational(1, 5)
   STREAK_BONUS_PER_DAY = Rational(1, 20)
   MAXIMUM_STREAK_FACTOR = Rational(3, 2)
@@ -32,7 +33,7 @@ class ScoreCalculator
     attr_reader :base_points, :reference_seconds, :elapsed_seconds, :hints_used, :streak_days
 
     def time_factor
-      return 1 if elapsed_seconds <= reference_seconds
+      return MAXIMUM_TIME_FACTOR if elapsed_seconds <= reference_seconds
 
       [ Rational(reference_seconds, elapsed_seconds), MINIMUM_TIME_FACTOR ].max
     end

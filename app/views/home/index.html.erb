@@ -23,7 +23,7 @@
   <div class="player-cards">
     <% if @daily_cryptic %>
       <%= render layout: "home/play_card",
-            locals: { variant: "daily",
+            locals: { variant: "amber",
                       chip: t(".play_options.daily.chip"),
                       title: t(".daily_cryptic.title"),
                       description: t(".daily_cryptic.description") } do %>
@@ -36,7 +36,7 @@
     <% end %>
 
     <%= render layout: "home/play_card",
-          locals: { variant: "free",
+          locals: { variant: "indigo",
                     chip: t(".play_options.free.chip"),
                     title: t(".play_options.free.title"),
                     description: t(".play_options.free.description") } do %>
@@ -62,7 +62,7 @@
     <% end %>
 
     <%= render layout: "home/play_card",
-          locals: { variant: "leaderboard",
+          locals: { variant: "success",
                     chip: t(".play_options.leaderboard.chip"),
                     title: t(".play_options.leaderboard.title"),
                     description: t(".play_options.leaderboard.description") } do %>

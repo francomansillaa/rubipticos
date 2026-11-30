@@ -33,15 +33,18 @@ class GameScreensTest < ActionDispatch::IntegrationTest
     assert_select ".game-main .game-answer label.game-answer-label", text: "Tu respuesta"
     assert_select ".game-main .game-answer input.game-answer-input[name='attempt[guess]']"
     assert_select ".game-main .game-answer input[type='submit'][value='Probar respuesta']"
-    assert_select ".game-main .game-note", text: /0,20/
+    assert_select ".game-main .game-note", text: ApplicationController.helpers.scoring_note
   end
 
   test "the hint chip and the hint request button follow the requested hints" do
     post game_start_path(@game)
 
     get game_path(@game)
-    assert_select ".game-chips .player-chip-amber", count: 0
-    assert_select "form[action=?] button.game-hint-button", game_hints_path(@game), text: "Pista 1 de 4"
+    assert_select "turbo-frame##{ActionView::RecordIdentifier.dom_id(@game, :hints)}" do
+      assert_select ".game-chips .player-chip.player-chip-indigo", text: "Dificultad: Fácil"
+      assert_select ".game-chips .player-chip-amber", count: 0
+      assert_select "form[action=?] button.game-hint-button", game_hints_path(@game), text: "Pista 1 de 4"
+    end
 
     post game_hints_path(@game)
     get game_path(@game)
@@ -68,7 +71,7 @@ class GameScreensTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "a lowercase attempt is stored as typed and listed with the uppercasing class" do
+  test "a lowercase attempt is stored and listed as typed because the uppercase comes from css" do
     post game_start_path(@game)
     post game_attempts_path(@game), params: { attempt: { guess: "intento en minúsculas" } }
 
@@ -91,7 +94,8 @@ class GameScreensTest < ActionDispatch::IntegrationTest
       assert_select "dl.game-stats dt.game-stat-label", text: "Intentos"
       assert_select "dl.game-stats dd.game-stat-value", text: "1 de 5"
       assert_select "dl.game-stats dt.game-stat-label", text: "Racha actual"
-      assert_select "p.game-card-note", text: /factor de tiempo es 1/
+      assert_select "dl.game-stats dd.game-stat-value", text: "0 días"
+      assert_select "p.game-card-note", text: ApplicationController.helpers.time_factor_note
     end
   end
 

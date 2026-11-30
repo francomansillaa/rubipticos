@@ -83,20 +83,17 @@ $player-chip-danger-bg: tint-color($theme-danger, 88%);
   border-radius: $border-radius-pill;
 }
 
-.player-chip-amber,
-.player-card-chip-daily {
+.player-chip-amber {
   color: $theme-amber-strong;
   background-color: $theme-amber-soft;
 }
 
-.player-chip-indigo,
-.player-card-chip-free {
+.player-chip-indigo {
   color: $theme-indigo;
   background-color: $theme-surface-muted;
 }
 
-.player-chip-success,
-.player-card-chip-leaderboard {
+.player-chip-success {
   color: $player-chip-success-color;
   background-color: $player-chip-success-bg;
 }
