@@ -70,91 +70,91 @@ nodes:
 
   type_anagrama:
     title: "Anagrama"
-    message: "Anagrama: reordena todas las letras del material cuando aparece un indicador de mezcla (loco, revuelto, agitado, desordenado).\n\nEjemplo: «Fruta cítrica con MALI agitado (4)»\n• Definición: Fruta cítrica\n• Indicador: agitado\n• Material: MALI → LIMA."
+    message: "Reordena todas las letras del material cuando aparece un indicador de mezcla (loco, revuelto, agitado, desordenado).\n\nEjemplo: «Fruta cítrica con MALI agitado (4)»\n• Definición: Fruta cítrica\n• Indicador: agitado\n• Material: MALI → LIMA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_oculta:
     title: "Oculta"
-    message: "Oculta: la respuesta está escrita de corrido y sin alterar su orden dentro de palabras consecutivas del enunciado.\n\nEjemplo: «Árbol escondido en el parque pinocho (4)»\n• Definición: Árbol\n• Indicador: escondido en\n• Material: parque PINOcho → PINO."
+    message: "La respuesta está escrita de corrido y sin alterar su orden dentro de palabras consecutivas del enunciado.\n\nEjemplo: «Árbol escondido en el parque pinocho (4)»\n• Definición: Árbol\n• Indicador: escondido en\n• Material: parque PINOcho → PINO."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_charada:
     title: "Charada"
-    message: "Charada: une en secuencia dos o más piezas o palabras cortas para formar la respuesta completa.\n\nEjemplo: «Insecto formado por MAR, I y POSA (8)»\n• Definición: Insecto\n• Indicador: formado por\n• Material: MAR + I + POSA → MARIPOSA."
+    message: "Une en secuencia dos o más piezas o palabras cortas para formar la respuesta completa.\n\nEjemplo: «Insecto formado por MAR, I y POSA (8)»\n• Definición: Insecto\n• Indicador: formado por\n• Material: MAR + I + POSA → MARIPOSA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_contenedor:
     title: "Contenedor"
-    message: "Contenedor: inserta un bloque de letras dentro de otro siguiendo un indicador de inclusión (en, dentro de, rodeado por, mete).\n\nEjemplo: «Ave cuando PA mete AT dentro (4)»\n• Definición: Ave\n• Indicador: mete ... dentro\n• Material: P + AT + A → PATA."
+    message: "Inserta un bloque de letras dentro de otro siguiendo un indicador de inclusión (en, dentro de, rodeado por, mete).\n\nEjemplo: «Ave cuando PA mete AT dentro (4)»\n• Definición: Ave\n• Indicador: mete ... dentro\n• Material: P + AT + A → PATA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_inversion:
     title: "Inversión"
-    message: "Inversión: da vuelta las letras del material de derecha a izquierda (al revés, regresa, vuelve, sube).\n\nEjemplo: «Fruto seco que regresa de ZEUN (4)»\n• Definición: Fruto seco\n• Indicador: que regresa\n• Material: ZEUN al revés → NUEZ."
+    message: "Da vuelta las letras del material de derecha a izquierda (al revés, regresa, vuelve, sube).\n\nEjemplo: «Fruto seco que regresa de ZEUN (4)»\n• Definición: Fruto seco\n• Indicador: que regresa\n• Material: ZEUN al revés → NUEZ."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_supresion:
     title: "Supresión"
-    message: "Supresión: elimina la primera, la última o una letra interna de una palabra base según el indicador (sin cabeza, sin cola, pierde el centro).\n\nEjemplo: «Instrumento para bogar al quitarle la cola a REMOS (4)»\n• Definición: Instrumento para bogar\n• Indicador: al quitarle la cola\n• Material: REMOS sin la S → REMO."
+    message: "Elimina la primera, la última o una letra interna de una palabra base según el indicador (sin cabeza, sin cola, pierde el centro).\n\nEjemplo: «Instrumento para bogar al quitarle la cola a REMOS (4)»\n• Definición: Instrumento para bogar\n• Indicador: al quitarle la cola\n• Material: REMOS sin la S → REMO."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_homofono:
     title: "Homófono"
-    message: "Homófono: la respuesta suena igual al pronunciarse en voz alta que otra palabra indicada en el enunciado (suena como, dicen, al oído).\n\nEjemplo: «Saludo que suena como una onda del mar (4)»\n• Definición: Saludo\n• Indicador: que suena como\n• Material: OLA → HOLA."
+    message: "La respuesta suena igual al pronunciarse en voz alta que otra palabra indicada en el enunciado (suena como, dicen, al oído).\n\nEjemplo: «Saludo que suena como una onda del mar (4)»\n• Definición: Saludo\n• Indicador: que suena como\n• Material: OLA → HOLA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_doble_definicion:
     title: "Doble definición"
-    message: "Doble definición: no tiene indicador ni juego de letras. Presenta dos significados distintos de la misma palabra.\n\nEjemplo: «Árbol tropical o parte interior de la mano (5)»\n• Definición 1: Árbol tropical\n• Definición 2: Parte interior de la mano\n• Respuesta: PALMA."
+    message: "No tiene indicador ni juego de letras. Presenta dos significados distintos de la misma palabra.\n\nEjemplo: «Árbol tropical o parte interior de la mano (5)»\n• Definición 1: Árbol tropical\n• Definición 2: Parte interior de la mano\n• Respuesta: PALMA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_iniciales:
     title: "Iniciales"
-    message: "Iniciales: toma únicamente la primera letra de cada palabra del fragmento señalado (principios de, cabezas de, iniciales de).\n\nEjemplo: «Astro nocturno con iniciales de luz única negra azul (4)»\n• Definición: Astro nocturno\n• Indicador: iniciales de\n• Material: Luz Única Negra Azul → LUNA."
+    message: "Toma únicamente la primera letra de cada palabra del fragmento señalado (principios de, cabezas de, iniciales de).\n\nEjemplo: «Astro nocturno con iniciales de luz única negra azul (4)»\n• Definición: Astro nocturno\n• Indicador: iniciales de\n• Material: Luz Única Negra Azul → LUNA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_finales:
     title: "Finales"
-    message: "Finales: toma la última letra de cada palabra del fragmento señalado en orden (colas de, finales de, extremos derechos de).\n\nEjemplo: «Metal precioso con finales de alto, mar y vino (3)»\n• Definición: Metal precioso\n• Indicador: finales de\n• Material: altO, maR, vinO → ORO."
+    message: "Toma la última letra de cada palabra del fragmento señalado en orden (colas de, finales de, extremos derechos de).\n\nEjemplo: «Metal precioso con finales de alto, mar y vino (3)»\n• Definición: Metal precioso\n• Indicador: finales de\n• Material: altO, maR, vinO → ORO."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_sustitucion:
     title: "Sustitución"
-    message: "Sustitución: cambia una letra o grupo de letras por otro dentro de una palabra conocida.\n\nEjemplo: «Vestimenta tras cambiar la S de SOPA por R (4)»\n• Definición: Vestimenta\n• Indicador: tras cambiar la S ... por R\n• Material: SOPA → ROPA."
+    message: "Cambia una letra o grupo de letras por otro dentro de una palabra conocida.\n\nEjemplo: «Vestimenta tras cambiar la S de SOPA por R (4)»\n• Definición: Vestimenta\n• Indicador: tras cambiar la S ... por R\n• Material: SOPA → ROPA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_simbolos:
     title: "Símbolos"
-    message: "Símbolos: emplea abreviaturas conocidas, números romanos, puntos cardinales o símbolos químicos (por ejemplo, Sur = S, Oxígeno = O, mil = M).\n\nEjemplo: «Afirmación formada por Sur e Yodo (2)»\n• Definición: Afirmación\n• Indicador: formada por\n• Material: Sur (S) + Yodo (I) → SÍ."
+    message: "Emplea abreviaturas conocidas, números romanos, puntos cardinales o símbolos químicos (por ejemplo, Sur = S, Oxígeno = O, mil = M).\n\nEjemplo: «Afirmación formada por Sur e Yodo (2)»\n• Definición: Afirmación\n• Indicador: formada por\n• Material: Sur (S) + Yodo (I) → SÍ."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types
 
   type_combinada:
     title: "Combinada"
-    message: "Combinada: encadena dos o más mecanismos distintos en un mismo enunciado (por ejemplo, inicial + inversión).\n\nEjemplo: «Ciudad italiana con inicial de rey y AMO al revés (4)»\n• Definición: Ciudad italiana\n• Mecanismo 1: inicial de Rey → R\n• Mecanismo 2: AMO al revés → OMA\n• Respuesta: ROMA."
+    message: "Encadena dos o más mecanismos distintos en un mismo enunciado (por ejemplo, inicial + inversión).\n\nEjemplo: «Ciudad italiana con inicial de rey y AMO al revés (4)»\n• Definición: Ciudad italiana\n• Mecanismo 1: inicial de Rey → R\n• Mecanismo 2: AMO al revés → OMA\n• Respuesta: ROMA."
     options:
       - label: "Ver otros tipos de críptico"
         next: cryptic_types

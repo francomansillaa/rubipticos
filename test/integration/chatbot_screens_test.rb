@@ -7,11 +7,11 @@ class ChatbotScreensTest < ActionDispatch::IntegrationTest
     @start_node = @script.node(@script.start_id)
   end
 
-  test "the panel is a dialog with the assistant name and a labelled close button" do
+  test "the panel is a region with the assistant name and a labelled close button" do
     get root_url
 
     assert_response :success
-    assert_select "#chatbot-widget section#chatbot-panel.chatbot-panel[role='dialog'][aria-label=?]", "Asistente de reglas" do
+    assert_select "#chatbot-widget section#chatbot-panel.chatbot-panel[role='region'][aria-label=?]", "Asistente de reglas" do
       assert_select ".chatbot-header h2.chatbot-header-title", text: "Asistente de reglas"
       assert_select ".chatbot-header button.chatbot-close[aria-label=?]", "Cerrar el asistente", count: 1
       assert_select "turbo-frame#chatbot.chatbot-frame[src=?]", chatbot_path

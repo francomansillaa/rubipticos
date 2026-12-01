@@ -99,4 +99,14 @@ class ChatbotScriptTest < ActiveSupport::TestCase
       assert_includes node.message, "Ejemplo:"
     end
   end
+
+  test "no node of the real script repeats its title at the start of the message" do
+    script = ChatbotScript.default
+
+    script.nodes.each_value do |node|
+      next if node.title.blank?
+
+      assert_not node.message.start_with?(node.title), "Expected node #{node.id} not to repeat its title in the message"
+    end
+  end
 end

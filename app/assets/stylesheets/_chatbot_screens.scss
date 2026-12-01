@@ -1,6 +1,12 @@
+@use "sass:math";
+
 $chatbot-panel-inset: 1.5rem;
+$chatbot-toggle-inset: $spacer;
+$chatbot-toggle-height: math.max($theme-tap-target, $font-size-base * $line-height-base + $input-btn-padding-y * 2 + $theme-border-width * 2);
+$chatbot-toggle-gap: .75rem;
+$chatbot-panel-offset: $chatbot-toggle-inset + $chatbot-toggle-height + $chatbot-toggle-gap;
 $chatbot-panel-width: 25rem;
-$chatbot-panel-gutter: 2rem;
+$chatbot-panel-gutter: $chatbot-panel-inset * 2;
 $chatbot-panel-shadow: 0 1rem 3rem rgba($theme-navy, .3);
 $chatbot-header-padding: .875rem 1rem .875rem 1.25rem;
 $chatbot-body-padding: 1.25rem;
@@ -12,13 +18,13 @@ $chatbot-message-line-height: 1.55;
 .chatbot-panel {
   position: fixed;
   right: $chatbot-panel-inset;
-  bottom: $chatbot-panel-inset;
+  bottom: $chatbot-panel-offset;
   z-index: $zindex-fixed;
   display: flex;
   flex-direction: column;
   width: $chatbot-panel-width;
-  max-width: calc(100vw - #{$chatbot-panel-gutter});
-  max-height: calc(100vh - #{$chatbot-panel-inset * 2});
+  max-width: calc(100% - #{$chatbot-panel-gutter});
+  max-height: calc(100% - #{$chatbot-panel-offset + $chatbot-panel-inset});
   overflow: hidden;
   background-color: $theme-surface;
   border: $theme-border-width solid $theme-border;
