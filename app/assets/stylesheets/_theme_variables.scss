@@ -66,8 +66,8 @@ $headings-font-family: $theme-font-display;
 $headings-font-weight: 600;
 $headings-color: $theme-navy;
 
-@function theme-tap-padding($content-height, $border-width: 0) {
-  @return ($theme-tap-target - $content-height - $border-width * 2) * .5;
+@function theme-tap-padding($content-height, $border-width: 0, $target-height: $theme-tap-target) {
+  @return ($target-height - $content-height - $border-width * 2) * .5;
 }
 
 $font-size-base: 1rem;

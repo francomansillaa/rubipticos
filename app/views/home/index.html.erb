@@ -1,34 +1,76 @@
-<h1 class="fw-bold mb-3"><%= t(".title") %></h1>
+<section class="player-panel mb-5">
+  <p class="player-panel-eyebrow mb-2"><%= t(".greeting", name: current_player.name) %></p>
+  <h1 class="player-panel-title mb-3"><%= t(".title") %></h1>
 
-<p class="mb-2"><%= t(".greeting", name: current_player.name) %></p>
+  <% if @welcome_text.present? %>
+    <p class="lead player-panel-lead mb-4"><%= @welcome_text %></p>
+  <% else %>
+    <p class="player-panel-lead mb-4"><%= t(".subtitle") %></p>
+  <% end %>
 
-<% if @welcome_text.present? %>
-  <p class="lead"><%= @welcome_text %></p>
-<% end %>
-
-<% if @daily_cryptic %>
-  <div class="card mb-3 shadow-sm">
-    <div class="card-body">
-      <h2 class="card-title h5 fw-bold"><%= t(".daily_cryptic.title") %></h2>
-      <p class="card-text"><%= t(".daily_cryptic.description") %></p>
-      <% if @daily_already_played %>
-        <p class="card-text text-muted mb-0"><%= t(".daily_cryptic.already_played") %></p>
-      <% else %>
-        <%= button_to t(".daily_cryptic.play"), daily_game_path, class: "btn btn-primary" %>
-      <% end %>
-    </div>
+  <div class="d-flex flex-wrap gap-3">
+    <%= link_to t(".play_now"), "#play-options", class: "btn btn-light player-panel-action" %>
+    <button type="button" class="btn btn-outline-light player-panel-action player-panel-action-outline" <%= tag.attributes(chatbot_toggle_attributes) %>>
+      <%= t("navigation.how_to_play") %>
+    </button>
   </div>
-<% end %>
+</section>
 
-<%= form_with url: games_path, class: "d-flex flex-column flex-sm-row gap-2 mb-3" do |form| %>
-  <%= form.label :difficulty, t(".difficulty"), class: "visually-hidden" %>
-  <%= form.select :difficulty,
-        Cryptic::DIFFICULTIES.map { |difficulty| [ t("cryptics.difficulties.#{difficulty}"), difficulty ] },
-        {}, class: "form-select" %>
-  <%= form.submit t(".play"), class: "btn btn-primary" %>
-<% end %>
+<section id="play-options" class="mb-5">
+  <h2 class="player-section-title mb-2"><%= t(".play_options.title") %></h2>
+  <p class="player-section-lead mb-4"><%= t(".play_options.subtitle") %></p>
 
-<div class="d-flex flex-wrap gap-3">
-  <%= link_to t(".change_name"), edit_player_path, class: "link-secondary" %>
-  <%= link_to t(".start_over"), new_player_reset_path, class: "link-secondary" %>
+  <div class="player-cards">
+    <% if @daily_cryptic %>
+      <%= render layout: "home/play_card",
+            locals: { variant: "daily",
+                      chip: t(".play_options.daily.chip"),
+                      title: t(".daily_cryptic.title"),
+                      description: t(".daily_cryptic.description") } do %>
+        <% if @daily_already_played %>
+          <p class="player-card-text mb-0"><%= t("home.index.daily_cryptic.already_played") %></p>
+        <% else %>
+          <%= button_to t("home.index.daily_cryptic.play"), daily_game_path, class: "btn btn-primary" %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <%= render layout: "home/play_card",
+          locals: { variant: "free",
+                    chip: t(".play_options.free.chip"),
+                    title: t(".play_options.free.title"),
+                    description: t(".play_options.free.description") } do %>
+      <%= form_with url: games_path do |form| %>
+        <fieldset class="mb-3">
+          <legend class="visually-hidden"><%= t("home.index.difficulty") %></legend>
+
+          <div class="player-options">
+            <% Cryptic::DIFFICULTIES.each_with_index do |difficulty, index| %>
+              <label class="player-option">
+                <%= form.radio_button :difficulty, difficulty, checked: index.zero?, class: "player-option-input" %>
+                <span class="player-option-name d-block mt-2"><%= t("cryptics.difficulties.#{difficulty}") %></span>
+                <% if (setting = @difficulty_settings[difficulty]) %>
+                  <span class="player-option-meta d-block"><%= difficulty_scoring_summary(setting) %></span>
+                <% end %>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+
+        <%= form.submit t("home.index.play"), class: "btn btn-primary" %>
+      <% end %>
+    <% end %>
+
+    <%= render layout: "home/play_card",
+          locals: { variant: "leaderboard",
+                    chip: t(".play_options.leaderboard.chip"),
+                    title: t(".play_options.leaderboard.title"),
+                    description: t(".play_options.leaderboard.description") } do %>
+      <%= link_to t("home.index.play_options.leaderboard.link"), leaderboards_path, class: "btn btn-link px-0" %>
+    <% end %>
+  </div>
+</section>
+
+<div>
+  <%= link_to t(".change_name"), edit_player_path, class: "btn btn-link px-0" %>
 </div>

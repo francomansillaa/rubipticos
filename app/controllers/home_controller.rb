@@ -7,6 +7,7 @@ class HomeController < ApplicationController
     @welcome_text = Setting.current.welcome_text
     @daily_cryptic = DailyCrypticPicker.call
     @daily_already_played = @daily_cryptic.present? && current_player.played?(@daily_cryptic)
+    @difficulty_settings = DifficultySetting.indexed_by_difficulty
   end
 
   private

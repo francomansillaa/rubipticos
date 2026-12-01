@@ -7,6 +7,13 @@ module ApplicationHelper
     ]
   end
 
+  def chatbot_toggle_attributes
+    {
+      data: { chatbot_target: "button", action: "chatbot#toggle" },
+      aria: { expanded: false, controls: "chatbot-panel" }
+    }
+  end
+
   def format_duration(total_seconds)
     hours, remainder = total_seconds.divmod(3600)
     minutes, seconds = remainder.divmod(60)

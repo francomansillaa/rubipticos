@@ -1,0 +1,213 @@
+$player-panel-radius: 1rem;
+$player-card-padding: 1.75rem;
+$player-option-padding: 1.5rem;
+$player-option-border-width: .125rem;
+$player-control-height: 3.25rem;
+$player-control-font-size: 1.0625rem;
+$player-control-border-width: .125rem;
+$player-control-radius: .625rem;
+$player-on-navy-color: rgba($theme-surface, .82);
+$player-on-navy-border-color: rgba($theme-surface, .45);
+$player-chip-success-color: shade-color($theme-success, 25%);
+$player-chip-success-bg: tint-color($theme-success, 88%);
+
+.player-panel {
+  padding: clamp(1.75rem, 5vw, 3rem);
+  color: $player-on-navy-color;
+  background-color: $theme-navy;
+  border-radius: $player-panel-radius;
+}
+
+.player-panel-eyebrow {
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $theme-amber;
+}
+
+.player-panel-title {
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: $theme-surface;
+}
+
+.player-panel-lead {
+  max-width: 32.5rem;
+  font-size: 1.125rem;
+  color: $player-on-navy-color;
+}
+
+.player-panel-action {
+  padding-inline: 1.5rem;
+  font-weight: 600;
+}
+
+.player-panel-action-outline {
+  border-color: $player-on-navy-border-color;
+}
+
+.player-section-title {
+  font-size: 2rem;
+}
+
+.player-section-lead {
+  color: $theme-muted;
+}
+
+.player-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.player-card {
+  display: flex;
+  flex: 1 1 18.75rem;
+  flex-direction: column;
+  padding: $player-card-padding;
+  background-color: $theme-surface;
+  border: $theme-border-width solid $theme-border;
+  border-radius: $player-panel-radius;
+}
+
+.player-card-chip {
+  align-self: flex-start;
+  padding: .25rem .625rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  border-radius: $border-radius-pill;
+}
+
+.player-card-chip-daily {
+  color: $theme-amber-strong;
+  background-color: $theme-amber-soft;
+}
+
+.player-card-chip-free {
+  color: $theme-indigo;
+  background-color: $theme-surface-muted;
+}
+
+.player-card-chip-leaderboard {
+  color: $player-chip-success-color;
+  background-color: $player-chip-success-bg;
+}
+
+.player-card-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.player-card-text {
+  color: $theme-muted;
+}
+
+.player-card-actions {
+  margin-top: auto;
+}
+
+.player-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.player-option {
+  display: block;
+  flex: 1 1 13.75rem;
+  padding: $player-option-padding;
+  cursor: pointer;
+  background-color: $theme-surface;
+  border: $theme-border-width solid $theme-border;
+  border-radius: $player-panel-radius;
+}
+
+.player-option:has(input:checked) {
+  padding: $player-option-padding - ($player-option-border-width - $theme-border-width);
+  background-color: $theme-surface-muted;
+  border-width: $player-option-border-width;
+  border-color: $theme-indigo;
+}
+
+.player-option:has(input:focus-visible) {
+  outline: var(--rb-focus-ring-width) solid var(--rb-amber);
+  outline-offset: var(--rb-focus-ring-offset);
+  box-shadow: var(--rb-focus-ring-inner);
+}
+
+.player-option-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: $theme-indigo;
+}
+
+.player-option-name {
+  font-family: $headings-font-family;
+  font-size: 1.375rem;
+  color: $theme-navy;
+}
+
+.player-option-meta {
+  font-size: .875rem;
+  color: $theme-muted;
+}
+
+.player-form-card {
+  max-width: 35rem;
+  padding: 2.25rem;
+  margin-inline: auto;
+  background-color: $theme-surface;
+  border: $theme-border-width solid $theme-border;
+  border-radius: $player-panel-radius;
+}
+
+.player-form-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.player-form-lead {
+  color: $theme-muted;
+}
+
+.player-form-label {
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.player-form-input {
+  min-height: $player-control-height;
+  padding-inline: 1rem;
+  font-size: $player-control-font-size;
+  border-width: $player-control-border-width;
+  border-radius: $player-control-radius;
+}
+
+.player-form-error {
+  font-size: .875rem;
+}
+
+.player-form-suggestion {
+  font-weight: 700;
+}
+
+.player-form-submit {
+  padding-block: theme-tap-padding($player-control-font-size * $line-height-base, $theme-border-width, $player-control-height);
+  font-size: $player-control-font-size;
+  font-weight: 600;
+  border-radius: $player-control-radius;
+}
+
+.player-form-reset {
+  padding-top: 1.25rem;
+  margin-top: 1.75rem;
+  border-top: $theme-border-width solid $theme-border;
+}
+
+.player-form-reset-text {
+  font-size: .9375rem;
+  color: $theme-muted;
+}

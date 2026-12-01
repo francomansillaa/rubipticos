@@ -1,7 +1,7 @@
 <div id="chatbot-widget" data-turbo-permanent>
-  <button type="button" data-chatbot-target="button" data-action="chatbot#toggle"
+  <button type="button" <%= tag.attributes(chatbot_toggle_attributes) %>
           class="chatbot-toggle btn btn-primary rounded-pill shadow position-fixed bottom-0 end-0 m-3 d-inline-flex align-items-center gap-2"
-          aria-label="<%= t("chatbot.open") %>" aria-expanded="false" aria-controls="chatbot-panel">
+          aria-label="<%= t("chatbot.open") %>">
     <i class="bi bi-chat-dots" aria-hidden="true"></i>
     <%= t("chatbot.button") %>
   </button>

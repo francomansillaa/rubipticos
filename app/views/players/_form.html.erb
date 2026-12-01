@@ -1,25 +1,40 @@
-<% if @player.errors.any? %>
-  <div class="alert alert-danger" role="alert">
-    <ul class="mb-0">
-      <% @player.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
+<% errors = @player.errors.full_messages %>
+<% described_by = [ "player_name_hint", ("player_name_error" if errors.any?) ].compact %>
+
+<div class="player-form-card">
+  <h1 class="player-form-title mb-2"><%= title %></h1>
+  <p class="player-form-lead mb-4"><%= subtitle %></p>
+
+  <%= form_with model: @player, url: player_path do |form| %>
+    <div class="mb-3">
+      <%= form.label :name, class: "form-label player-form-label" %>
+      <p id="player_name_hint" class="form-text mt-0 mb-2">
+        <%= t("players.form.name_hint", minimum: Player::NAME_LENGTH.min, maximum: Player::NAME_LENGTH.max) %>
+      </p>
+      <%= form.text_field :name,
+            autofocus: true,
+            class: class_names("form-control player-form-input", "is-invalid": errors.any?),
+            aria: { invalid: ("true" if errors.any?), describedby: described_by.join(" ") } %>
+      <% if errors.any? %>
+        <div id="player_name_error" class="invalid-feedback d-block player-form-error"><%= errors.to_sentence %></div>
       <% end %>
-    </ul>
-  </div>
-<% end %>
+    </div>
 
-<%= form_with model: @player, url: player_path, class: "mb-3" do |form| %>
-  <div class="mb-3">
-    <%= form.label :name, class: "form-label" %>
-    <%= form.text_field :name, autofocus: true, class: "form-control" %>
-  </div>
-  <%= form.submit submit_label, class: "btn btn-primary" %>
-<% end %>
+    <%= form.submit submit_label, class: "btn btn-primary w-100 player-form-submit" %>
+  <% end %>
 
-<% if @suggested_name %>
-  <%= button_to t("players.form.use_suggestion", name: @suggested_name),
-        player_path,
-        params: { player: { name: @suggested_name } },
-        method: @player.persisted? ? :patch : :post,
-        class: "btn btn-outline-secondary" %>
-<% end %>
+  <% if @suggested_name %>
+    <%= button_to t("players.form.use_suggestion", name: @suggested_name),
+          player_path,
+          params: { player: { name: @suggested_name } },
+          method: @player.persisted? ? :patch : :post,
+          class: "btn btn-link player-form-suggestion" %>
+  <% end %>
+
+  <% if @player.persisted? %>
+    <div class="player-form-reset">
+      <p class="player-form-reset-text"><%= t("players.form.start_over_warning") %></p>
+      <%= link_to t("players.form.start_over"), new_player_reset_path, class: "btn btn-outline-danger" %>
+    </div>
+  <% end %>
+</div>
