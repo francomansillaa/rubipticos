@@ -1,0 +1,149 @@
+@use "sass:math";
+
+$chatbot-panel-inset: 1.5rem;
+$chatbot-toggle-inset: $spacer;
+$chatbot-toggle-height: math.max($theme-tap-target, $font-size-base * $line-height-base + $input-btn-padding-y * 2 + $theme-border-width * 2);
+$chatbot-toggle-gap: .75rem;
+$chatbot-panel-offset: $chatbot-toggle-inset + $chatbot-toggle-height + $chatbot-toggle-gap;
+$chatbot-panel-width: 25rem;
+$chatbot-panel-gutter: $chatbot-panel-inset * 2;
+$chatbot-panel-shadow: 0 1rem 3rem rgba($theme-navy, .3);
+$chatbot-header-padding: .875rem 1rem .875rem 1.25rem;
+$chatbot-body-padding: 1.25rem;
+$chatbot-body-gap: 1rem;
+$chatbot-option-height: 3rem;
+$chatbot-option-font-size: .9375rem;
+$chatbot-message-line-height: 1.55;
+
+.chatbot-panel {
+  position: fixed;
+  right: $chatbot-panel-inset;
+  bottom: $chatbot-panel-offset;
+  z-index: $zindex-fixed;
+  display: flex;
+  flex-direction: column;
+  width: $chatbot-panel-width;
+  max-width: calc(100% - #{$chatbot-panel-gutter});
+  max-height: calc(100% - #{$chatbot-panel-offset + $chatbot-panel-inset});
+  overflow: hidden;
+  background-color: $theme-surface;
+  border: $theme-border-width solid $theme-border;
+  border-radius: $player-panel-radius;
+  box-shadow: $chatbot-panel-shadow;
+}
+
+.chatbot-header {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: $chatbot-header-padding;
+  color: $theme-surface;
+  background-color: $theme-navy;
+}
+
+.chatbot-header-title {
+  margin-bottom: 0;
+  font-size: 1.125rem;
+  color: $theme-surface;
+}
+
+.chatbot-close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $theme-tap-target;
+  height: $theme-tap-target;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: $theme-surface;
+  background-color: transparent;
+  border: 0;
+  border-radius: $player-control-radius;
+}
+
+.chatbot-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chatbot-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: $chatbot-body-gap;
+  min-height: 0;
+  padding: $chatbot-body-padding;
+  overflow-y: auto;
+}
+
+.chatbot-node-title {
+  margin-bottom: 0;
+  font-size: 1.125rem;
+}
+
+.chatbot-message {
+  margin-bottom: 0;
+  font-size: $chatbot-option-font-size;
+  line-height: $chatbot-message-line-height;
+  color: $theme-navy;
+}
+
+.chatbot-prompt {
+  margin-top: .25rem;
+  margin-bottom: 0;
+  font-size: .875rem;
+  color: $theme-muted;
+}
+
+.chatbot-options {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.chatbot-option {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: $chatbot-option-height;
+  padding-inline: 1rem;
+  font-size: $chatbot-option-font-size;
+  font-weight: 600;
+  color: $theme-indigo;
+  text-align: left;
+  background-color: $theme-surface;
+  border: $theme-border-width solid $theme-indigo;
+  border-radius: $player-control-radius;
+}
+
+.chatbot-option:hover {
+  background-color: $theme-surface-muted;
+}
+
+.chatbot-option-arrow {
+  flex-shrink: 0;
+  font-size: 1.125rem;
+}
+
+.chatbot-footer {
+  padding: .75rem 1.25rem;
+  background-color: $theme-page-bg;
+  border-top: $theme-border-width solid $theme-border;
+}
+
+.chatbot-back {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: $theme-tap-target;
+  font-size: $chatbot-option-font-size;
+  font-weight: 600;
+  color: $theme-indigo;
+  background-color: transparent;
+  border: 0;
+}

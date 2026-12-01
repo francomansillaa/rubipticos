@@ -19,10 +19,13 @@ class ChatbotConversation
   end
 
   def options
-    node = current_node
-    return node.options if node.id == script.start_id
+    current_node.options
+  end
 
-    node.options + [ ChatbotScript::Option.new(label: I18n.t("chatbot.back_to_menu"), target: script.start_id) ]
+  def back_option
+    return nil if current_node.id == script.start_id
+
+    ChatbotScript::Option.new(label: I18n.t("chatbot.back_to_menu"), target: script.start_id)
   end
 
   private

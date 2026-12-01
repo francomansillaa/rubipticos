@@ -263,6 +263,7 @@ es:
     button: Asistente
     open: Abrir el asistente de reglas
     close: Cerrar el asistente
+    prompt: ¿Qué querés ver ahora?
     back_to_menu: Volver al menú
   admin:
     title: Panel de Administración
