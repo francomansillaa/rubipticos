@@ -169,11 +169,15 @@ es:
   leaderboards:
     index:
       title: Tabla de posiciones
+      subtitle: Los %{limit} mejores jugadores. Tu fila aparece resaltada.
+      periods_label: Período de la tabla
+      caption: "Tabla de posiciones · %{period}"
       tabs:
         weekly: Esta semana
         all_time: Histórico
         best_streaks: Mejores rachas
       difficulty_filter:
+        label: Dificultad
         all: Todas
       columns:
         position: "#"
@@ -184,6 +188,7 @@ es:
         no_hint_percentage: "% de resueltos sin pistas"
         streak: Racha
       no_data: "-"
+      own_row: Vos
       best_streak_badge: "Mejor racha: %{days}"
       best_streak_short: "Mejor: %{days}"
       empty: Todavía no hay nadie en la tabla de posiciones.

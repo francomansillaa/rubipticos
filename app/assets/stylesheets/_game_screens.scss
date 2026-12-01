@@ -12,21 +12,14 @@ $game-section-title-font-size: 1.125rem;
 
 .game-main,
 .game-card {
-  background-color: $theme-surface;
-  border: $theme-border-width solid $theme-border;
-}
-
-.game-main,
-.game-card,
-.game-panel,
-.game-start {
-  border-radius: $player-panel-radius;
+  @include player-surface;
 }
 
 .game-panel,
 .game-start {
   color: $player-on-navy-color;
   background-color: $theme-navy;
+  border-radius: $player-panel-radius;
 }
 
 .game-main {

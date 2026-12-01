@@ -1,0 +1,128 @@
+$leaderboard-segment-gap: .25rem;
+$leaderboard-segment-radius: .75rem;
+$leaderboard-option-radius: .5625rem;
+$leaderboard-option-padding-inline: .75rem;
+$leaderboard-option-padding-inline-sm: 1.25rem;
+$leaderboard-table-min-width: 54rem;
+
+.leaderboard-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.leaderboard-lead {
+  color: $theme-muted;
+}
+
+.leaderboard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.leaderboard-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  align-items: center;
+}
+
+.leaderboard-filter-label {
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.leaderboard-segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $leaderboard-segment-gap;
+  padding: $leaderboard-segment-gap;
+
+  @include player-surface($leaderboard-segment-radius);
+}
+
+.leaderboard-segment-option {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: $theme-tap-target;
+  padding-inline: $leaderboard-option-padding-inline;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: $theme-navy;
+  text-align: center;
+  text-decoration: none;
+  background-color: transparent;
+  border-radius: $leaderboard-option-radius;
+
+  @include media-breakpoint-up(sm) {
+    padding-inline: $leaderboard-option-padding-inline-sm;
+  }
+}
+
+.leaderboard-segment-option:hover {
+  color: $theme-navy;
+  background-color: $theme-surface-muted;
+}
+
+.leaderboard-segment-option.active,
+.leaderboard-segment-option.active:hover {
+  color: $theme-surface;
+  background-color: $theme-indigo;
+}
+
+.leaderboard-card {
+  overflow: hidden;
+
+  @include player-surface;
+}
+
+.leaderboard-table {
+  min-width: $leaderboard-table-min-width;
+  margin-bottom: 0;
+}
+
+.leaderboard-table > :not(caption) > * > * {
+  padding: .875rem 1rem;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-bottom-color: $theme-border;
+}
+
+.leaderboard-table > thead > tr > th {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: $theme-muted;
+  background-color: $theme-page-bg;
+  border-bottom: $theme-border-width solid $theme-border;
+}
+
+.leaderboard-table > tfoot {
+  border-top: $theme-border-width solid $theme-border;
+}
+
+.leaderboard-table > :last-child > tr:last-child > td {
+  border-bottom-width: 0;
+}
+
+.leaderboard-table .leaderboard-position {
+  font-family: $headings-font-family;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.leaderboard-table .leaderboard-empty {
+  color: $theme-muted;
+  white-space: normal;
+}
+
+.leaderboard-row-self {
+  --bs-table-bg-type: #{$theme-amber-soft};
+
+  font-weight: 600;
+}
