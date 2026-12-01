@@ -1,7 +1,7 @@
 <% if game_hints.revealed.any? %>
   <ul class="hint-list">
     <% game_hints.revealed.each do |hint| %>
-      <li><strong><%= hint.label %>:</strong> <%= hint.body %></li>
+      <li class="hint-list-item"><strong><%= hint.label %>:</strong> <%= hint.body %></li>
     <% end %>
   </ul>
 <% end %>

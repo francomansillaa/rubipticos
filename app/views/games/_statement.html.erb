@@ -1,1 +1,3 @@
-<p><%= game_hints.highlighted_statement %></p>
+<%= content_tag tag_name,
+      safe_join([ game_hints.highlighted_statement, tag.span(cryptic.enumeration, class: "game-enumeration") ], " "),
+      class: css_class %>

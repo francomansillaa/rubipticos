@@ -1,0 +1,17 @@
+<% if game.attempts_count.positive? %>
+  <section class="game-attempts">
+    <h2 class="game-attempts-title">
+      <%= t("games.show.attempts.title") %>
+      <span class="game-attempts-counter"><%= t("games.show.of_max", count: game.attempts_count, max: Attempt::MAX_ATTEMPTS) %></span>
+    </h2>
+
+    <ul class="game-attempt-list">
+      <% game.attempts.each do |attempt| %>
+        <li class="game-attempt">
+          <span class="game-attempt-guess"><%= attempt.guess %></span>
+          <span class="player-chip player-chip-danger"><%= t("games.show.attempts.incorrect") %></span>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

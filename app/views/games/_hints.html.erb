@@ -1,8 +1,16 @@
 <% game_hints = GameHints.new(game) %>
 
-<%= turbo_frame_tag dom_id(game, :hints) do %>
-  <%= render "games/statement", game_hints: game_hints %>
-  <p><%= game.cryptic.enumeration %></p>
+<%= turbo_frame_tag dom_id(game, :hints), class: "game-hints" do %>
+  <% if game.in_progress? %>
+    <div class="game-chips">
+      <%= render "games/difficulty_chip", cryptic: game.cryptic %>
+      <%= render "games/hint_chip", game_hints: game_hints %>
+    </div>
+    <%= render "games/statement", game_hints: game_hints, cryptic: game.cryptic, tag_name: "h1", css_class: "game-statement" %>
+  <% else %>
+    <%= render "games/statement", game_hints: game_hints, cryptic: game.cryptic, tag_name: "p", css_class: "game-result-statement" %>
+  <% end %>
+
   <%= render "games/hint_list", game_hints: game_hints %>
   <%= render "games/hint_button", game: game, game_hints: game_hints %>
 <% end %>

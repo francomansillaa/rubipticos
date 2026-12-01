@@ -1,0 +1,9 @@
+<section class="game-main">
+  <%= render "games/difficulty_chip", cryptic: game.cryptic %>
+  <h1 class="game-title"><%= t("games.show.title") %></h1>
+
+  <div class="game-start">
+    <p class="game-start-text"><%= t("games.show.pending_note") %></p>
+    <%= button_to t("games.show.play"), game_start_path(game), class: "btn btn-warning game-start-button" %>
+  </div>
+</section>

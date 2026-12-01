@@ -30,8 +30,8 @@ class PlayerScreensTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#play-options .player-card", 2
-    assert_select "#play-options .player-card-chip-free", text: "Partida libre"
-    assert_select "#play-options .player-card-chip-leaderboard", text: "Competencia"
+    assert_select "#play-options .player-chip.player-chip-indigo", text: "Partida libre"
+    assert_select "#play-options .player-chip.player-chip-success", text: "Competencia"
     assert_select "#play-options a[href=?]", leaderboards_path, text: "Ver la tabla completa"
   end
 
@@ -42,7 +42,7 @@ class PlayerScreensTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#play-options .player-card", 3
-    assert_select "#play-options .player-card-chip-daily", text: "Vale el doble"
+    assert_select "#play-options .player-chip.player-chip-amber", text: "Vale el doble"
     assert_select "#play-options form[action=?]", daily_game_path
   end
 

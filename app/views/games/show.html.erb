@@ -1,20 +1,26 @@
-<h1 class="fw-bold mb-3"><%= t(".title") %></h1>
-
 <% if @game.pending? %>
-  <p><%= t(".pending_difficulty", difficulty: t("cryptics.difficulties.#{@game.cryptic.difficulty}")) %></p>
-  <%= button_to t(".play"), game_start_path(@game), class: "btn btn-primary" %>
+  <%= render "games/pending", game: @game %>
 <% else %>
-  <%= render "games/stopwatch", game: @game %>
-  <div class="mb-3">
-    <%= render "games/hints", game: @game %>
+  <div class="game-columns">
+    <section class="game-main">
+      <% if @game.in_progress? %>
+        <%= render "games/hints", game: @game %>
+        <%= render "games/attempt_form", game: @game %>
+        <%= render "games/surrender_button", game: @game %>
+        <p class="game-note"><%= scoring_note %></p>
+        <%= render "games/attempts", game: @game %>
+      <% else %>
+        <%= render "games/result", game: @game %>
+      <% end %>
+    </section>
+
+    <aside class="game-aside">
+      <% if @game.in_progress? %>
+        <%= render "games/stats", game: @game %>
+        <%= render "games/assistant_panel" %>
+      <% else %>
+        <%= render "games/points", game: @game %>
+      <% end %>
+    </aside>
   </div>
-
-  <% if @game.in_progress? %>
-    <div class="mb-3">
-      <%= render "games/attempt_form", game: @game %>
-    </div>
-  <% end %>
-
-  <%= render "games/surrender_button", game: @game %>
-  <%= render "games/result", game: @game if @game.finished? %>
 <% end %>
