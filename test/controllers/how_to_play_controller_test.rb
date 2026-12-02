@@ -5,6 +5,6 @@ class HowToPlayControllerTest < ActionDispatch::IntegrationTest
     get how_to_play_path
 
     assert_response :success
-    assert_select ".row-cols-1 .card", count: Cryptic::CRYPTIC_TYPES.size
+    assert_select ".how-to-play-types .how-to-play-type", count: Cryptic::CRYPTIC_TYPES.size
   end
 end

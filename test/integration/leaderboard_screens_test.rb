@@ -10,8 +10,8 @@ class LeaderboardScreensTest < ActionDispatch::IntegrationTest
     get leaderboards_url
 
     assert_response :success
-    assert_select "h1.leaderboard-title", text: "Tabla de posiciones"
-    assert_select "p.leaderboard-lead",
+    assert_select "h1.page-title", text: "Tabla de posiciones"
+    assert_select "p.page-lead",
                   text: "Los #{LeaderboardQuery::TOP_LIMIT} mejores jugadores. Tu fila aparece resaltada."
   end
 

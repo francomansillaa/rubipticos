@@ -1,49 +1,36 @@
-<div class="container py-4">
-  <div class="mb-4">
-    <h1 class="fw-bold"><%= t(".title") %></h1>
-    <p class="lead text-muted"><%= t(".subtitle", name: current_player.name) %></p>
-  </div>
+<h1 class="page-title mb-2"><%= t(".title") %></h1>
+<p class="page-lead mb-4"><%= t(".subtitle", name: current_player.name) %></p>
 
-  <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
-    <div class="col">
-      <div class="card h-100 shadow-sm text-center">
-        <div class="card-body py-4">
-          <h2 class="h6 text-uppercase text-muted fw-bold mb-2"><%= t(".current_label") %></h2>
-          <p class="display-4 fw-bold text-primary mb-0"><%= t(".days", count: @current_streak) %></p>
-        </div>
-      </div>
-    </div>
+<div class="streak-counters mb-4">
+  <%= render "streaks/counter", variant: "current", label: t(".current_label"), value: t(".days", count: @current_streak) %>
+  <%= render "streaks/counter", variant: "best", label: t(".best_label"), value: t(".days", count: @best_streak) %>
+</div>
 
-    <div class="col">
-      <div class="card h-100 shadow-sm text-center">
-        <div class="card-body py-4">
-          <h2 class="h6 text-uppercase text-muted fw-bold mb-2"><%= t(".best_label") %></h2>
-          <p class="display-4 fw-bold text-success mb-0"><%= t(".days", count: @best_streak) %></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
+<div class="mb-4">
   <% if @current_streak.zero? && @best_streak.zero? %>
-    <div class="alert alert-info mb-4">
-      <h2 class="h5 alert-heading fw-bold"><%= t(".empty.heading") %></h2>
-      <p class="mb-0"><%= t(".empty.body") %></p>
-    </div>
+    <%= render layout: "streaks/status", locals: { tone: "indigo", chip: t(".empty.chip") } do %>
+      <h2 class="streak-status-title"><%= t("streaks.show.empty.heading") %></h2>
+      <p class="streak-status-text"><%= t("streaks.show.empty.body") %></p>
+    <% end %>
   <% elsif @current_streak.zero? %>
-    <div class="alert alert-warning mb-4">
-      <h2 class="h5 alert-heading fw-bold"><%= t(".broken_with_record.heading") %></h2>
-      <p class="mb-0"><%= t(".broken_with_record.body", best: t(".days", count: @best_streak)) %></p>
-    </div>
+    <%= render layout: "streaks/status", locals: { tone: "amber", chip: t(".broken_with_record.chip") } do %>
+      <h2 class="streak-status-title"><%= t("streaks.show.broken_with_record.heading") %></h2>
+      <p class="streak-status-text">
+        <%= t("streaks.show.broken_with_record.body", best: t("streaks.show.days", count: @best_streak)) %>
+      </p>
+    <% end %>
   <% else %>
-    <div class="alert alert-success mb-4">
-      <p class="mb-1 fw-semibold"><%= t(".active_notice") %></p>
+    <%= render layout: "streaks/status", locals: { tone: "success", chip: t(".active_chip") } do %>
+      <p class="streak-status-lead"><%= t("streaks.show.active_notice") %></p>
       <% if @last_played_on.present? %>
-        <p class="small mb-0"><%= t(".last_played", date: l(@last_played_on, format: :long)) %></p>
+        <p class="streak-status-note">
+          <%= t("streaks.show.last_played", date: l(@last_played_on, format: :long)) %>
+        </p>
       <% end %>
-    </div>
+    <% end %>
   <% end %>
+</div>
 
-  <div class="text-center">
-    <%= link_to t(".play_button"), root_path, class: "btn btn-primary btn-lg" %>
-  </div>
+<div class="streak-cta">
+  <%= link_to t(".play_button"), root_path, class: "btn btn-primary streak-play" %>
 </div>

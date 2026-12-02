@@ -36,6 +36,15 @@
   padding-bottom: calc(var(--rb-tap-target) + 2rem);
 }
 
+.page-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.page-lead {
+  color: $theme-muted;
+}
+
 .chatbot-toggle {
   min-height: var(--rb-tap-target);
   z-index: $zindex-fixed;

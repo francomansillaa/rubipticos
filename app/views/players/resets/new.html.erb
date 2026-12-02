@@ -1,14 +1,20 @@
-<div class="row justify-content-center">
-  <div class="col-12 col-sm-10 col-md-8 col-lg-6">
-    <h1 class="fw-bold mb-3"><%= t(".title") %></h1>
+<div class="player-form-card">
+  <h1 class="player-form-title mb-3"><%= t(".title") %></h1>
 
-    <div class="alert alert-warning" role="alert">
-      <%= t(".warning") %>
-    </div>
+  <div class="reset-warning mb-4" role="alert">
+    <span class="reset-warning-label">
+      <i class="bi bi-exclamation-triangle-fill reset-warning-icon" aria-hidden="true"></i>
+      <%= t(".warning_label") %>
+    </span>
+    <p class="reset-warning-text"><%= t(".warning") %></p>
+  </div>
 
-    <div class="d-flex flex-wrap gap-2">
-      <%= button_to t(".confirm"), player_reset_path, method: :post, class: "btn btn-danger" %>
-      <%= link_to t(".cancel"), root_path, class: "btn btn-outline-secondary" %>
-    </div>
+  <div class="reset-actions">
+    <%= button_to t(".confirm"),
+          player_reset_path,
+          method: :post,
+          form_class: "reset-action-form",
+          class: "btn btn-danger reset-action" %>
+    <%= link_to t(".cancel"), root_path, class: "btn btn-secondary reset-action" %>
   </div>
 </div>
