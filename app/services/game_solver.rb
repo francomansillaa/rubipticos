@@ -22,7 +22,8 @@ class GameSolver
         reference_seconds: difficulty_setting.reference_seconds,
         elapsed_seconds: elapsed_seconds,
         hints_used: game.hints_used,
-        streak_days: streak_days
+        streak_days: streak_days,
+        multiplier: points_multiplier
       )
 
       game.update!(status: :solved, finished_at: finished_at, points: points, streak_days: streak_days)
@@ -33,8 +34,11 @@ class GameSolver
     attr_reader :game
 
     def base_points
-      points = cryptic_type_score.points * difficulty_setting.multiplier.to_r
-      game.daily? ? points * DAILY_POINTS_MULTIPLIER : points
+      cryptic_type_score.points * difficulty_setting.multiplier.to_r
+    end
+
+    def points_multiplier
+      game.daily? ? DAILY_POINTS_MULTIPLIER : 1
     end
 
     def cryptic_type_score

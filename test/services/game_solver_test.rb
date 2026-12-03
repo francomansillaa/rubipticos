@@ -47,6 +47,25 @@ class GameSolverTest < ActiveSupport::TestCase
     assert_equal 4, game.streak_days
   end
 
+  test "a daily game solved in the worst case still scores the doubled 10 point minimum" do
+    cryptic_type_scores(:contenedor).update!(points: 10)
+    difficulty_settings(:medio).update!(multiplier: 1, reference_seconds: 180)
+    game = nil
+
+    travel_to FIXED_NOW do
+      player = Player.create!(token: "game-solver-daily-minimum", name: "Jugador Mínimo")
+      game = build_game(player: player, daily: true)
+      Game::MAX_HINTS.times { game.request_hint! }
+    end
+
+    result = travel_to(FIXED_NOW + 60.seconds) { GameSolver.call(game: game) }
+
+    assert result
+    game.reload
+    assert game.solved?
+    assert_equal 20, game.points
+  end
+
   test "a non daily game does not get the doubled score" do
     cryptic_type_scores(:contenedor).update!(points: 100)
     difficulty_settings(:medio).update!(multiplier: 2, reference_seconds: 180)
