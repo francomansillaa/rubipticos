@@ -103,6 +103,12 @@ class ScoreCalculatorTest < ActiveSupport::TestCase
     assert_equal 10, points
   end
 
+  test "the multiplier applies on top of the 10 point minimum instead of the raw score" do
+    points = ScoreCalculator.call(base_points: 20, reference_seconds: 100, elapsed_seconds: 100, hints_used: 4, streak_days: 0, multiplier: 2)
+
+    assert_equal 20, points
+  end
+
   test "the result is always an Integer" do
     points = ScoreCalculator.call(base_points: 200, reference_seconds: 180, elapsed_seconds: 240, hints_used: 1, streak_days: 4)
 

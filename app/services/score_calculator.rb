@@ -6,31 +6,33 @@ class ScoreCalculator
   STREAK_BONUS_PER_DAY = Rational(1, 20)
   MAXIMUM_STREAK_FACTOR = Rational(3, 2)
 
-  def self.call(base_points:, reference_seconds:, elapsed_seconds:, hints_used:, streak_days:)
+  def self.call(base_points:, reference_seconds:, elapsed_seconds:, hints_used:, streak_days:, multiplier: 1)
     new(
       base_points: base_points,
       reference_seconds: reference_seconds,
       elapsed_seconds: elapsed_seconds,
       hints_used: hints_used,
-      streak_days: streak_days
+      streak_days: streak_days,
+      multiplier: multiplier
     ).call
   end
 
-  def initialize(base_points:, reference_seconds:, elapsed_seconds:, hints_used:, streak_days:)
+  def initialize(base_points:, reference_seconds:, elapsed_seconds:, hints_used:, streak_days:, multiplier: 1)
     @base_points = base_points
     @reference_seconds = reference_seconds
     @elapsed_seconds = elapsed_seconds
     @hints_used = hints_used
     @streak_days = streak_days
+    @multiplier = multiplier
   end
 
   def call
     points = base_points * time_factor * hints_factor * streak_factor
-    [ points.round, MINIMUM_POINTS ].max
+    [ points.round, MINIMUM_POINTS ].max * multiplier
   end
 
   private
-    attr_reader :base_points, :reference_seconds, :elapsed_seconds, :hints_used, :streak_days
+    attr_reader :base_points, :reference_seconds, :elapsed_seconds, :hints_used, :streak_days, :multiplier
 
     def time_factor
       return MAXIMUM_TIME_FACTOR if elapsed_seconds <= reference_seconds
