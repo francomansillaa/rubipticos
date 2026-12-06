@@ -25,7 +25,13 @@ class GameHintsTest < ActiveSupport::TestCase
     assert_equal [ 1, 2, 3 ], hints.map(&:number)
   end
 
-  test "can_request_more? is false once hints_used reaches the maximum" do
+  test "a complete cryptic offers the four hints in order" do
+    game = games(:diego_facil)
+
+    assert_equal [ :type, :definition, :indicator_and_material, :help ], GameHints.new(game).available.map(&:key)
+  end
+
+  test "can_request_more? is false once hints_used reaches the available count" do
     game = games(:diego_facil)
     4.times { game.request_hint! }
 
@@ -64,25 +70,40 @@ class GameHintsTest < ActiveSupport::TestCase
     assert_includes highlighted_after, "hint-highlight--indicator"
   end
 
-  test "a double definition cryptic shows a notice instead of indicator and material on the third hint" do
+  test "a double definition cryptic offers three hints and the third one is the help" do
     game = double_definition_game
-    3.times { game.request_hint! }
+    hints = GameHints.new(game).available
 
-    hints = GameHints.new(game).revealed
-    assert_equal I18n.t("games.hints.double_definition_notice"), hints.third.body
+    assert_equal 3, hints.size
+    assert_equal [ :type, :definition, :help ], hints.map(&:key)
+    assert_equal 3, hints.third.number
+    assert_equal game.cryptic.hint, hints.third.body
   end
 
-  test "a double definition cryptic keeps the definitions highlighted on the third hint" do
+  test "a cryptic without help offers one hint less" do
+    game = game_for(create_cryptic!(hint: nil))
+    hints = GameHints.new(game).available
+
+    assert_equal 3, hints.size
+    assert_equal [ :type, :definition, :indicator_and_material ], hints.map(&:key)
+  end
+
+  test "a double definition cryptic keeps the definitions highlighted once the definition hint is revealed" do
     game = double_definition_game
     3.times { game.request_hint! }
 
-    assert_includes GameHints.new(game).highlighted_statement, "hint-highlight--definition"
+    highlighted = GameHints.new(game).highlighted_statement
+    assert_includes highlighted, "hint-highlight--definition"
+    assert_not_includes highlighted, "hint-highlight--indicator"
   end
 
   private
     def double_definition_game
-      player = Player.create!(token: "game-hints-#{SecureRandom.hex(4)}", name: "Jugador Doble")
-      cryptic = create_cryptic!(
+      game_for(double_definition_cryptic)
+    end
+
+    def double_definition_cryptic
+      create_cryptic!(
         statement: "Golpe fuerte o bebida de malta",
         answer: "PUNCH",
         definitions: [ "Golpe fuerte", "bebida de malta" ],
@@ -93,6 +114,10 @@ class GameHintsTest < ActiveSupport::TestCase
         hint: "Pensá en inglés.",
         explanation: "PUNCH significa golpe y también es una bebida de malta."
       )
+    end
+
+    def game_for(cryptic)
+      player = Player.create!(token: "game-hints-#{SecureRandom.hex(4)}", name: "Jugador Pistas")
       player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
     end
 end

@@ -1,4 +1,4 @@
 <% if game.in_progress? && game_hints.can_request_more? %>
-  <%= button_to t("games.hints.request_button", number: game_hints.next_hint_number, max: Game::MAX_HINTS),
+  <%= button_to t("games.hints.request_button", label: game_hints.next_hint.label),
         game_hints_path(game), class: "btn btn-outline-primary game-hint-button" %>
 <% end %>

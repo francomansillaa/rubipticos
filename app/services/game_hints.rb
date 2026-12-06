@@ -1,21 +1,33 @@
 class GameHints
-  Hint = Struct.new(:number, :label, :body, keyword_init: true)
+  Hint = Struct.new(:key, :number, :label, :body, keyword_init: true)
 
   def initialize(game)
     @game = game
     @cryptic = game.cryptic
   end
 
+  def available
+    @available ||= build_available
+  end
+
+  def available_count
+    available.size
+  end
+
   def revealed
-    (1..@game.hints_used).map { |number| hint_for(number) }
+    available.first(@game.hints_used)
+  end
+
+  def next_hint
+    available[@game.hints_used]
   end
 
   def next_hint_number
-    @game.hints_used + 1
+    next_hint&.number
   end
 
   def can_request_more?
-    @game.hints_used < Game::MAX_HINTS
+    @game.hints_used < available_count
   end
 
   def highlighted_statement
@@ -23,23 +35,19 @@ class GameHints
   end
 
   private
-    def hint_for(number)
-      case number
-      when 1 then Hint.new(number: 1, label: I18n.t("games.hints.labels.type"), body: type_body)
-      when 2 then Hint.new(number: 2, label: I18n.t("games.hints.labels.definition"), body: joined(@cryptic.definitions))
-      when 3 then Hint.new(number: 3, label: I18n.t("games.hints.labels.indicator_and_material"), body: indicator_and_material_body)
-      when 4 then Hint.new(number: 4, label: I18n.t("games.hints.labels.help"), body: @cryptic.hint)
+    def build_available
+      bodies.reject { |_key, body| body.blank? }.each_with_index.map do |(key, body), index|
+        Hint.new(key: key, number: index + 1, label: I18n.t("games.hints.labels.#{key}"), body: body)
       end
     end
 
-    def type_body
-      I18n.t("cryptics.types.#{@cryptic.cryptic_type}")
-    end
-
-    def indicator_and_material_body
-      return I18n.t("games.hints.double_definition_notice") if @cryptic.doble_definicion?
-
-      joined(@cryptic.indicators + @cryptic.material)
+    def bodies
+      {
+        type: I18n.t("cryptics.types.#{@cryptic.cryptic_type}"),
+        definition: joined(@cryptic.definitions),
+        indicator_and_material: joined(@cryptic.indicators + @cryptic.material),
+        help: @cryptic.hint
+      }
     end
 
     def joined(values)
@@ -47,10 +55,11 @@ class GameHints
     end
 
     def fragments_to_highlight
+      revealed_keys = revealed.map(&:key)
       fragments = []
-      fragments += highlight_fragments(@cryptic.definitions, "definition") if @game.hints_used >= 2
+      fragments += highlight_fragments(@cryptic.definitions, "definition") if revealed_keys.include?(:definition)
 
-      if @game.hints_used >= 3 && !@cryptic.doble_definicion?
+      if revealed_keys.include?(:indicator_and_material)
         fragments += highlight_fragments(@cryptic.indicators, "indicator")
         fragments += highlight_fragments(@cryptic.material, "material")
       end

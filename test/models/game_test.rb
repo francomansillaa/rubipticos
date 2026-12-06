@@ -1,6 +1,8 @@
 require "test_helper"
 
 class GameTest < ActiveSupport::TestCase
+  include CrypticBuilderTestHelper
+
   test "belongs to a cryptic" do
     game = games(:ana_facil)
     assert_equal cryptics(:facil), game.cryptic
@@ -145,7 +147,7 @@ class GameTest < ActiveSupport::TestCase
     assert_equal 0, game.reload.hints_used
   end
 
-  test "request_hint! stops at the maximum of four hints" do
+  test "request_hint! stops at the hints available for the cryptic" do
     game = games(:diego_facil)
 
     4.times { assert game.request_hint! }
@@ -153,6 +155,16 @@ class GameTest < ActiveSupport::TestCase
 
     assert_not game.request_hint!
     assert_equal 4, game.reload.hints_used
+  end
+
+  test "request_hint! stops earlier on a cryptic with fewer hints available" do
+    game = double_definition_game
+
+    3.times { assert game.request_hint! }
+    assert_equal 3, game.reload.hints_used
+
+    assert_not game.request_hint!
+    assert_equal 3, game.reload.hints_used
   end
 
   test "a player cannot have two open games at once" do
@@ -205,4 +217,21 @@ class GameTest < ActiveSupport::TestCase
 
     assert_equal 200, game.elapsed_seconds
   end
+
+  private
+    def double_definition_game
+      player = Player.create!(token: "game-double-#{SecureRandom.hex(4)}", name: "Jugador Doble")
+      cryptic = create_cryptic!(
+        statement: "Golpe fuerte o bebida de malta",
+        answer: "PUNCH",
+        definitions: [ "Golpe fuerte", "bebida de malta" ],
+        indicators: [],
+        material: [],
+        cryptic_type: "doble_definicion",
+        difficulty: "facil",
+        hint: "Pensá en inglés.",
+        explanation: "PUNCH significa golpe y también es una bebida de malta."
+      )
+      player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
+    end
 end

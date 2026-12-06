@@ -172,7 +172,7 @@ nodes:
 
   hints:
     title: "Pistas"
-    message: "Podés pedir hasta 4 pistas escalonadas en orden durante la partida:\n1) Tipo de críptico.\n2) Definición resaltada en el enunciado.\n3) Indicador y material resaltados (en doble definición, aclara que solo hay dos definiciones).\n4) Ayuda textual adicional.\n\nCada pista pedida resta 0,20 al factor de pistas de esa partida (de 1,0 sin pistas hasta 0,2 con 4 pistas)."
+    message: "Podés pedir pistas escalonadas en orden durante la partida:\n1) Tipo de críptico.\n2) Definición resaltada en el enunciado.\n3) Indicador y material resaltados.\n4) Ayuda textual adicional.\n\nSolo se cuentan las pistas que efectivamente se muestran: si una no tiene nada que mostrar, se saltea y no resta puntos. Por eso un críptico de doble definición, que no tiene indicador ni material, ofrece 3 pistas.\n\nCada pista mostrada resta 0,20 al factor de pistas de esa partida (de 1,0 sin pistas hasta 0,2 con 4 pistas)."
     options:
       - label: "¿Cómo se calculan los puntos?"
         next: scoring

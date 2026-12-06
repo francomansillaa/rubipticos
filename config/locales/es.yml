@@ -154,8 +154,7 @@ es:
         definition: Definición
         indicator_and_material: Indicador y material
         help: Ayuda
-      double_definition_notice: En doble definición no hay indicador ni material por separado. Fijate en las dos definiciones resaltadas en el enunciado.
-      request_button: "Pista %{number} de %{max}"
+      request_button: "Siguiente pista: %{label}"
     surrenders:
       button: Rendirse
       confirm: ¿Seguro que querés rendirte? Vas a ver la respuesta y no vas a poder seguir intentando.
@@ -617,8 +616,8 @@ es:
         heading: Pistas y desarrollo de la partida
         items:
           attempts: "Tenés hasta 5 intentos por partida. Al enviar tu respuesta no importan las mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N."
-          steps: "Si te trabás, podés pedir hasta 4 pistas escalonadas en orden: 1) Tipo de críptico, 2) Definición resaltada, 3) Indicador y material resaltados, y 4) Ayuda textual."
-          double_def: "En los crípticos de doble definición no hay indicador ni material: la pista 3 solo te avisa que la clave son las dos definiciones, que ya se resaltaron con la pista 2."
+          steps: "Si te trabás, podés pedir pistas escalonadas en este orden: tipo de críptico, definición resaltada, indicador y material resaltados, y ayuda textual. Solo se cuentan las pistas que efectivamente se muestran: si un críptico no tiene nada que mostrar en alguna, se saltea y no resta puntos."
+          double_def: "En los crípticos de doble definición no hay indicador ni material, así que esa pista se saltea: la partida tiene 3 pistas (tipo, definición y ayuda) y pedirlas todas resta menos puntos que en los demás tipos."
           surrender: "Podés rendirte en cualquier momento para ver la respuesta y su explicación completa, aunque esa partida sumará 0 puntos."
       scoring:
         heading: Puntaje y dificultades

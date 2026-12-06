@@ -221,7 +221,7 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 
 * **Pistas escalonadas y partidas abiertas:**
     * Cada jugador puede tener una sola partida en curso (`in_progress`) a la vez; si intenta iniciar otra, retoma automáticamente la pendiente.
-    * Las pistas se revelan de forma secuencial (tipo de críptico, definición, indicador y material, y ayuda textual). En crípticos de tipo `doble_definicion`, no existen indicador ni material por separado, por lo que se resaltan ambas definiciones en el enunciado.
+    * Las pistas se revelan de forma secuencial (tipo de críptico, definición, indicador y material, y ayuda textual). Solo se cuentan las pistas que efectivamente se muestran: si una no tiene nada que mostrar, se saltea y no resta puntos. Por eso un críptico de tipo `doble_definicion`, que no tiene indicador ni material, ofrece 3 pistas, y un críptico sin ayuda textual ofrece una menos.
 
 * **Sincronización con la API de la cátedra:**
     * Los crípticos se identifican por su `source_id`. Al sincronizar, los existentes se actualizan sin perder historial de partidas; los que dejan de venir en la fuente externa se marcan como inactivos (`active: false`) en lugar de eliminarse, y los registros inválidos se rechazan dejando traza en el reporte de `Synchronization`.
