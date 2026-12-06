@@ -1,6 +1,5 @@
 class Game < ApplicationRecord
   OPEN_STATUSES = %w[pending in_progress].freeze
-  MAX_HINTS = 4
 
   belongs_to :player
   belongs_to :cryptic
@@ -40,7 +39,7 @@ class Game < ApplicationRecord
 
   def request_hint!
     with_lock do
-      return false unless in_progress? && hints_used < MAX_HINTS
+      return false unless in_progress? && GameHints.new(self).can_request_more?
 
       update!(hints_used: hints_used + 1)
     end

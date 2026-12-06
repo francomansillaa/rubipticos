@@ -74,7 +74,7 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
   test "a correct guess on the fifth attempt still scores the minimum points when the factors would otherwise score less" do
     game = in_progress_game(answer: "MORA")
 
-    4.times { game.request_hint! }
+    GameHints.new(game).available_count.times { game.request_hint! }
     4.times { AttemptSubmitter.call(game: game, guess: "incorrecta") }
     result = travel_to(Time.current + 2.hours) { AttemptSubmitter.call(game: game, guess: "mora") }
 
@@ -175,6 +175,7 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
         material: [ answer ],
         cryptic_type: "oculta",
         difficulty: "facil",
+        hint: "La respuesta está escondida en el enunciado.",
         explanation: "Explicación de prueba."
       )
       player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)

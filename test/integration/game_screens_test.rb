@@ -43,7 +43,7 @@ class GameScreensTest < ActionDispatch::IntegrationTest
     assert_select "turbo-frame##{ActionView::RecordIdentifier.dom_id(@game, :hints)}" do
       assert_select ".game-chips .player-chip.player-chip-indigo", text: "Dificultad: Fácil"
       assert_select ".game-chips .player-chip-amber", count: 0
-      assert_select "form[action=?] button.game-hint-button", game_hints_path(@game), text: "Pista 1 de 4"
+      assert_select "form[action=?] button.game-hint-button", game_hints_path(@game), text: "Siguiente pista: Tipo"
     end
 
     post game_hints_path(@game)
@@ -51,7 +51,7 @@ class GameScreensTest < ActionDispatch::IntegrationTest
 
     assert_select ".game-chips .player-chip.player-chip-amber", text: "Pista 1 de 4 · Tipo"
     assert_select ".hint-list .hint-list-item", 1
-    assert_select "form[action=?] button.game-hint-button", game_hints_path(@game), text: "Pista 2 de 4"
+    assert_select "form[action=?] button.game-hint-button", game_hints_path(@game), text: "Siguiente pista: Definición"
   end
 
   test "the previous attempts are listed with their counter and the incorrect chip" do

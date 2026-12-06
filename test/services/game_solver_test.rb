@@ -55,7 +55,7 @@ class GameSolverTest < ActiveSupport::TestCase
     travel_to FIXED_NOW do
       player = Player.create!(token: "game-solver-daily-minimum", name: "Jugador Mínimo")
       game = build_game(player: player, daily: true)
-      Game::MAX_HINTS.times { game.request_hint! }
+      GameHints.new(game).available_count.times { game.request_hint! }
     end
 
     result = travel_to(FIXED_NOW + 60.seconds) { GameSolver.call(game: game) }
@@ -184,9 +184,33 @@ class GameSolverTest < ActiveSupport::TestCase
     assert_equal streak_days_after_first_solve, game.streak_days
   end
 
+  test "requesting every hint of a double definition applies the 0,4 hint factor instead of 0,2" do
+    cryptic_type_scores(:doble_definicion).update!(points: 100)
+    difficulty_settings(:facil).update!(multiplier: 1, reference_seconds: 60)
+    game = nil
+
+    travel_to FIXED_NOW do
+      player = Player.create!(token: "game-solver-double", name: "Jugador Doble")
+      game = build_double_definition_game(player: player)
+      GameHints.new(game).available_count.times { game.request_hint! }
+    end
+
+    result = travel_to(FIXED_NOW + 60.seconds) { GameSolver.call(game: game) }
+
+    assert result
+    game.reload
+    assert_equal 3, game.hints_used
+    assert_equal 42, game.points
+  end
+
   private
     def build_game(player:, source_id: "game-solver-#{SecureRandom.hex(4)}", answer: "TORNO", daily: false)
       cryptic = create_cryptic!(source_id: source_id, answer: answer)
       player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current, daily: daily)
+    end
+
+    def build_double_definition_game(player:)
+      cryptic = create_double_definition_cryptic!
+      player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
     end
 end

@@ -93,15 +93,30 @@ class Games::HintsControllerTest < ActionDispatch::IntegrationTest
     assert_select "turbo-frame##{frame_id}"
   end
 
-  test "a double definition cryptic shows a notice instead of indicator and material on the third hint" do
+  test "a double definition cryptic skips the indicator and material hint and ends on the help" do
     game = double_definition_game_for("Jugadora Doble")
 
     3.times { post game_hints_path(game) }
     follow_redirect!
 
-    assert_includes response.body, I18n.t("games.hints.double_definition_notice")
+    assert_equal 3, game.reload.hints_used
+    assert_includes response.body, game.cryptic.hint
     assert_includes response.body, "hint-highlight--definition"
     assert_not_includes response.body, "hint-highlight--indicator"
+
+    post game_hints_path(game)
+    assert_equal 3, game.reload.hints_used
+  end
+
+  test "the hint button announces the hint that comes next" do
+    game = anagram_game_for("Jugadora Boton")
+
+    get game_path(game)
+    assert_includes response.body, I18n.t("games.hints.request_button", label: I18n.t("games.hints.labels.type"))
+
+    post game_hints_path(game)
+    follow_redirect!
+    assert_includes response.body, I18n.t("games.hints.request_button", label: I18n.t("games.hints.labels.definition"))
   end
 
   test "the answer never appears in the response body after a hint while the game is in progress" do
@@ -143,17 +158,7 @@ class Games::HintsControllerTest < ActionDispatch::IntegrationTest
     def double_definition_game_for(player_name)
       post player_path, params: { player: { name: player_name } }
       player = Player.find_by!(name: player_name)
-      cryptic = create_cryptic!(
-        statement: "Golpe fuerte o bebida de malta",
-        answer: "PUNCH",
-        definitions: [ "Golpe fuerte", "bebida de malta" ],
-        indicators: [],
-        material: [],
-        cryptic_type: "doble_definicion",
-        difficulty: "facil",
-        hint: "Pensá en inglés.",
-        explanation: "PUNCH significa golpe y también es una bebida de malta."
-      )
+      cryptic = create_double_definition_cryptic!
       player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
     end
 end

@@ -1,5 +1,5 @@
 <% current_hint = game_hints.revealed.last %>
 
 <% if current_hint %>
-  <span class="player-chip player-chip-amber"><%= t("games.show.hint_chip", number: current_hint.number, max: Game::MAX_HINTS, label: current_hint.label) %></span>
+  <span class="player-chip player-chip-amber"><%= t("games.show.hint_chip", number: current_hint.number, max: game_hints.available_count, label: current_hint.label) %></span>
 <% end %>
