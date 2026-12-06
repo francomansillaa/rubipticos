@@ -158,17 +158,7 @@ class Games::HintsControllerTest < ActionDispatch::IntegrationTest
     def double_definition_game_for(player_name)
       post player_path, params: { player: { name: player_name } }
       player = Player.find_by!(name: player_name)
-      cryptic = create_cryptic!(
-        statement: "Golpe fuerte o bebida de malta",
-        answer: "PUNCH",
-        definitions: [ "Golpe fuerte", "bebida de malta" ],
-        indicators: [],
-        material: [],
-        cryptic_type: "doble_definicion",
-        difficulty: "facil",
-        hint: "Pensá en inglés.",
-        explanation: "PUNCH significa golpe y también es una bebida de malta."
-      )
+      cryptic = create_double_definition_cryptic!
       player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
     end
 end

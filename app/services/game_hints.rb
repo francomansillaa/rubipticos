@@ -22,10 +22,6 @@ class GameHints
     available[@game.hints_used]
   end
 
-  def next_hint_number
-    next_hint&.number
-  end
-
   def can_request_more?
     @game.hints_used < available_count
   end

@@ -38,13 +38,6 @@ class GameHintsTest < ActiveSupport::TestCase
     assert_not GameHints.new(game).can_request_more?
   end
 
-  test "next_hint_number is hints_used plus one" do
-    game = games(:diego_facil)
-    game.request_hint!
-
-    assert_equal 2, GameHints.new(game).next_hint_number
-  end
-
   test "the statement is not highlighted before the second hint" do
     game = games(:diego_facil)
     game.request_hint!
@@ -99,21 +92,7 @@ class GameHintsTest < ActiveSupport::TestCase
 
   private
     def double_definition_game
-      game_for(double_definition_cryptic)
-    end
-
-    def double_definition_cryptic
-      create_cryptic!(
-        statement: "Golpe fuerte o bebida de malta",
-        answer: "PUNCH",
-        definitions: [ "Golpe fuerte", "bebida de malta" ],
-        indicators: [],
-        material: [],
-        cryptic_type: "doble_definicion",
-        difficulty: "facil",
-        hint: "Pensá en inglés.",
-        explanation: "PUNCH significa golpe y también es una bebida de malta."
-      )
+      game_for(create_double_definition_cryptic!)
     end
 
     def game_for(cryptic)

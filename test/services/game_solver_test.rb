@@ -210,18 +210,7 @@ class GameSolverTest < ActiveSupport::TestCase
     end
 
     def build_double_definition_game(player:)
-      cryptic = create_cryptic!(
-        source_id: "game-solver-double-#{SecureRandom.hex(4)}",
-        statement: "Golpe fuerte o bebida de malta",
-        answer: "PUNCH",
-        definitions: [ "Golpe fuerte", "bebida de malta" ],
-        indicators: [],
-        material: [],
-        cryptic_type: "doble_definicion",
-        difficulty: "facil",
-        hint: "Pensá en inglés.",
-        explanation: "PUNCH significa golpe y también es una bebida de malta."
-      )
+      cryptic = create_double_definition_cryptic!
       player.games.create!(cryptic: cryptic, status: :in_progress, started_at: Time.current)
     end
 end
