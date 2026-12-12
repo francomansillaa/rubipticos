@@ -46,6 +46,19 @@ class Games::AttemptsControllerTest < ActionDispatch::IntegrationTest
     assert_equal 0, game.reload.attempts_count
   end
 
+  test "a guess with numbers is rejected with an alert and does not consume an attempt" do
+    game = start_new_game("Jugadora Numeros")
+
+    post game_attempts_path(game), params: { attempt: { guess: "auto43" } }
+    assert_redirected_to game_path(game)
+
+    follow_redirect!
+    assert_includes response.body, "Respuesta no puede contener números"
+    assert_not_includes response.body, game.cryptic.answer
+    assert_equal 0, game.reload.attempts_count
+    assert game.in_progress?
+  end
+
   test "an attempt on a pending game is rejected" do
     post player_path, params: { player: { name: "Jugadora Pendiente" } }
     post games_path, params: { difficulty: "facil" }

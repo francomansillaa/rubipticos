@@ -19,7 +19,7 @@ class Games::AttemptsController < ApplicationController
     end
 
     def error_message(result)
-      return result.attempt.errors.full_messages.to_sentence if result.error == :blank_guess
+      return result.attempt.errors.full_messages.to_sentence if result.error == :invalid_guess
 
       t("games.attempts.create.errors.#{result.error}")
     end

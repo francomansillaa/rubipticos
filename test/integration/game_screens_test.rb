@@ -31,7 +31,7 @@ class GameScreensTest < ActionDispatch::IntegrationTest
     assert_select ".game-main h1.game-statement", text: "#{@game.cryptic.statement} #{@game.cryptic.enumeration}"
     assert_select ".game-main h1.game-statement span.game-enumeration", text: @game.cryptic.enumeration
     assert_select ".game-main .game-answer label.game-answer-label", text: "Tu respuesta"
-    assert_select ".game-main .game-answer input.game-answer-input[name='attempt[guess]']"
+    assert_select ".game-main .game-answer input.game-answer-input[name='attempt[guess]'][pattern='[^0-9]*']"
     assert_select ".game-main .game-answer input[type='submit'][value='Probar respuesta']"
     assert_select ".game-main .game-note", text: ApplicationController.helpers.scoring_note
   end

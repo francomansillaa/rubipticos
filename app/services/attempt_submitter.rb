@@ -15,7 +15,7 @@ class AttemptSubmitter
       return not_in_progress_result unless game.in_progress?
 
       attempt = game.attempts.build(guess: guess)
-      return blank_guess_result(attempt) unless attempt.valid?
+      return invalid_guess_result(attempt) unless attempt.valid?
 
       attempt.correct = answer_matches?(attempt.guess)
       attempt.save!
@@ -50,8 +50,8 @@ class AttemptSubmitter
                  correct: nil, remaining_attempts: nil)
     end
 
-    def blank_guess_result(attempt)
-      Result.new(success?: false, game: game, attempt: attempt, error: :blank_guess,
+    def invalid_guess_result(attempt)
+      Result.new(success?: false, game: game, attempt: attempt, error: :invalid_guess,
                  correct: nil, remaining_attempts: nil)
     end
 end
