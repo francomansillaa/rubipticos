@@ -30,32 +30,19 @@ class MostPlayedCrypticTypeQuery < ApplicationQuery
     end
 
     def rows
-      execute(sql, *binds).map { |row| build_row(row) }
+      counts.sort_by { |cryptic_type, games_count| [ -games_count, cryptic_type ] }
+            .map { |cryptic_type, games_count| Row.new(cryptic_type: cryptic_type, games_count: games_count) }
     end
 
-    def binds
-      all_time? ? [] : [ since_at ]
+    def counts
+      started_games.joins(:cryptic).group(cryptics: :cryptic_type).count
     end
 
-    def build_row(row)
-      Row.new(cryptic_type: row["cryptic_type"], games_count: row["games_count"])
-    end
+    def started_games
+      games = Game.where.not(started_at: nil)
+      return games if all_time?
 
-    def sql
-      <<~SQL
-        SELECT cryptics.cryptic_type AS cryptic_type,
-               COUNT(*) AS games_count
-        FROM games
-        INNER JOIN cryptics ON cryptics.id = games.cryptic_id
-        WHERE games.started_at IS NOT NULL
-        #{since_filter_sql}
-        GROUP BY cryptics.cryptic_type
-        ORDER BY games_count DESC
-      SQL
-    end
-
-    def since_filter_sql
-      all_time? ? "" : "AND games.started_at >= ?"
+      games.where(started_at: since_at..)
     end
 
     def since_at
