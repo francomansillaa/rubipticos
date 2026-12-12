@@ -218,6 +218,7 @@ Los seeds se pueden ejecutar más de una vez sin duplicar datos.
 
 * **Normalización de respuestas (`AnswerNormalizer`):**
     * Al comparar el intento del jugador contra la respuesta oficial, se ignoran mayúsculas, tildes/diacríticos, espacios y signos de puntuación, manteniendo la distinción entre Ñ y N.
+    * Los intentos que contienen números se rechazan en el backend (validación del modelo `Attempt`) y, al igual que los intentos en blanco, no se guardan ni consumen un intento.
 
 * **Pistas escalonadas y partidas abiertas:**
     * Cada jugador puede tener una sola partida en curso (`in_progress`) a la vez; si intenta iniciar otra, retoma automáticamente la pendiente.

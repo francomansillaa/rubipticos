@@ -190,7 +190,7 @@ nodes:
 
   gameplay_rules:
     title: "Reglas de la partida"
-    message: "• Intentos: tenés hasta 5 intentos por partida. No importan mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N.\n• Rendirse: podés rendirte cuando quieras para ver la respuesta y su explicación completa (suma 0 puntos).\n• Partida pendiente: solo podés tener una partida en curso a la vez.\n• Críptico del día: es el mismo para todos cada día y otorga el doble de puntos."
+    message: "• Intentos: tenés hasta 5 intentos por partida. No importan mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N y no se aceptan números en la respuesta.\n• Rendirse: podés rendirte cuando quieras para ver la respuesta y su explicación completa (suma 0 puntos).\n• Partida pendiente: solo podés tener una partida en curso a la vez.\n• Críptico del día: es el mismo para todos cada día y otorga el doble de puntos."
     options:
       - label: "¿Cómo se calculan los puntos?"
         next: scoring

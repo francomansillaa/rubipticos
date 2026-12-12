@@ -45,4 +45,35 @@ class AttemptTest < ActiveSupport::TestCase
 
     assert attempt.valid?
   end
+
+  test "a guess with digits at the end is invalid" do
+    attempt = Attempt.new(game: games(:diego_facil), guess: "auto43")
+
+    assert_not attempt.valid?
+    assert_equal [ "no puede contener números" ], attempt.errors[:guess]
+  end
+
+  test "a guess with digits in the middle is invalid" do
+    attempt = Attempt.new(game: games(:diego_facil), guess: "au43to")
+
+    assert_not attempt.valid?
+    assert_equal [ "no puede contener números" ], attempt.errors[:guess]
+  end
+
+  test "a guess made only of digits reports only the digits error" do
+    attempt = Attempt.new(game: games(:diego_facil), guess: "1234")
+
+    assert_not attempt.valid?
+    assert_equal [ "no puede contener números" ], attempt.errors[:guess]
+    assert_not_includes attempt.errors[:guess], "no puede estar en blanco"
+  end
+
+  test "a guess with numeric characters other than ascii digits is invalid" do
+    [ "au²to", "au４３to" ].each do |guess|
+      attempt = Attempt.new(game: games(:diego_facil), guess: guess)
+
+      assert_not attempt.valid?, "#{guess} should be invalid"
+      assert_equal [ "no puede contener números" ], attempt.errors[:guess]
+    end
+  end
 end

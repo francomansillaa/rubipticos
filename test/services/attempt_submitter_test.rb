@@ -33,7 +33,7 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
     result = AttemptSubmitter.call(game: game, guess: "   ")
 
     assert_not result.success?
-    assert_equal :blank_guess, result.error
+    assert_equal :invalid_guess, result.error
     assert_equal 0, game.reload.attempts_count
   end
 
@@ -43,8 +43,26 @@ class AttemptSubmitterTest < ActiveSupport::TestCase
     result = AttemptSubmitter.call(game: game, guess: "¿-!?")
 
     assert_not result.success?
-    assert_equal :blank_guess, result.error
+    assert_equal :invalid_guess, result.error
     assert_equal 0, game.reload.attempts_count
+  end
+
+  test "a guess with numbers is rejected without consuming an attempt and the game stays in progress" do
+    game = in_progress_game(answer: "MORA")
+
+    result = AttemptSubmitter.call(game: game, guess: "mora43")
+
+    assert_not result.success?
+    assert_equal :invalid_guess, result.error
+    assert_equal 0, game.reload.attempts_count
+    assert game.in_progress?
+
+    result = AttemptSubmitter.call(game: game, guess: "mora")
+
+    assert result.success?
+    assert result.correct
+    assert_equal 1, game.reload.attempts_count
+    assert game.solved?
   end
 
   test "the fifth wrong attempt surrenders the game with zero points and reveals the answer" do

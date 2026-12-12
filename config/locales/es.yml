@@ -41,6 +41,10 @@ es:
             name:
               no_edge_spaces: no puede empezar ni terminar con espacios
               blocked: no se puede usar
+        attempt:
+          attributes:
+            guess:
+              contains_digits: no puede contener números
         cryptic:
           attributes:
             enumeration:
@@ -113,6 +117,7 @@ es:
         button: Abrir el asistente
     attempt_form:
       guess_label: Tu respuesta
+      guess_title: La respuesta no puede contener números
       submit: Probar respuesta
     result:
       headings:
@@ -615,7 +620,7 @@ es:
       hints:
         heading: Pistas y desarrollo de la partida
         items:
-          attempts: "Tenés hasta 5 intentos por partida. Al enviar tu respuesta no importan las mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N."
+          attempts: "Tenés hasta 5 intentos por partida. Al enviar tu respuesta no importan las mayúsculas, tildes ni espacios, pero sí se distingue la Ñ de la N. No se aceptan números en la respuesta."
           steps: "Si te trabás, podés pedir pistas escalonadas en este orden: tipo de críptico, definición resaltada, indicador y material resaltados, y ayuda textual. Solo se cuentan las pistas que efectivamente se muestran: si un críptico no tiene nada que mostrar en alguna, se saltea y no resta puntos."
           double_def: "En los crípticos de doble definición no hay indicador ni material, así que esa pista se saltea: la partida tiene 3 pistas (tipo, definición y ayuda) y pedirlas todas resta menos puntos que en los demás tipos."
           surrender: "Podés rendirte en cualquier momento para ver la respuesta y su explicación completa, aunque esa partida sumará 0 puntos."
