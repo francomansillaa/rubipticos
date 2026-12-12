@@ -51,7 +51,15 @@ class PlayerCompletionPercentageQueryTest < ActiveSupport::TestCase
     assert_equal 2, row.finished_count
   end
 
-  test "orders players with the same percentage by finished count and then by id" do
+  test "orders players by percentage, then by finished count and then by id" do
+    best_percentage = create_player
+    3.times { finish_game!(player: best_percentage, status: "solved") }
+    finish_game!(player: best_percentage, status: "surrendered")
+
+    more_games = create_player
+    2.times { finish_game!(player: more_games, status: "solved") }
+    2.times { finish_game!(player: more_games, status: "surrendered") }
+
     fewer_games = create_player
     finish_game!(player: fewer_games, status: "solved")
     finish_game!(player: fewer_games, status: "surrendered")
@@ -60,15 +68,12 @@ class PlayerCompletionPercentageQueryTest < ActiveSupport::TestCase
     finish_game!(player: same_counts, status: "solved")
     finish_game!(player: same_counts, status: "surrendered")
 
-    more_games = create_player
-    2.times { finish_game!(player: more_games, status: "solved") }
-    2.times { finish_game!(player: more_games, status: "surrendered") }
+    created_ids = [ best_percentage, more_games, fewer_games, same_counts ].map(&:id)
+    rows = PlayerCompletionPercentageQuery.call.select { |row| created_ids.include?(row.player_id) }
 
-    rows = PlayerCompletionPercentageQuery.call
-    positions = [ more_games, fewer_games, same_counts ].map { |player| rows.index { |row| row.player_id == player.id } }
-
-    assert_equal [ 50, 50, 50 ], [ fewer_games, same_counts, more_games ].map { |player| rows.find { |row| row.player_id == player.id }.percentage }
-    assert_equal positions.sort, positions
+    assert_equal [ best_percentage.id, more_games.id, fewer_games.id, same_counts.id ], rows.map(&:player_id)
+    assert_equal [ 75, 50, 50, 50 ], rows.map(&:percentage)
+    assert_equal [ 4, 4, 2, 2 ], rows.map(&:finished_count)
   end
 
   private
