@@ -10,6 +10,7 @@ gem "stimulus-rails"
 gem "cssbundling-rails"
 gem "jbuilder"
 gem "chartkick"
+gem "kaminari"
 
 gem "bcrypt", "~> 3.1.7"
 

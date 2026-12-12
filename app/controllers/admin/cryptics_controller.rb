@@ -7,9 +7,7 @@ module Admin
 
     def index
       @filters = filters_from(FILTERS)
-      scope = CrypticsQuery.call(**@filters)
-      @pagination = paginate(scope)
-      @cryptics = @pagination.apply(scope)
+      @cryptics = paginate(CrypticsQuery.call(**@filters))
       @stats = CrypticStatsQuery.call(cryptic_ids: @cryptics.map(&:id))
       @authors = CrypticsQuery.authors
     end

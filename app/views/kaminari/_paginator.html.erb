@@ -1,0 +1,15 @@
+<%= paginator.render do %>
+  <nav aria-label="<%= t("views.pagination.aria_label") %>">
+    <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
+      <%= prev_page_tag %>
+      <% each_page do |page| %>
+        <% if page.display_tag? %>
+          <%= page_tag page %>
+        <% elsif !page.was_truncated? %>
+          <%= gap_tag %>
+        <% end %>
+      <% end %>
+      <%= next_page_tag %>
+    </ul>
+  </nav>
+<% end %>

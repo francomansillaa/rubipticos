@@ -1,0 +1,7 @@
+<li class="page-item <%= "disabled" if current_page.first? %>">
+  <% if current_page.first? %>
+    <span class="page-link"><%= t("views.pagination.previous") %></span>
+  <% else %>
+    <%= link_to t("views.pagination.previous"), url, class: "page-link", aria: { label: t("views.pagination.previous") } %>
+  <% end %>
+</li>

@@ -10,9 +10,7 @@ module Admin
 
     def index
       @filters = filters_from(FILTERS)
-      scope = User.filtered_by(@filters).order(:email_address)
-      @pagination = paginate(scope)
-      @users = @pagination.apply(scope)
+      @users = paginate(User.filtered_by(@filters).order(:email_address))
     end
 
     def new

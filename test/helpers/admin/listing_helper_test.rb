@@ -13,17 +13,25 @@ module Admin
 
     test "per_page_options lists the known values with the shared label for all" do
       assert_equal(
-        Pagination::PER_PAGE_VALUES.map { |value| [ value == "all" ? I18n.t("admin.shared.filters.all") : value, value ] },
+        [ [ "10", "10" ], [ "20", "20" ], [ "50", "50" ], [ I18n.t("admin.shared.filters.all"), "all" ] ],
         per_page_options
       )
     end
 
-    test "listing_path builds the current page url keeping the filters" do
-      @request.path_parameters = { controller: "admin/users", action: "index" }
+    test "current_per_page defaults to 20" do
+      assert_equal "20", current_per_page
+    end
 
-      path = listing_path(filters: { role: "admin", email: "" }, per_page: "10", page: 2)
+    test "current_per_page keeps a valid param" do
+      params[:per_page] = "all"
 
-      assert_equal "/admin/users?filters%5Bemail%5D=&filters%5Brole%5D=admin&page=2&per_page=10", path
+      assert_equal "all", current_per_page
+    end
+
+    test "current_per_page falls back to 20 for an invalid param" do
+      params[:per_page] = "7"
+
+      assert_equal "20", current_per_page
     end
 
     test "filter_select renders a label pointing at the generated select id" do
