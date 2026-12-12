@@ -6,16 +6,25 @@ module Admin
     end
 
     def call
-      points_subquery = Game.solved
-                            .where("finished_at >= ?", @since_at)
-                            .group(:player_id)
-                            .select("player_id, SUM(points) AS total_points")
+      players = Player.filtered_by(@filters).to_a
+      assign_listing_attributes(players)
 
-      Player.filtered_by(@filters)
-            .joins("LEFT JOIN (#{points_subquery.to_sql}) AS player_scores ON player_scores.player_id = players.id")
-            .joins("LEFT JOIN blocked_names ON blocked_names.name_key = players.name_key")
-            .select("players.*, COALESCE(player_scores.total_points, 0) AS ranking_points, blocked_names.name_key IS NOT NULL AS name_blocked")
-            .order(Arel.sql("ranking_points DESC, players.name ASC"))
+      players.sort_by { |player| [ -player.ranking_points, player.name ] }
     end
+
+    private
+      def assign_listing_attributes(players)
+        points = points_by_player
+        blocked_name_keys = BlockedName.pluck(:name_key).to_set
+
+        players.each do |player|
+          player.ranking_points = points[player.id].to_i
+          player.name_blocked = blocked_name_keys.include?(player.name_key)
+        end
+      end
+
+      def points_by_player
+        Game.solved.where(finished_at: @since_at..).group(:player_id).sum(:points)
+      end
   end
 end

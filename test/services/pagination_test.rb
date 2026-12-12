@@ -88,6 +88,14 @@ class PaginationTest < ActiveSupport::TestCase
     assert_equal 10, pagination.apply(Cryptic.order(:source_id)).to_a.size
   end
 
+  test "applies offset and limit to an array" do
+    items = (1..12).to_a
+
+    assert_equal (1..10).to_a, Pagination.new(total: items.size, page: 1, per_page: "10").apply(items)
+    assert_equal [ 11, 12 ], Pagination.new(total: items.size, page: 2, per_page: "10").apply(items)
+    assert_equal items, Pagination.new(total: items.size, page: 1, per_page: "all").apply(items)
+  end
+
   test "page_window shows every page when there are few pages" do
     assert_equal [ 1, 2, 3, 4 ], Pagination.new(total: 34, page: 1, per_page: "10").page_window
     assert_equal [ 1, 2, 3, 4 ], Pagination.new(total: 34, page: 4, per_page: "10").page_window

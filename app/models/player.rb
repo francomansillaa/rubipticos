@@ -6,6 +6,9 @@ class Player < ApplicationRecord
 
   has_many :games, dependent: :restrict_with_exception
 
+  attr_accessor :ranking_points
+  attr_writer :name_blocked
+
   STATUSES = %w[ visible hidden blocked ].freeze
   NAME_LENGTH = (3..20).freeze
 
@@ -56,7 +59,7 @@ class Player < ApplicationRecord
   end
 
   def name_blocked?
-    return ActiveModel::Type::Boolean.new.cast(self[:name_blocked]) if has_attribute?(:name_blocked)
+    return @name_blocked unless @name_blocked.nil?
 
     BlockedName.taken?(name)
   end

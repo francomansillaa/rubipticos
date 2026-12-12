@@ -41,8 +41,7 @@ class Pagination
   end
 
   def apply(scope)
-    scope = scope.offset(offset)
-    limit.nil? ? scope : scope.limit(limit)
+    scope.is_a?(Array) ? paginate_array(scope) : paginate_relation(scope)
   end
 
   WINDOW_RADIUS = 2
@@ -65,6 +64,16 @@ class Pagination
   end
 
   private
+    def paginate_relation(relation)
+      relation = relation.offset(offset)
+      limit.nil? ? relation : relation.limit(limit)
+    end
+
+    def paginate_array(array)
+      array = array.drop(offset)
+      limit.nil? ? array : array.first(limit)
+    end
+
     def unlimited?
       per_page == "all"
     end
