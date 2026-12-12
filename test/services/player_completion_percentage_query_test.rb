@@ -51,6 +51,26 @@ class PlayerCompletionPercentageQueryTest < ActiveSupport::TestCase
     assert_equal 2, row.finished_count
   end
 
+  test "orders players with the same percentage by finished count and then by id" do
+    fewer_games = create_player
+    finish_game!(player: fewer_games, status: "solved")
+    finish_game!(player: fewer_games, status: "surrendered")
+
+    same_counts = create_player
+    finish_game!(player: same_counts, status: "solved")
+    finish_game!(player: same_counts, status: "surrendered")
+
+    more_games = create_player
+    2.times { finish_game!(player: more_games, status: "solved") }
+    2.times { finish_game!(player: more_games, status: "surrendered") }
+
+    rows = PlayerCompletionPercentageQuery.call
+    positions = [ more_games, fewer_games, same_counts ].map { |player| rows.index { |row| row.player_id == player.id } }
+
+    assert_equal [ 50, 50, 50 ], [ fewer_games, same_counts, more_games ].map { |player| rows.find { |row| row.player_id == player.id }.percentage }
+    assert_equal positions.sort, positions
+  end
+
   private
     def create_player(blocked: false)
       Player.create!(name: "Jugador #{SecureRandom.hex(4)}", blocked: blocked)
