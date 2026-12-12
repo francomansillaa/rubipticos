@@ -70,7 +70,7 @@ module Admin
 
     test "hiding a player keeps the current filter and page" do
       sign_in_as(@admin)
-      referer = admin_players_path(filters: { status: "visible" }, page: 2)
+      referer = admin_players_path(q: { with_status: "visible" }, page: 2)
 
       patch hide_admin_player_path(@player), headers: { "HTTP_REFERER" => referer }
 
@@ -80,7 +80,7 @@ module Admin
     test "unhiding a player keeps the current filter and page" do
       @player.update!(blocked: true)
       sign_in_as(@admin)
-      referer = admin_players_path(filters: { status: "hidden" }, page: 2)
+      referer = admin_players_path(q: { with_status: "hidden" }, page: 2)
 
       patch unhide_admin_player_path(@player), headers: { "HTTP_REFERER" => referer }
 
@@ -114,7 +114,7 @@ module Admin
     test "filters by name" do
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { name: "ana" })
+      get admin_players_path(q: { name_matching: "ana" })
 
       assert_includes response.body, players(:ana).name
       assert_not_includes response.body, players(:bruno).name
@@ -124,7 +124,7 @@ module Admin
       players(:bruno).update!(blocked: true)
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { status: "hidden" })
+      get admin_players_path(q: { with_status: "hidden" })
 
       assert_includes response.body, players(:bruno).name
       assert_not_includes response.body, players(:ana).name
@@ -134,7 +134,7 @@ module Admin
       BlockedName.block!(players(:bruno).name)
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { status: "blocked" })
+      get admin_players_path(q: { with_status: "blocked" })
 
       assert_includes response.body, players(:bruno).name
       assert_not_includes response.body, players(:ana).name
@@ -145,7 +145,7 @@ module Admin
       players(:ana).update!(blocked: true)
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { name: "bruno", status: "hidden" })
+      get admin_players_path(q: { name_matching: "bruno", with_status: "hidden" })
 
       assert_includes response.body, players(:bruno).name
       assert_not_includes response.body, players(:ana).name
@@ -155,9 +155,9 @@ module Admin
       15.times { |n| Player.create!(name: "filtrado_#{n}") }
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { name: "filtrado" }, per_page: "10")
+      get admin_players_path(q: { name_matching: "filtrado" }, per_page: "10")
 
-      assert_select "a.page-link[href*='filters%5Bname%5D=filtrado'][href*='per_page=10']", minimum: 1
+      assert_select "a.page-link[href*='q%5Bname_matching%5D=filtrado'][href*='per_page=10']", minimum: 1
     end
 
     test "clear button only appears when filters are active" do
@@ -166,18 +166,53 @@ module Admin
       get admin_players_path
       assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 0
 
-      get admin_players_path(filters: { name: "ana" })
+      get admin_players_path(q: { name_matching: "ana" })
       assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 1
     end
 
-    test "responds with bad request when filter params are malformed" do
+    test "an attribute outside the allowlist is ignored" do
       sign_in_as(@admin)
 
-      get admin_players_path(filters: [ "x" ])
-      assert_response :bad_request
+      get admin_players_path(q: { token_eq: "nope", name_cont: "zzz" })
 
-      get admin_players_path(filters: "x")
-      assert_response :bad_request
+      assert_response :success
+      assert_select "turbo-frame#players tbody tr", count: Player.count
+    end
+
+    test "malformed filter params do not break the listing" do
+      sign_in_as(@admin)
+
+      get admin_players_path(q: [ "x" ])
+      assert_response :success
+      assert_select "turbo-frame#players tbody tr", count: Player.count
+
+      get admin_players_path(q: "x")
+      assert_response :success
+      assert_select "turbo-frame#players tbody tr", count: Player.count
+
+      get admin_players_path(q: { name_matching: "", with_status: "invalido" })
+      assert_response :success
+      assert_select "turbo-frame#players tbody tr", count: Player.count
+
+      get admin_players_path(q: { name_matching: [ "ana", "bruno" ] })
+      assert_response :success
+    end
+
+    test "searches names that look like booleans or numbers" do
+      numeric = Player.create!(name: "Jugador 1")
+      boolean = Player.create!(name: "true")
+      sign_in_as(@admin)
+
+      get admin_players_path(q: { name_matching: "1" })
+      assert_select "turbo-frame#players tbody tr", count: 1
+      assert_includes response.body, numeric.name
+
+      get admin_players_path(q: { name_matching: "true" })
+      assert_select "turbo-frame#players tbody tr", count: 1
+      assert_includes response.body, boolean.name
+
+      get admin_players_path(q: { name_matching: "0" })
+      assert_includes response.body, I18n.t("admin.players.index.empty_players_filtered")
     end
 
     test "shows a message for no players registered when there are none and no filters are active" do
@@ -193,7 +228,7 @@ module Admin
     test "shows a message for no matches when filters are active and none match" do
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { name: "sin_coincidencias" })
+      get admin_players_path(q: { name_matching: "sin_coincidencias" })
 
       assert_includes response.body, I18n.t("admin.players.index.empty_players_filtered")
     end
@@ -235,7 +270,7 @@ module Admin
       players(:ana).update!(current_streak: 4, best_streak: 9, last_played_on: Date.current)
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { name: "fixture" }, per_page: "10")
+      get admin_players_path(q: { name_matching: "fixture" }, per_page: "10")
 
       assert_response :success
       assert_select "tbody tr", text: /#{Regexp.escape(players(:ana).name)}/ do
@@ -251,21 +286,21 @@ module Admin
       sign_in_as(@admin)
       BlockedName.block!(players(:bruno).name)
 
-      baseline = count_queries { get admin_players_path(filters: { status: "blocked" }, per_page: "all") }
+      baseline = count_queries { get admin_players_path(q: { with_status: "blocked" }, per_page: "all") }
 
       9.times do |n|
         player = Player.create!(name: "MasBloqueada#{n}")
         BlockedName.block!(player.name)
       end
 
-      assert_queries_count(baseline) { get admin_players_path(filters: { status: "blocked" }, per_page: "all") }
+      assert_queries_count(baseline) { get admin_players_path(q: { with_status: "blocked" }, per_page: "all") }
     end
 
     test "the total shown matches the filtered count" do
       players(:bruno).update!(blocked: true)
       sign_in_as(@admin)
 
-      get admin_players_path(filters: { status: "hidden" })
+      get admin_players_path(q: { with_status: "hidden" })
 
       assert_response :success
       assert_includes response.body, I18n.t("helpers.page_entries_info.one_page.display_entries", count: 1)

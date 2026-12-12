@@ -11,16 +11,16 @@
     <%= form_with url: admin_users_path, method: :get, id: "users_filters", data: { controller: "auto-submit" } do %>
       <div class="row g-2 align-items-end">
         <div class="col-12 col-sm-6 col-md-2">
-          <%= filter_select(:role, role_options, @filters[:role], t(".filters.role")) %>
+          <%= filter_select(:role_eq, role_options, t(".filters.role")) %>
         </div>
         <div class="col-12 col-sm-6 col-md-2">
-          <%= filter_select(:active, user_status_options, @filters[:active], t(".filters.status")) %>
+          <%= filter_select(:active_eq, user_status_options, t(".filters.status")) %>
         </div>
         <div class="col-12 col-sm-6 col-md-3">
-          <%= filter_text_field(:email, @filters[:email], t(".filters.email")) %>
+          <%= filter_text_field(:email_address_cont, t(".filters.email")) %>
         </div>
         <div class="col-12 col-md-5 d-flex justify-content-md-end align-items-end gap-2">
-          <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_users_path %>
+          <%= render "admin/shared/clear_filters_link", path: admin_users_path %>
         </div>
       </div>
     <% end %>

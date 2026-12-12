@@ -185,7 +185,7 @@ module Admin
     test "filters by role" do
       sign_in_as(@admin)
 
-      get admin_users_path(filters: { role: "admin" })
+      get admin_users_path(q: { role_eq: "admin" })
 
       assert_select "tbody tr", count: User.admin.count
       assert_includes response.body, @admin.email_address
@@ -196,7 +196,7 @@ module Admin
       @editor.deactivate
       sign_in_as(@admin)
 
-      get admin_users_path(filters: { active: "inactive" })
+      get admin_users_path(q: { active_eq: "false" })
 
       assert_includes response.body, @editor.email_address
       assert_not_includes response.body, @admin.email_address
@@ -205,7 +205,7 @@ module Admin
     test "filters by email" do
       sign_in_as(@admin)
 
-      get admin_users_path(filters: { email: "editor_be4" })
+      get admin_users_path(q: { email_address_cont: "editor_be4" })
 
       assert_includes response.body, @editor.email_address
       assert_not_includes response.body, @admin.email_address
@@ -215,7 +215,7 @@ module Admin
       other_admin = User.create!(email_address: "second_admin@example.com", password: "password123", role: :admin)
       sign_in_as(@admin)
 
-      get admin_users_path(filters: { role: "admin", active: "active", email: "admin_be4" })
+      get admin_users_path(q: { role_eq: "admin", active_eq: "true", email_address_cont: "admin_be4" })
 
       assert_includes response.body, @admin.email_address
       assert_not_includes response.body, other_admin.email_address
@@ -226,9 +226,9 @@ module Admin
       15.times { |n| User.create!(email_address: "role_page_#{n}@example.com", password: "password123", role: :score_editor) }
       sign_in_as(@admin)
 
-      get admin_users_path(filters: { role: "score_editor" }, per_page: "10")
+      get admin_users_path(q: { role_eq: "score_editor" }, per_page: "10")
 
-      assert_select "a.page-link[href*='filters%5Brole%5D=score_editor'][href*='per_page=10']", minimum: 1
+      assert_select "a.page-link[href*='q%5Brole_eq%5D=score_editor'][href*='per_page=10']", minimum: 1
     end
 
     test "clear button only appears when filters are active" do
@@ -237,18 +237,33 @@ module Admin
       get admin_users_path
       assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 0
 
-      get admin_users_path(filters: { role: "admin" })
+      get admin_users_path(q: { role_eq: "admin" })
       assert_select "a", text: I18n.t("admin.shared.filters.clear"), count: 1
     end
 
-    test "responds with bad request when filter params are malformed" do
+    test "an attribute outside the allowlist is ignored" do
       sign_in_as(@admin)
 
-      get admin_users_path(filters: [ "x" ])
-      assert_response :bad_request
+      get admin_users_path(q: { password_digest_start: "$2a$", id_eq: @admin.id })
 
-      get admin_users_path(filters: "x")
-      assert_response :bad_request
+      assert_response :success
+      assert_select "tbody tr", count: User.count
+    end
+
+    test "malformed filter params do not break the listing" do
+      sign_in_as(@admin)
+
+      get admin_users_path(q: [ "x" ])
+      assert_response :success
+      assert_select "tbody tr", count: User.count
+
+      get admin_users_path(q: "x")
+      assert_response :success
+      assert_select "tbody tr", count: User.count
+
+      get admin_users_path(q: { role_eq: "", active_eq: "", email_address_cont: "" })
+      assert_response :success
+      assert_select "tbody tr", count: User.count
     end
 
     test "deactivated user cannot sign in" do

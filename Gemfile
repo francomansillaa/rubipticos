@@ -11,6 +11,7 @@ gem "cssbundling-rails"
 gem "jbuilder"
 gem "chartkick"
 gem "kaminari"
+gem "ransack"
 
 gem "bcrypt", "~> 3.1.7"
 

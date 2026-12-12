@@ -7,16 +7,16 @@
       <%= form_with url: admin_cryptics_path, method: :get, id: "cryptics_filters", data: { controller: "auto-submit" } do %>
         <div class="row g-2 align-items-end">
           <div class="col-12 col-sm-6 col-md-2">
-            <%= filter_select(:difficulty, difficulty_options, @filters[:difficulty], t(".filters.difficulty")) %>
+            <%= filter_select(:difficulty_eq, difficulty_options, t(".filters.difficulty")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= filter_select(:cryptic_type, type_options, @filters[:cryptic_type], t(".filters.type")) %>
+            <%= filter_select(:cryptic_type_eq, type_options, t(".filters.type")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= filter_select(:status, status_options, @filters[:status], t(".filters.status")) %>
+            <%= filter_select(:active_eq, status_options, t(".filters.status")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-2">
-            <%= filter_select(:author, @authors, @filters[:author], t(".filters.origin")) %>
+            <%= filter_select(:author_eq, @authors, t(".filters.origin")) %>
           </div>
           <div class="col-12 col-md-4 d-flex justify-content-md-end align-items-end gap-2">
             <div class="dropdown">
@@ -32,7 +32,7 @@
                 <% end %>
               </ul>
             </div>
-            <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_cryptics_path %>
+            <%= render "admin/shared/clear_filters_link", path: admin_cryptics_path %>
           </div>
         </div>
       <% end %>

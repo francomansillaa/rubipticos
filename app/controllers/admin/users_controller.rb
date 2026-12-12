@@ -1,16 +1,13 @@
 module Admin
   class UsersController < BaseController
-    include Filterable
     include Paginatable
 
     USER_ATTRIBUTES = %i[ email_address password password_confirmation role ].freeze
-    FILTERS = %i[ role active email ].freeze
 
     before_action :set_user, only: %i[ edit update deactivate activate ]
 
     def index
-      @filters = filters_from(FILTERS)
-      @users = paginate(User.filtered_by(@filters).order(:email_address))
+      @users = paginate(User.ransack(params[:q]).result.order(:email_address))
     end
 
     def new

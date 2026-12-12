@@ -24,13 +24,13 @@
       <%= form_with url: admin_players_path, method: :get, id: "players_filters", data: { controller: "auto-submit" } do %>
         <div class="row g-2 align-items-end">
           <div class="col-12 col-sm-6 col-md-3">
-            <%= filter_text_field(:name, @filters[:name], t(".filters.name")) %>
+            <%= filter_text_field(:name_matching, t(".filters.name")) %>
           </div>
           <div class="col-12 col-sm-6 col-md-3">
-            <%= filter_select(:status, player_status_options, @filters[:status], t(".filters.status")) %>
+            <%= filter_select(:with_status, player_status_options, t(".filters.status")) %>
           </div>
           <div class="col-12 col-md-6 d-flex justify-content-md-end align-items-end gap-2">
-            <%= render "admin/shared/clear_filters_link", filters: @filters, path: admin_players_path %>
+            <%= render "admin/shared/clear_filters_link", path: admin_players_path %>
           </div>
         </div>
       <% end %>
@@ -40,7 +40,7 @@
 
     <% if @players.empty? %>
       <div class="card-body text-muted">
-        <%= t(filters_active?(@filters) ? ".empty_players_filtered" : ".empty_players") %>
+        <%= t(filters_active? ? ".empty_players_filtered" : ".empty_players") %>
       </div>
     <% else %>
       <div class="table-responsive">

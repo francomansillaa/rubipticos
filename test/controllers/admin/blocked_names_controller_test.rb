@@ -94,7 +94,7 @@ module Admin
 
     test "blocking a name keeps the current filters and per_page and falls back to the players list" do
       sign_in_as(@admin)
-      referer = admin_players_path(filters: { status: "visible" }, per_page: "10")
+      referer = admin_players_path(q: { with_status: "visible" }, per_page: "10")
 
       post admin_blocked_names_path, params: { blocked_name: { name: @player.name } }, headers: { "HTTP_REFERER" => referer }
       assert_redirected_to referer
@@ -105,7 +105,7 @@ module Admin
 
     test "unblocking a name keeps the current filters and per_page and falls back to the players list" do
       sign_in_as(@admin)
-      referer = admin_players_path(filters: { status: "blocked" }, per_page: "10")
+      referer = admin_players_path(q: { with_status: "blocked" }, per_page: "10")
 
       delete admin_blocked_name_path(blocked_names(:offensive_one)), headers: { "HTTP_REFERER" => referer }
       assert_redirected_to referer

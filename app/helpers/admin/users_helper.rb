@@ -5,7 +5,7 @@ module Admin
     end
 
     def user_status_options
-      User::STATUSES.keys.map { |value| [ t("admin.users.index.statuses.#{value}"), value ] }
+      active_options("admin.users.index.statuses")
     end
   end
 end

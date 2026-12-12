@@ -11,32 +11,34 @@ class Player < ApplicationRecord
 
   STATUSES = %w[ visible hidden blocked ].freeze
   NAME_LENGTH = (3..20).freeze
-
-  scope :name_matching, ->(term) {
-    next all if term.blank?
-
-    where_like(:name_key, name_key_for(term))
-  }
-  scope :with_status, ->(status) {
-    next all unless STATUSES.include?(status.to_s)
-
-    case status.to_s
-    when "visible"
-      where(blocked: false)
-    when "hidden"
-      where(blocked: true).where.not(name_key: BlockedName.select(:name_key))
-    when "blocked"
-      where(blocked: true).where(name_key: BlockedName.select(:name_key))
-    end
-  }
-  scope :filtered_by, ->(filters) {
-    filters ||= {}
-    name_matching(filters[:name]).with_status(filters[:status])
-  }
+  RANSACKABLE_SCOPES = %i[ name_matching with_status ].freeze
 
   validates :name, presence: true, length: { in: NAME_LENGTH }
   validate :name_without_edge_spaces, if: :will_save_change_to_name?
   validate :name_not_blocked, if: :will_save_change_to_name?
+
+  def self.ransackable_scopes(auth_object = nil)
+    RANSACKABLE_SCOPES
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    RANSACKABLE_SCOPES
+  end
+
+  def self.name_matching(term)
+    return all if term.blank?
+
+    where_like(:name_key, name_key_for(term.to_s))
+  end
+
+  def self.with_status(status)
+    case status.to_s
+    when "visible" then where(blocked: false)
+    when "hidden" then where(blocked: true).where.not(name_key: BlockedName.select(:name_key))
+    when "blocked" then where(blocked: true).where(name_key: BlockedName.select(:name_key))
+    else all
+    end
+  end
 
   def active_streak(on: Date.current)
     return 0 unless [ on, on - 1.day ].include?(last_played_on)

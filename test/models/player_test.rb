@@ -269,18 +269,43 @@ class PlayerTest < ActiveSupport::TestCase
     assert_equal sorted_players, Player.with_status("").to_a.sort_by(&:id)
   end
 
-  test "filtered_by combines name and status filters" do
+  test "ransackable_scopes only exposes the name and status filters" do
+    assert_equal %i[ name_matching with_status ], Player.ransackable_scopes
+    assert_equal Player.ransackable_scopes, Player.ransackable_scopes_skip_sanitize_args
+    assert_empty Player.ransackable_attributes
+    assert_empty Player.ransackable_associations
+  end
+
+  test "ransack combines the name and status filters" do
     players(:ana).update!(blocked: true)
 
-    result = Player.filtered_by(name: "fixture", status: "hidden")
+    result = Player.ransack(name_matching: "fixture", with_status: "hidden").result
 
     assert_includes result, players(:ana)
     assert_not_includes result, players(:bruno)
   end
 
-  test "filtered_by ignores blank or invalid values and returns all players" do
-    assert_equal sorted_players, Player.filtered_by(name: "", status: "invalid").to_a.sort_by(&:id)
-    assert_equal sorted_players, Player.filtered_by(nil).to_a.sort_by(&:id)
+  test "ransack ignores blank or invalid filter values" do
+    assert_equal sorted_players, Player.ransack(name_matching: "", with_status: "invalid").result.to_a.sort_by(&:id)
+    assert_equal sorted_players, Player.ransack(nil).result.to_a.sort_by(&:id)
+  end
+
+  test "ransack does not break when a scope filter arrives as a list" do
+    assert_empty Player.ransack(name_matching: [ "one", "two" ]).result
+    assert_equal sorted_players, Player.ransack(with_status: [ "hidden" ]).result.to_a.sort_by(&:id)
+  end
+
+  test "ransack searches names that look like booleans or numbers" do
+    numeric = Player.create!(name: "Jugador 1")
+    boolean = Player.create!(name: "true")
+
+    assert_equal [ numeric ], Player.ransack(name_matching: "1").result.to_a
+    assert_equal [ boolean ], Player.ransack(name_matching: "true").result.to_a
+    assert_empty Player.ransack(name_matching: "0").result
+  end
+
+  test "ransack ignores attributes outside the allowlist" do
+    assert_equal sorted_players, Player.ransack(token_eq: "nope", name_cont: "zzz").result.to_a.sort_by(&:id)
   end
 
   test "status is visible for a player that is not blocked" do

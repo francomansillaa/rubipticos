@@ -1,15 +1,11 @@
 module Admin
   class CrypticsController < BaseController
-    include Filterable
     include Paginatable
 
-    FILTERS = %i[ difficulty cryptic_type status author ].freeze
-
     def index
-      @filters = filters_from(FILTERS)
-      @cryptics = paginate(CrypticsQuery.call(**@filters))
+      @cryptics = paginate(Cryptic.ransack(params[:q]).result.order(:source_id))
       @stats = CrypticStatsQuery.call(cryptic_ids: @cryptics.map(&:id))
-      @authors = CrypticsQuery.authors
+      @authors = Cryptic.authors
     end
 
     def update

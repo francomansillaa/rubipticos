@@ -1,12 +1,12 @@
 module Admin
   class PlayersQuery < ApplicationQuery
-    def initialize(since_at: Setting.leaderboard_reset_at, filters: nil)
+    def initialize(since_at: Setting.leaderboard_reset_at, scope: Player.all)
       @since_at = since_at || Time.zone.at(0)
-      @filters = filters
+      @scope = scope
     end
 
     def call
-      players = Player.filtered_by(@filters).to_a
+      players = @scope.to_a
       assign_listing_attributes(players)
 
       players.sort_by { |player| [ -player.ranking_points, player.name ] }

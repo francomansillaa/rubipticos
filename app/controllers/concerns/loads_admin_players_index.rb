@@ -1,16 +1,12 @@
 module LoadsAdminPlayersIndex
   extend ActiveSupport::Concern
 
-  include Admin::Filterable
   include Admin::Paginatable
-
-  FILTERS = %i[ name status ].freeze
 
   private
     def load_players_index_data(blocked_name: BlockedName.new)
       @last_reset_at = Setting.leaderboard_reset_at
-      @filters = filters_from(FILTERS)
-      @players = paginate(Admin::PlayersQuery.call(since_at: @last_reset_at, filters: @filters))
+      @players = paginate(Admin::PlayersQuery.call(since_at: @last_reset_at, scope: Player.ransack(params[:q]).result))
       @blocked_names = BlockedName.order(:name)
       @blocked_name = blocked_name
     end
