@@ -37,6 +37,20 @@ class AverageSolveTimeByCrypticTypeQueryTest < ActiveSupport::TestCase
     assert_equal 80, row.avg_seconds
   end
 
+  test "rounds the average and breaks ties between types by cryptic type name" do
+    player = create_player
+    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 10)
+    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 15)
+    solve_game!(player: player, cryptic_type: "homofono", elapsed_seconds: 13)
+    solve_game!(player: player, cryptic_type: "inversion", elapsed_seconds: 5)
+
+    created_types = [ "supresion", "homofono", "inversion" ]
+    rows = AverageSolveTimeByCrypticTypeQuery.call.select { |row| created_types.include?(row.cryptic_type) }
+
+    assert_equal [ "inversion", "homofono", "supresion" ], rows.map(&:cryptic_type)
+    assert_equal [ 5, 13, 13 ], rows.map(&:avg_seconds)
+  end
+
   private
     def create_player(blocked: false)
       Player.create!(name: "Jugador #{SecureRandom.hex(4)}", blocked: blocked)
