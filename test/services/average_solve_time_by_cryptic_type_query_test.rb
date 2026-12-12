@@ -39,9 +39,10 @@ class AverageSolveTimeByCrypticTypeQueryTest < ActiveSupport::TestCase
 
   test "rounds the average and breaks ties between types by cryptic type name" do
     player = create_player
-    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 10)
-    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 15)
-    solve_game!(player: player, cryptic_type: "homofono", elapsed_seconds: 13)
+    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 12)
+    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 13)
+    solve_game!(player: player, cryptic_type: "homofono", elapsed_seconds: 10)
+    solve_game!(player: player, cryptic_type: "homofono", elapsed_seconds: 15)
     solve_game!(player: player, cryptic_type: "inversion", elapsed_seconds: 5)
 
     created_types = [ "supresion", "homofono", "inversion" ]
@@ -49,6 +50,19 @@ class AverageSolveTimeByCrypticTypeQueryTest < ActiveSupport::TestCase
 
     assert_equal [ "inversion", "homofono", "supresion" ], rows.map(&:cryptic_type)
     assert_equal [ 5, 13, 13 ], rows.map(&:avg_seconds)
+  end
+
+  test "orders by the exact average even when both types show the same rounded value" do
+    player = create_player
+    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 12)
+    solve_game!(player: player, cryptic_type: "supresion", elapsed_seconds: 13)
+    solve_game!(player: player, cryptic_type: "homofono", elapsed_seconds: 13)
+
+    created_types = [ "supresion", "homofono" ]
+    rows = AverageSolveTimeByCrypticTypeQuery.call.select { |row| created_types.include?(row.cryptic_type) }
+
+    assert_equal [ "supresion", "homofono" ], rows.map(&:cryptic_type)
+    assert_equal [ 13, 13 ], rows.map(&:avg_seconds)
   end
 
   private

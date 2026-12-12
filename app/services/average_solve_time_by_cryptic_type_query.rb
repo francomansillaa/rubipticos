@@ -3,12 +3,12 @@ class AverageSolveTimeByCrypticTypeQuery < ApplicationQuery
 
   def call
     averages.sort_by { |cryptic_type, avg_seconds| [ avg_seconds, cryptic_type ] }
-            .map { |cryptic_type, avg_seconds| Row.new(cryptic_type: cryptic_type, avg_seconds: avg_seconds) }
+            .map { |cryptic_type, avg_seconds| Row.new(cryptic_type: cryptic_type, avg_seconds: avg_seconds.round) }
   end
 
   private
     def averages
-      elapsed_seconds_by_type.transform_values { |seconds| seconds.sum.fdiv(seconds.size).round }
+      elapsed_seconds_by_type.transform_values { |seconds| seconds.sum.fdiv(seconds.size) }
     end
 
     def elapsed_seconds_by_type
