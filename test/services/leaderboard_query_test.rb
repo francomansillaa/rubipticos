@@ -110,6 +110,71 @@ class LeaderboardQueryTest < ActiveSupport::TestCase
     assert_equal 1, row.solved_count
   end
 
+  test "ties in points and average time are broken by the player id" do
+    first = create_player(name: "Jugador Empate A")
+    second = create_player(name: "Jugador Empate B")
+    create_solved_game(player: second, cryptic: cryptics(:facil), points: 300, elapsed_seconds: 120)
+    create_solved_game(player: first, cryptic: cryptics(:medio), points: 300, elapsed_seconds: 120)
+
+    rows = LeaderboardQuery.call(tab: "all_time").rows
+    first_row = rows.find { |row| row.player_id == first.id }
+    second_row = rows.find { |row| row.player_id == second.id }
+
+    assert_equal first_row.points, second_row.points
+    assert_equal first_row.avg_seconds, second_row.avg_seconds
+    assert_operator first_row.position, :<, second_row.position
+  end
+
+  test "no_hint_percentage is the rounded share of solved games without hints" do
+    player = create_player(name: "Jugador Pistas")
+    create_solved_game(player: player, cryptic: cryptics(:facil), points: 100, elapsed_seconds: 60)
+    create_solved_game(player: player, cryptic: cryptics(:medio), points: 100, elapsed_seconds: 60, hints_used: 1)
+    create_solved_game(player: player, cryptic: cryptics(:avanzado), points: 100, elapsed_seconds: 60, hints_used: 2)
+
+    row = LeaderboardQuery.call(tab: "all_time").rows.find { |r| r.player_id == player.id }
+
+    assert_equal 3, row.solved_count
+    assert_equal 33, row.no_hint_percentage
+  end
+
+  test "a blocked player gets no row of their own" do
+    blocked = create_player(name: "Jugador Tapado", blocked: true)
+    create_solved_game(player: blocked, cryptic: cryptics(:facil), points: 900, elapsed_seconds: 10)
+
+    result = LeaderboardQuery.call(tab: "all_time", current_player: blocked)
+
+    assert_not_includes result.rows.map(&:player_id), blocked.id
+    assert_nil result.current_player_row
+  end
+
+  test "builds the leaderboard without a query per player" do
+    5.times do |index|
+      player = create_player(name: "Jugador Consultas #{index}")
+      create_solved_game(player: player, cryptic: cryptics(:facil), points: 100 + index, elapsed_seconds: 60)
+    end
+
+    assert_equal 5, LeaderboardQuery.call(tab: "all_time").rows.count { |row| row.name.start_with?("Jugador Consultas") }
+    assert_queries_count(3) { ActiveRecord::Base.uncached { LeaderboardQuery.call(tab: "all_time") } }
+  end
+
+  test "ties in points are broken by the exact average time, not the rounded one" do
+    higher_average = create_player(name: "Jugador Exacto B")
+    lower_average = create_player(name: "Jugador Exacto A")
+    create_solved_game(player: lower_average, cryptic: cryptics(:facil), points: 300, elapsed_seconds: 100)
+    create_solved_game(player: higher_average, cryptic: cryptics(:facil), points: 100, elapsed_seconds: 100)
+    create_solved_game(player: higher_average, cryptic: cryptics(:medio), points: 100, elapsed_seconds: 100)
+    create_solved_game(player: higher_average, cryptic: cryptics(:avanzado), points: 100, elapsed_seconds: 101)
+
+    rows = LeaderboardQuery.call(tab: "all_time").rows
+    lower_average_row = rows.find { |row| row.player_id == lower_average.id }
+    higher_average_row = rows.find { |row| row.player_id == higher_average.id }
+
+    assert_equal [ 300, 300 ], [ lower_average_row.points, higher_average_row.points ]
+    assert_equal [ 100, 100 ], [ lower_average_row.avg_seconds, higher_average_row.avg_seconds ]
+    assert_operator higher_average.id, :<, lower_average.id
+    assert_operator lower_average_row.position, :<, higher_average_row.position
+  end
+
   private
     def create_player(name:, blocked: false)
       Player.create!(name: name, blocked: blocked)

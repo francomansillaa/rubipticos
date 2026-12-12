@@ -8,6 +8,10 @@ class LeaderboardQuery
                     :no_hint_percentage, :current_streak, :best_streak, keyword_init: true)
   Result = Struct.new(:rows, :current_player_row, :tab, :difficulty, keyword_init: true)
 
+  SolvedGame = Struct.new(:player_id, :points, :started_at, :finished_at, :hints_used)
+  Stats = Struct.new(:points, :solved_count, :avg_seconds, :no_hint_percentage, keyword_init: true)
+  EMPTY_STATS = Stats.new(points: 0, solved_count: 0, avg_seconds: nil, no_hint_percentage: nil)
+
   def self.call(tab:, difficulty: nil, current_player: nil)
     new(tab: tab, difficulty: difficulty, current_player: current_player).call
   end
@@ -19,128 +23,104 @@ class LeaderboardQuery
   end
 
   def call
-    rows = top_rows
-    Result.new(rows: rows, current_player_row: current_player_row(rows), tab: tab, difficulty: difficulty)
+    ranked_rows = all_rows
+    rows = ranked_rows.first(TOP_LIMIT)
+
+    Result.new(rows: rows, current_player_row: current_player_row(ranked_rows, rows), tab: tab, difficulty: difficulty)
   end
 
   private
     attr_reader :tab, :difficulty, :current_player
 
-    def top_rows
-      sql = "SELECT * FROM (#{ranked_sql}) ORDER BY position LIMIT ?"
-      execute(sql, *ranked_binds, TOP_LIMIT).map { |row| build_row(row) }
+    def all_rows
+      ranked_entries.each_with_index.map { |(player, stats), index| build_row(player, stats, index + 1) }
     end
 
-    def current_player_row(rows)
-      return nil unless current_player
-      return nil if rows.any? { |row| row.player_id == current_player.id }
-
-      sql = "SELECT * FROM (#{ranked_sql}) WHERE player_id = ?"
-      row = execute(sql, *ranked_binds, current_player.id).first
-      row && build_row(row)
+    def ranked_entries
+      eligible_entries.sort_by { |player, stats| sort_key(player, stats) }
     end
 
-    def execute(sql, *binds)
-      ApplicationRecord.connection.select_all(ApplicationRecord.sanitize_sql_array([ sql, *binds ])).to_a
+    def eligible_entries
+      return entries.select { |player, _stats| player.active_streak.positive? } if best_streaks?
+
+      entries.select { |_player, stats| stats.solved_count.positive? }
     end
 
-    def build_row(row)
+    def entries
+      stats = stats_by_player
+
+      Player.where(blocked: false).map { |player| [ player, stats.fetch(player.id, EMPTY_STATS) ] }
+    end
+
+    def sort_key(player, stats)
+      return [ -player.active_streak, -player.best_streak, player.id ] if best_streaks?
+
+      [ -stats.points, stats.avg_seconds ? 0 : 1, stats.avg_seconds, player.id ]
+    end
+
+    def build_row(player, stats, position)
       Row.new(
-        position: row["position"],
-        player_id: row["player_id"],
-        name: row["name"],
-        points: row["points"],
-        solved_count: row["solved_count"],
-        avg_seconds: row["avg_seconds"]&.round,
-        no_hint_percentage: row["no_hint_percentage"]&.round,
-        current_streak: row["current_streak"],
-        best_streak: row["best_streak"]
+        position: position,
+        player_id: player.id,
+        name: player.name,
+        points: stats.points,
+        solved_count: stats.solved_count,
+        avg_seconds: stats.avg_seconds&.round,
+        no_hint_percentage: stats.no_hint_percentage,
+        current_streak: player.active_streak,
+        best_streak: player.best_streak
       )
     end
 
-    def ranked_sql
-      <<~SQL
-        SELECT players.id AS player_id,
-               players.name AS name,
-               COALESCE(stats.points_total, 0) AS points,
-               COALESCE(stats.solved_count, 0) AS solved_count,
-               stats.avg_seconds AS avg_seconds,
-               stats.no_hint_percentage AS no_hint_percentage,
-               #{active_streak_sql} AS current_streak,
-               players.best_streak AS best_streak,
-               RANK() OVER (ORDER BY #{order_clause}) AS position
-        FROM players
-        #{stats_join_sql}
-        WHERE players.blocked = ?
-        #{streak_filter_sql}
-      SQL
+    def current_player_row(ranked_rows, rows)
+      return nil unless current_player
+      return nil if rows.any? { |row| row.player_id == current_player.id }
+
+      ranked_rows.find { |row| row.player_id == current_player.id }
     end
 
-    def ranked_binds
-      binds = active_streak_binds
-      binds += active_streak_binds if tab == "best_streaks"
-      binds += stats_binds
-      binds << false
-      binds += active_streak_binds if tab == "best_streaks"
-      binds
+    def stats_by_player
+      solved_games.group_by(&:player_id).transform_values { |games| build_stats(games) }
     end
 
-    def stats_join_sql
-      join_type = POINTS_TABS.include?(tab) ? "INNER JOIN" : "LEFT JOIN"
-      "#{join_type} (#{stats_sql}) AS stats ON stats.player_id = players.id"
+    def build_stats(games)
+      Stats.new(
+        points: games.sum { |game| game.points.to_i },
+        solved_count: games.size,
+        avg_seconds: average(games.map { |game| game.finished_at.to_i - game.started_at.to_i }),
+        no_hint_percentage: percentage(games.count { |game| game.hints_used.zero? }, games.size)
+      )
     end
 
-    def streak_filter_sql
-      tab == "best_streaks" ? "AND #{active_streak_sql} > 0" : ""
+    def solved_games
+      scope = Game.solved.where(finished_at: since_at..).joins(:cryptic)
+      scope = scope.where(cryptics: { difficulty: difficulty }) if difficulty
+
+      scope.pluck(:player_id, :points, :started_at, :finished_at, :hints_used)
+           .map { |attributes| SolvedGame.new(*attributes) }
     end
 
-    def active_streak_sql
-      "CASE WHEN players.last_played_on IN (?, ?) THEN players.current_streak ELSE 0 END"
+    def average(values)
+      values.sum.fdiv(values.size)
     end
 
-    def active_streak_binds
-      [ Date.current, Date.current - 1.day ]
+    def percentage(count, total)
+      (count.fdiv(total) * 100).round
     end
 
-    def stats_sql
-      <<~SQL
-        SELECT games.player_id AS player_id,
-               SUM(games.points) AS points_total,
-               COUNT(*) AS solved_count,
-               AVG(strftime('%s', games.finished_at) - strftime('%s', games.started_at)) AS avg_seconds,
-               AVG(CASE WHEN games.hints_used = 0 THEN 1.0 ELSE 0.0 END) * 100 AS no_hint_percentage
-        FROM games
-        INNER JOIN cryptics ON cryptics.id = games.cryptic_id
-        WHERE games.status = ?
-          AND games.finished_at >= ?
-          #{difficulty_filter_sql}
-        GROUP BY games.player_id
-      SQL
-    end
-
-    def stats_binds
-      binds = [ "solved", since_at ]
-      binds << difficulty if difficulty
-      binds
-    end
-
-    def difficulty_filter_sql
-      difficulty ? "AND cryptics.difficulty = ?" : ""
+    def best_streaks?
+      !POINTS_TABS.include?(tab)
     end
 
     def since_at
-      reset_at = Setting.leaderboard_reset_at
+      @since_at ||= begin
+        reset_at = Setting.leaderboard_reset_at
 
-      if tab == "weekly"
-        [ reset_at, Time.current.beginning_of_week ].compact.max
-      else
-        reset_at || Time.zone.at(0)
+        if tab == "weekly"
+          [ reset_at, Time.current.beginning_of_week ].compact.max
+        else
+          reset_at || Time.zone.at(0)
+        end
       end
-    end
-
-    def order_clause
-      return "#{active_streak_sql} DESC, players.best_streak DESC, players.id ASC" if tab == "best_streaks"
-
-      "COALESCE(stats.points_total, 0) DESC, (stats.avg_seconds IS NULL) ASC, stats.avg_seconds ASC, players.id ASC"
     end
 end
