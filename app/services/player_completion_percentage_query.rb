@@ -5,36 +5,36 @@ class PlayerCompletionPercentageQuery < ApplicationQuery
   Row = Struct.new(:player_id, :name, :finished_count, :solved_count, :percentage, keyword_init: true)
 
   def call
-    execute(sql, "solved", *FINISHED_STATUSES, TOP_LIMIT).map { |row| build_row(row) }
+    counts = top_counts
+    names = names_for(counts.map(&:first))
+
+    counts.map { |player_id, finished_count, solved_count| build_row(player_id, names[player_id], finished_count, solved_count) }
   end
 
   private
-    def build_row(row)
+    def top_counts
+      counts.sort_by { |player_id, finished_count, solved_count| [ -solved_count.fdiv(finished_count), -finished_count, player_id ] }.first(TOP_LIMIT)
+    end
+
+    def counts
+      solved_counts = Game.where(status: "solved").group(:player_id).count
+
+      Game.where(status: FINISHED_STATUSES).group(:player_id).count.map do |player_id, finished_count|
+        [ player_id, finished_count, solved_counts.fetch(player_id, 0) ]
+      end
+    end
+
+    def names_for(player_ids)
+      Player.where(id: player_ids).pluck(:id, :name).to_h
+    end
+
+    def build_row(player_id, name, finished_count, solved_count)
       Row.new(
-        player_id: row["player_id"],
-        name: row["name"],
-        finished_count: row["finished_count"],
-        solved_count: row["solved_count"],
-        percentage: percentage_for(row)
+        player_id: player_id,
+        name: name,
+        finished_count: finished_count,
+        solved_count: solved_count,
+        percentage: (solved_count.fdiv(finished_count) * 100).round
       )
-    end
-
-    def percentage_for(row)
-      (row["solved_count"].to_f / row["finished_count"] * 100).round
-    end
-
-    def sql
-      <<~SQL
-        SELECT players.id AS player_id,
-               players.name AS name,
-               COUNT(*) AS finished_count,
-               SUM(CASE WHEN games.status = ? THEN 1 ELSE 0 END) AS solved_count
-        FROM games
-        INNER JOIN players ON players.id = games.player_id
-        WHERE games.status IN (?, ?)
-        GROUP BY players.id, players.name
-        ORDER BY (solved_count * 1.0 / finished_count) DESC, finished_count DESC
-        LIMIT ?
-      SQL
     end
 end

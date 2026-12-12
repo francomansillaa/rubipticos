@@ -66,6 +66,19 @@ class MostPlayedCrypticTypeQueryTest < ActiveSupport::TestCase
     assert_equal 1, rows.find { |row| row.cryptic_type == "inversion" }.games_count
   end
 
+  test "orders types with the same count by cryptic type name" do
+    player = create_player
+    2.times { create_started_game!(player: player, cryptic_type: "supresion", started_at: 1.day.ago) }
+    2.times { create_started_game!(player: player, cryptic_type: "homofono", started_at: 1.day.ago) }
+    create_started_game!(player: player, cryptic_type: "inversion", started_at: 1.day.ago)
+
+    created_types = [ "supresion", "homofono", "inversion" ]
+    rows = MostPlayedCrypticTypeQuery.call(days: 30).rows.select { |row| created_types.include?(row.cryptic_type) }
+
+    assert_equal [ "homofono", "supresion", "inversion" ], rows.map(&:cryptic_type)
+    assert_equal [ 2, 2, 1 ], rows.map(&:games_count)
+  end
+
   private
     def create_player(blocked: false)
       Player.create!(name: "Jugador #{SecureRandom.hex(4)}", blocked: blocked)
