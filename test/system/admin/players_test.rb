@@ -13,14 +13,14 @@ module Admin
 
       visit admin_players_path
 
-      field = find("#filters_name")
+      field = find("#q_name_matching")
       "Alpha Filter".each_char { |char| field.send_keys(char) }
 
       assert_text @alpha.name
       assert_no_text @beta.name
 
-      assert_equal "filters_name", evaluate_script("document.activeElement.id")
-      assert_equal "Alpha Filter", find("#filters_name").value
+      assert_equal "q_name_matching", evaluate_script("document.activeElement.id")
+      assert_equal "Alpha Filter", find("#q_name_matching").value
     end
 
     test "typing a name debounces the filter request" do
@@ -35,15 +35,15 @@ module Admin
         end
       end
 
-      field = find("#filters_name")
+      field = find("#q_name_matching")
       field.send_keys("Alpha Filter")
 
       assert_text @alpha.name
       assert_no_text @beta.name
 
       assert_equal 1, request_count
-      assert_equal "filters_name", evaluate_script("document.activeElement.id")
-      assert_equal "Alpha Filter", find("#filters_name").value
+      assert_equal "q_name_matching", evaluate_script("document.activeElement.id")
+      assert_equal "Alpha Filter", find("#q_name_matching").value
     ensure
       ActiveSupport::Notifications.unsubscribe(subscriber) if subscriber
     end

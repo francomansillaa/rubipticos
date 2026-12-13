@@ -2,12 +2,13 @@ require "test_helper"
 
 module Admin
   class PaginatableTest < ActiveSupport::TestCase
-    class PaginatableTestController
+    class PaginatableTestController < ActionController::Base
       include Admin::Paginatable
 
       attr_accessor :params
 
       def initialize(params = {})
+        super()
         @params = ActionController::Parameters.new(params)
       end
     end
@@ -63,6 +64,22 @@ module Admin
       assert_not paginated.out_of_range?
     end
 
+    test "current_per_page defaults to 20" do
+      assert_equal "20", current_per_page
+    end
+
+    test "current_per_page keeps a valid param" do
+      assert_equal "all", current_per_page(per_page: "all")
+    end
+
+    test "current_per_page falls back to 20 for an invalid param" do
+      assert_equal "20", current_per_page(per_page: "7")
+    end
+
+    test "current_per_page is exposed to the views" do
+      assert_includes PaginatableTestController._helper_methods, :current_per_page
+    end
+
     test "paginates an array keeping its order" do
       assert_equal (11..20).to_a, paginate(ITEMS, page: "2", per_page: "10").to_a
     end
@@ -88,6 +105,10 @@ module Admin
     private
       def paginate(collection, **params)
         PaginatableTestController.new(params).send(:paginate, collection)
+      end
+
+      def current_per_page(**params)
+        PaginatableTestController.new(params).send(:current_per_page)
       end
 
       def create_users(count)

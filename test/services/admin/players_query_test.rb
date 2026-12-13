@@ -4,7 +4,7 @@ module Admin
   class PlayersQueryTest < ActiveSupport::TestCase
     include CrypticBuilderTestHelper
 
-    FILTERS = { name: "qpl" }.freeze
+    SCOPE_FILTERS = { name_matching: "qpl" }.freeze
 
     test "assigns only the points of solved games finished since the given time" do
       player = create_player("QplPuntos")
@@ -52,12 +52,12 @@ module Admin
       assert_equal "visible", players.find { |player| player.id == free_name.id }.status
     end
 
-    test "keeps the filters of the players scope" do
+    test "keeps the filters of the given scope" do
       visible = create_player("QplVisible")
       hidden = create_player("QplOculta", blocked: true)
 
-      by_status = Admin::PlayersQuery.call(since_at: 1.day.ago, filters: { name: "qpl", status: "hidden" })
-      by_name = Admin::PlayersQuery.call(since_at: 1.day.ago, filters: { name: "qplvisible" })
+      by_status = call(since_at: 1.day.ago, filters: { name_matching: "qpl", with_status: "hidden" })
+      by_name = call(since_at: 1.day.ago, filters: { name_matching: "qplvisible" })
 
       assert_equal [ hidden.id ], by_status.map(&:id)
       assert_equal [ visible.id ], by_name.map(&:id)
@@ -75,8 +75,8 @@ module Admin
     end
 
     private
-      def call(since_at:)
-        Admin::PlayersQuery.call(since_at: since_at, filters: FILTERS)
+      def call(since_at:, filters: SCOPE_FILTERS)
+        Admin::PlayersQuery.call(since_at: since_at, scope: Player.ransack(filters).result)
       end
 
       def points_for(players, player)

@@ -197,4 +197,40 @@ class CrypticTest < ActiveSupport::TestCase
   test "destroying a cryptic with games is restricted" do
     assert_raises(ActiveRecord::DeleteRestrictionError) { cryptics(:facil).destroy! }
   end
+
+  test "authors lists the distinct authors present in the catalog, sorted" do
+    build_cryptic(source_id: "cryptic-authors-list", author: "Autor de prueba").save!
+    build_cryptic(source_id: "cryptic-authors-blank", author: "").save!
+    build_cryptic(source_id: "cryptic-authors-nil", author: nil).save!
+
+    authors = Cryptic.authors
+
+    assert_includes authors, "Autor de prueba"
+    assert_equal authors.uniq, authors
+    assert_equal authors.sort, authors
+    assert_empty authors.select(&:blank?)
+  end
+
+  test "ransackable_attributes only exposes the listing filters" do
+    assert_equal %w[ difficulty cryptic_type active author ], Cryptic.ransackable_attributes
+    assert_empty Cryptic.ransackable_associations
+    assert_empty Cryptic.ransackable_scopes
+  end
+
+  test "ransack filters by difficulty, type, status and author" do
+    advanced = build_cryptic(source_id: "ransack-advanced", difficulty: "avanzado", cryptic_type: "homofono",
+                             author: "Autora Ransack", active: false)
+    advanced.save!
+
+    assert_includes Cryptic.ransack(difficulty_eq: "avanzado").result, advanced
+    assert_includes Cryptic.ransack(cryptic_type_eq: "homofono").result, advanced
+    assert_includes Cryptic.ransack(active_eq: "false").result, advanced
+    assert_not_includes Cryptic.ransack(active_eq: "true").result, advanced
+    assert_equal [ advanced ], Cryptic.ransack(author_eq: "Autora Ransack").result.to_a
+  end
+
+  test "ransack ignores blank values and attributes outside the allowlist" do
+    assert_equal Cryptic.count, Cryptic.ransack(difficulty_eq: "", active_eq: "").result.count
+    assert_equal Cryptic.count, Cryptic.ransack(answer_cont: "zzz", source_id_eq: "zzz").result.count
+  end
 end

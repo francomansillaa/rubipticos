@@ -8,6 +8,8 @@ class Cryptic < ApplicationRecord
 
   TEXTUAL_LIST_ATTRIBUTES = %i[definitions indicators material].freeze
 
+  RANSACKABLE_ATTRIBUTES = %w[ difficulty cryptic_type active author ].freeze
+
   enum :cryptic_type, CRYPTIC_TYPES.index_by(&:itself), validate: { allow_nil: true }
   enum :difficulty, DIFFICULTIES.index_by(&:itself), validate: { allow_nil: true }
 
@@ -32,8 +34,16 @@ class Cryptic < ApplicationRecord
   validates_with InitialsValidator, if: :iniciales?
   validates_with FinalsValidator, if: :finales?
 
+  def self.ransackable_attributes(auth_object = nil)
+    RANSACKABLE_ATTRIBUTES
+  end
+
   def self.unplayed_by(player)
     where.not(id: player.games.select(:cryptic_id))
+  end
+
+  def self.authors
+    where.not(author: [ nil, "" ]).distinct.order(:author).pluck(:author)
   end
 
   private

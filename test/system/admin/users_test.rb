@@ -13,15 +13,15 @@ module Admin
 
       visit admin_users_path
 
-      field = find("#filters_email")
+      field = find("#q_email_address_cont")
       "alpha_filter".each_char { |char| field.send_keys(char) }
 
       assert_text @alpha.email_address
       assert_no_text @beta.email_address
       assert_no_text @admin.email_address
 
-      assert_equal "filters_email", evaluate_script("document.activeElement.id")
-      assert_equal "alpha_filter", find("#filters_email").value
+      assert_equal "q_email_address_cont", evaluate_script("document.activeElement.id")
+      assert_equal "alpha_filter", find("#q_email_address_cont").value
     end
 
     test "typing an email debounces the filter request" do
@@ -36,7 +36,7 @@ module Admin
         end
       end
 
-      field = find("#filters_email")
+      field = find("#q_email_address_cont")
       field.send_keys("alpha_filter")
 
       assert_text @alpha.email_address
@@ -44,8 +44,8 @@ module Admin
       assert_no_text @admin.email_address
 
       assert_equal 1, request_count
-      assert_equal "filters_email", evaluate_script("document.activeElement.id")
-      assert_equal "alpha_filter", find("#filters_email").value
+      assert_equal "q_email_address_cont", evaluate_script("document.activeElement.id")
+      assert_equal "alpha_filter", find("#q_email_address_cont").value
     ensure
       ActiveSupport::Notifications.unsubscribe(subscriber) if subscriber
     end

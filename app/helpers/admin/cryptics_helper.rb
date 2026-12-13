@@ -14,7 +14,7 @@ module Admin
     end
 
     def status_options
-      CrypticsQuery::STATUSES.keys.map { |value| [ t("admin.cryptics.index.status.#{value}"), value ] }
+      active_options("admin.cryptics.index.status")
     end
 
     def solved_percentage_label(stats)
