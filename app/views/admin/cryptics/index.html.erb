@@ -37,7 +37,7 @@
         </div>
       <% end %>
 
-      <%= render "admin/shared/per_page_select", form_id: "cryptics_filters", pagination: @pagination %>
+      <%= render "admin/shared/per_page_select", form_id: "cryptics_filters" %>
     </div>
 
     <% if @cryptics.empty? %>
@@ -88,7 +88,7 @@
         </table>
       </div>
 
-      <%= render "admin/shared/pagination", pagination: @pagination, filters: @filters %>
+      <%= render "admin/shared/pagination", collection: @cryptics %>
     <% end %>
   <% end %>
 </div>

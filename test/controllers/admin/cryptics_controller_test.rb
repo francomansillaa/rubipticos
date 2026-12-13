@@ -153,7 +153,7 @@ module Admin
       get admin_cryptics_path
 
       assert_select "tbody tr", count: 20
-      assert_includes response.body, I18n.t("admin.shared.pagination.showing", first: 1, last: 20, total: Cryptic.count)
+      assert_includes response.body, I18n.t("helpers.page_entries_info.more_pages.display_entries", first: 1, last: 20, total: Cryptic.count)
     end
 
     test "per_page shows the requested amount of rows" do

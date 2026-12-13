@@ -5,11 +5,11 @@ module Admin
     end
 
     def per_page_options
-      Pagination::PER_PAGE_VALUES.map { |value| [ value == "all" ? t("admin.shared.filters.all") : value, value ] }
+      Paginatable::PER_PAGE_VALUES.map { |value| [ value == Paginatable::UNLIMITED_PER_PAGE ? t("admin.shared.filters.all") : value, value ] }
     end
 
-    def listing_path(page:, per_page:, filters:)
-      url_for(filters: filters, per_page: per_page, page: page)
+    def current_per_page
+      Paginatable.normalize_per_page(params[:per_page])
     end
 
     def filter_select(name, options, selected, label)

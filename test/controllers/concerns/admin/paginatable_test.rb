@@ -12,33 +12,86 @@ module Admin
       end
     end
 
-    test "defaults to page 1 and 20 per page" do
-      pagination = PaginatableTestController.new.send(:paginate, User.all)
+    ITEMS = (1..34).to_a
 
-      assert_equal 1, pagination.page
-      assert_equal "20", pagination.per_page
+    test "defaults to the first page with 20 per page" do
+      paginated = paginate(ITEMS)
+
+      assert_equal 1, paginated.current_page
+      assert_equal 20, paginated.limit_value
+      assert_equal (1..20).to_a, paginated.to_a
     end
 
-    test "uses the page and per_page given in params" do
-      15.times { |n| User.create!(email_address: "paginatable-#{n}@example.com", password: "password123", role: :admin) }
-
-      pagination = PaginatableTestController.new(page: "2", per_page: "10").send(:paginate, User.all)
-
-      assert_equal 2, pagination.page
-      assert_equal "10", pagination.per_page
+    test "accepts every valid per_page value" do
+      assert_equal 10, paginate(ITEMS, per_page: "10").limit_value
+      assert_equal 20, paginate(ITEMS, per_page: "20").limit_value
+      assert_equal 50, paginate(ITEMS, per_page: "50").limit_value
     end
 
-    test "takes the total from the scope" do
-      pagination = PaginatableTestController.new.send(:paginate, User.all)
+    test "all shows everything in a single page" do
+      paginated = paginate(ITEMS, per_page: "all")
 
-      assert_equal User.count, pagination.total
+      assert_equal ITEMS.size, paginated.limit_value
+      assert_equal 1, paginated.total_pages
+      assert_equal ITEMS, paginated.to_a
     end
 
-    test "does not raise when page or per_page arrive malformed" do
-      assert_nothing_raised do
-        PaginatableTestController.new(page: [ "1" ]).send(:paginate, User.all)
-        PaginatableTestController.new(per_page: { a: "10" }).send(:paginate, User.all)
+    test "all keeps a page size of at least one when there is nothing to show" do
+      paginated = paginate([], per_page: "all")
+
+      assert_equal 1, paginated.limit_value
+      assert_empty paginated
+    end
+
+    test "falls back to 20 per page for invalid values" do
+      [ nil, "7", "0", [ "20" ], { a: "20" } ].each do |value|
+        assert_equal 20, paginate(ITEMS, per_page: value).limit_value
       end
     end
+
+    test "falls back to the first page for invalid page values" do
+      [ nil, "0", "-1", "abc", [ "1" ] ].each do |value|
+        assert_equal 1, paginate(ITEMS, page: value, per_page: "10").current_page
+      end
+    end
+
+    test "falls back to the last page when the page is beyond the total" do
+      paginated = paginate(ITEMS, page: "999", per_page: "10")
+
+      assert_equal 4, paginated.current_page
+      assert_equal [ 31, 32, 33, 34 ], paginated.to_a
+      assert_not paginated.out_of_range?
+    end
+
+    test "paginates an array keeping its order" do
+      assert_equal (11..20).to_a, paginate(ITEMS, page: "2", per_page: "10").to_a
+    end
+
+    test "paginates a relation" do
+      create_users(15)
+
+      paginated = paginate(User.order(:email_address), page: "2", per_page: "10")
+
+      assert_equal 2, paginated.current_page
+      assert_equal User.order(:email_address).offset(10).limit(10).to_a, paginated.to_a
+    end
+
+    test "falls back to the last page of a relation when the page is beyond the total" do
+      create_users(15)
+
+      paginated = paginate(User.order(:email_address), page: "999", per_page: "10")
+
+      assert_equal paginated.total_pages, paginated.current_page
+      assert_not paginated.out_of_range?
+    end
+
+    private
+      def paginate(collection, **params)
+        PaginatableTestController.new(params).send(:paginate, collection)
+      end
+
+      def create_users(count)
+        count.times { |n| User.create!(email_address: "paginatable-#{n}@example.com", password: "password123", role: :admin) }
+      end
   end
 end

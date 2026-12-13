@@ -268,7 +268,15 @@ module Admin
       get admin_players_path(filters: { status: "hidden" })
 
       assert_response :success
-      assert_includes response.body, I18n.t("admin.shared.pagination.showing", first: 1, last: 1, total: 1)
+      assert_includes response.body, I18n.t("helpers.page_entries_info.one_page.display_entries", count: 1)
+    end
+
+    test "the listing does not run an extra count query" do
+      sign_in_as(@admin)
+
+      queries = capture_queries { get admin_players_path }
+
+      assert_empty queries.grep(/SELECT COUNT/i)
     end
 
     test "rows of players whose name is blocked show no actions" do
@@ -347,10 +355,14 @@ module Admin
         assert_redirected_to(user.score_editor? ? admin_scoring_path : admin_root_path)
       end
 
-      def count_queries(&block)
+      def capture_queries(&block)
         counter = ActiveRecord::Assertions::QueryAssertions::SQLCounter.new
         ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
-        counter.log.size
+        counter.log
+      end
+
+      def count_queries(&block)
+        capture_queries(&block).size
       end
   end
 end

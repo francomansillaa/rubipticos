@@ -2,10 +2,32 @@ module Admin
   module Paginatable
     extend ActiveSupport::Concern
 
+    PER_PAGE_VALUES = %w[ 10 20 50 all ].freeze
+    DEFAULT_PER_PAGE = "20"
+    UNLIMITED_PER_PAGE = "all"
+
+    def self.normalize_per_page(value)
+      candidate = value.to_s
+      PER_PAGE_VALUES.include?(candidate) ? candidate : DEFAULT_PER_PAGE
+    end
+
     private
-      def paginate(scope)
-        pagination_params = params.permit(:page, :per_page)
-        Pagination.new(total: scope.count, page: pagination_params[:page], per_page: pagination_params[:per_page])
+      def paginate(collection)
+        paginated = paginatable(collection).page(params.permit(:page)[:page])
+        per_page = per_page_limit(paginated)
+        paginated = paginated.per(per_page)
+
+        paginated.out_of_range? ? paginated.page(paginated.total_pages).per(per_page) : paginated
+      end
+
+      def paginatable(collection)
+        collection.is_a?(Array) ? Kaminari.paginate_array(collection) : collection
+      end
+
+      def per_page_limit(paginated)
+        per_page = Paginatable.normalize_per_page(params.permit(:per_page)[:per_page])
+
+        per_page == UNLIMITED_PER_PAGE ? [ paginated.total_count, 1 ].max : per_page.to_i
       end
   end
 end
