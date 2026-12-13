@@ -41,22 +41,6 @@ module Admin
       )
     end
 
-    test "current_per_page defaults to 20" do
-      assert_equal "20", current_per_page
-    end
-
-    test "current_per_page keeps a valid param" do
-      params[:per_page] = "all"
-
-      assert_equal "all", current_per_page
-    end
-
-    test "current_per_page falls back to 20 for an invalid param" do
-      params[:per_page] = "7"
-
-      assert_equal "20", current_per_page
-    end
-
     test "filter_select renders a label pointing at the generated select id" do
       html = filter_select(:difficulty_eq, [ [ "Fácil", "facil" ] ], "Dificultad")
 

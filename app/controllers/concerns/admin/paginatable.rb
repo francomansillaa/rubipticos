@@ -6,6 +6,10 @@ module Admin
     DEFAULT_PER_PAGE = "20"
     UNLIMITED_PER_PAGE = "all"
 
+    included do
+      helper_method :current_per_page
+    end
+
     def self.normalize_per_page(value)
       candidate = value.to_s
       PER_PAGE_VALUES.include?(candidate) ? candidate : DEFAULT_PER_PAGE
@@ -24,8 +28,12 @@ module Admin
         collection.is_a?(Array) ? Kaminari.paginate_array(collection) : collection
       end
 
+      def current_per_page
+        Paginatable.normalize_per_page(params.permit(:per_page)[:per_page])
+      end
+
       def per_page_limit(paginated)
-        per_page = Paginatable.normalize_per_page(params.permit(:per_page)[:per_page])
+        per_page = current_per_page
 
         per_page == UNLIMITED_PER_PAGE ? [ paginated.total_count, 1 ].max : per_page.to_i
       end

@@ -21,10 +21,6 @@ module Admin
       Paginatable::PER_PAGE_VALUES.map { |value| [ value == Paginatable::UNLIMITED_PER_PAGE ? t("admin.shared.filters.all") : value, value ] }
     end
 
-    def current_per_page
-      Paginatable.normalize_per_page(params[:per_page])
-    end
-
     def filter_select(name, options, label)
       label_tag("q_#{name}", label, class: "form-label") +
         select_tag("q[#{name}]", options_for_select(options, filter_params[name]), include_blank: t("admin.shared.filters.all"), class: "form-select form-select-sm", data: { action: "change->auto-submit#submit" })
